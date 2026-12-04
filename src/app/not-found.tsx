@@ -1,41 +1,39 @@
 import Link from 'next/link';
-import { FileQuestion, Home, ArrowRight, Search, ShieldCheck } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { FileQuestion, Home, BrainCircuit } from 'lucide-react';
 
 export default function NotFound() {
   return (
-    <div className="min-h-[75vh] flex items-center justify-center p-4 bg-gray-50/50">
-      <div className="bg-white rounded-3xl border border-gray-200 p-8 sm:p-14 text-center max-w-lg mx-auto space-y-6 shadow-sm">
-        <div className="w-16 h-16 rounded-3xl bg-purple-50 border border-purple-200 text-purple-600 flex items-center justify-center mx-auto shadow-xs">
+    <div className="min-h-[75vh] bg-[#090D18] text-slate-50 flex items-center justify-center p-4">
+      <div className="sdh-glass-elevated rounded-3xl p-8 sm:p-12 text-center max-w-lg mx-auto space-y-6">
+        <div className="w-16 h-16 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 text-[#22D3EE] flex items-center justify-center mx-auto">
           <FileQuestion size={32} />
         </div>
 
         <div className="space-y-2">
-          <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 bg-purple-50 px-3 py-1 rounded-md">
-            404 Page Not Found
+          <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#22D3EE] bg-[#22D3EE]/10 border border-[#22D3EE]/30 px-3 py-1 rounded-full">
+            404 · Route Not Found
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black text-gray-900">
-            Looks like this page doesn’t exist
+          <h1 className="font-display text-2xl sm:text-3xl font-bold text-white pt-1">
+            Destination Unavailable
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500 font-medium leading-relaxed max-w-sm mx-auto">
-            The link you clicked may be broken, or the page may have been moved within our ecosystem.
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-sm mx-auto">
+            The requested route does not exist yet or may have moved inside SANDY DIGITAL HUB.
           </p>
         </div>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <Link href="/" className="w-full sm:w-auto">
-            <Button className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-xs rounded-xl h-11 px-6 flex items-center justify-center gap-2 shadow-md cursor-pointer">
-              <Home size={14} /> Back to Ecosystem Home
-            </Button>
+          <Link
+            href="/"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-6 py-3 text-xs font-semibold text-white transition-colors"
+          >
+            <Home size={14} /> Return Home
           </Link>
 
-          <Link href="/services" className="w-full sm:w-auto">
-            <Button
-              variant="outline"
-              className="w-full sm:w-auto border-gray-300 text-gray-700 hover:bg-gray-50 font-bold text-xs rounded-xl h-11 px-6 flex items-center justify-center gap-2 cursor-pointer"
-            >
-              Browse Services <ArrowRight size={14} />
-            </Button>
+          <Link
+            href="/mind-arena"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/15 px-6 py-3 text-xs font-semibold text-slate-100 transition-colors"
+          >
+            <BrainCircuit size={14} className="text-[#22D3EE]" /> Enter Mind Arena
           </Link>
         </div>
       </div>

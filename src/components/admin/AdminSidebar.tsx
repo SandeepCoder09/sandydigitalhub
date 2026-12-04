@@ -20,17 +20,18 @@ import {
   Menu,
   X,
   ShieldCheck,
-  ChevronRight,
   Building2,
   Megaphone,
-  Bell
+  Bell,
+  BrainCircuit,
+  type LucideIcon
 } from "lucide-react";
 import { AdminNotificationCenter } from "./AdminNotificationCenter";
 
 interface NavItem {
   href: string;
   label: string;
-  icon: any;
+  icon: LucideIcon;
   exact?: boolean;
   badge?: number;
 }
@@ -81,6 +82,7 @@ export function AdminSidebar() {
       title: "OVERVIEW",
       items: [
         { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+        { href: '/admin/mind-arena', label: 'Mind Arena & Hub', icon: BrainCircuit },
         { href: '/admin/analytics', label: 'Visitor Analytics', icon: BarChart3 },
       ]
     },
@@ -131,7 +133,7 @@ export function AdminSidebar() {
           {/* Quick Actions & Menu Toggle */}
           <div className="flex items-center gap-2 shrink-0">
             <AdminNotificationCenter />
-            
+
             <Link
               href="/account"
               className="w-7 h-7 rounded-xl bg-violet-600 text-white font-extrabold text-xs flex items-center justify-center shadow-xs"
@@ -168,11 +170,10 @@ export function AdminSidebar() {
                         key={item.href}
                         href={item.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
-                          isActive
-                            ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40 font-bold'
-                            : 'text-gray-400 hover:text-white hover:bg-[#181B21]'
-                        }`}
+                        className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive
+                          ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40 font-bold'
+                          : 'text-gray-400 hover:text-white hover:bg-[#181B21]'
+                          }`}
                       >
                         <div className="flex items-center gap-2.5">
                           <Icon size={15} className={isActive ? 'text-violet-400' : 'text-gray-400'} />
@@ -195,9 +196,8 @@ export function AdminSidebar() {
 
       {/* Desktop Vertical Graphite Sidebar (>= lg) */}
       <aside
-        className={`hidden lg:flex flex-col bg-[#111318] border-r border-[#2B3038] min-h-screen text-slate-300 transition-all duration-300 shrink-0 sticky top-0 h-screen z-30 ${
-          isCollapsed ? 'w-20 p-3' : 'w-[260px] p-5'
-        }`}
+        className={`hidden lg:flex flex-col bg-[#111318] border-r border-[#2B3038] min-h-screen text-slate-300 transition-all duration-300 shrink-0 sticky top-0 h-screen z-30 ${isCollapsed ? 'w-20 p-3' : 'w-[260px] p-5'
+          }`}
       >
         {/* Sidebar Header */}
         <div className="flex items-center justify-between pb-5 mb-5 border-b border-[#2B3038]/80">
@@ -248,13 +248,11 @@ export function AdminSidebar() {
                       key={item.href}
                       href={item.href}
                       title={isCollapsed ? item.label : undefined}
-                      className={`group relative flex items-center ${
-                        isCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-2.5'
-                      } rounded-xl text-xs font-semibold transition-all ${
-                        isActive
+                      className={`group relative flex items-center ${isCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-2.5'
+                        } rounded-xl text-xs font-semibold transition-all ${isActive
                           ? 'bg-violet-600/15 text-violet-200 font-extrabold border border-violet-500/30 shadow-xs'
                           : 'text-gray-400 hover:text-slate-100 hover:bg-[#181B21]'
-                      }`}
+                        }`}
                     >
                       {/* Active Indicator Bar */}
                       {isActive && (
@@ -264,9 +262,8 @@ export function AdminSidebar() {
                       <div className="flex items-center gap-3 min-w-0">
                         <Icon
                           size={18}
-                          className={`shrink-0 transition-colors ${
-                            isActive ? 'text-violet-400' : 'text-gray-400 group-hover:text-slate-200'
-                          }`}
+                          className={`shrink-0 transition-colors ${isActive ? 'text-violet-400' : 'text-gray-400 group-hover:text-slate-200'
+                            }`}
                         />
                         {!isCollapsed && <span className="truncate">{item.label}</span>}
                       </div>

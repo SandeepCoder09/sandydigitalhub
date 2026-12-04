@@ -1,31 +1,62 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
-  Menu, X, Search, Home, Zap, PackageCheck, FileCheck, Calculator,
-  Wrench, Image as ImageIcon, Sparkles, FileText, Lock, Briefcase, Star, Tag,
-  PhoneCall, ShieldCheck, ArrowRight, ChevronRight, LogOut, ShoppingBag
+  Menu,
+  X,
+  Search,
+  Home,
+  BrainCircuit,
+  Compass,
+  Sparkles,
+  LayoutDashboard,
+  Zap,
+  PackageCheck,
+  Wrench,
+  Briefcase,
+  Tag,
+  PhoneCall,
+  ShieldCheck,
+  ArrowRight,
+  ChevronRight,
+  ShoppingBag,
+  Layers,
 } from 'lucide-react';
-import { useLanguage } from '@/context/LanguageContext';
 import { NavLogoutButton } from './NavLogoutButton';
 
+interface SessionLike {
+  user?: {
+    name?: string | null;
+    email?: string | null;
+    role?: string | null;
+  } | null;
+}
+
 interface MobileNavDrawerProps {
-  session: any;
+  session: SessionLike | null;
   controlledOpen?: boolean;
   onClose?: () => void;
   hideTrigger?: boolean;
 }
 
-export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger = false }: MobileNavDrawerProps) {
+export function MobileNavDrawer({
+  session,
+  controlledOpen,
+  onClose,
+  hideTrigger = false,
+}: MobileNavDrawerProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
   const pathname = usePathname();
-  const { t } = useLanguage();
   const searchInputRef = useRef<HTMLInputElement>(null);
 
   const isControlled = controlledOpen !== undefined;
@@ -39,20 +70,14 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
     }
   };
 
-  const handleOpen = () => {
-    setInternalOpen(true);
-  };
-
+  // Close drawer on browser history navigation
   useEffect(() => {
-    setMounted(true);
+    const onPopState = () => handleClose();
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Close drawer on route change
-  useEffect(() => {
-    handleClose();
-  }, [pathname]);
-
-  // Handle ESC key press & body lock
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && isOpen) {
@@ -71,93 +96,100 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
-  const isAdmin = session?.user?.role === 'ADMIN' || session?.user?.role === 'admin';
+  const isAdmin =
+    session?.user?.role === 'ADMIN' ||
+    session?.user?.role === 'SUPER_ADMIN' ||
+    session?.user?.role === 'admin';
 
   const menuSections = [
     {
-      title: 'SARA DIGITAL HUB (CITIZEN SERVICES)',
+      title: 'SANDY DIGITAL HUB & MIND ARENA',
       items: [
-        { label: 'Hub Home', path: '/', icon: Home },
-        { label: 'Citizen Services Catalog', path: '/services', icon: Zap, badge: 'SERVICES', color: 'text-[#7C3AED] bg-purple-50 border-purple-200' },
-        { label: 'My Requested Services', path: '/requests', icon: ShoppingBag, badge: 'ORDERS', color: 'text-[#7C3AED] bg-purple-50 border-purple-200' },
-        { label: 'Live Track Request', path: '/track-order', icon: PackageCheck, badge: 'LIVE', color: 'text-emerald-700 bg-emerald-50 border-emerald-200' },
-        { label: 'Document Checklist', path: '/document-checklist', icon: FileCheck },
-        { label: 'Price & Service Calculator', path: '/calculator', icon: Calculator },
-        { label: 'Free Digital Tools Hub', path: '/tools', icon: Wrench, badge: 'FREE', color: 'text-[#7C3AED] bg-purple-50 border-purple-200' },
-      ]
+        { label: 'Home Overview', path: '/', icon: Home },
+        {
+          label: 'Mind Arena (6 Games)',
+          path: '/mind-arena',
+          icon: BrainCircuit,
+          badge: 'LIVE',
+          color: 'text-[#22D3EE] bg-[#22D3EE]/10 border-[#22D3EE]/30',
+        },
+        { label: 'Explore Future Worlds', path: '/explore', icon: Compass },
+        { label: 'Daily Discovery & Rankings', path: '/discover', icon: Sparkles },
+        { label: 'Personal Dashboard', path: '/dashboard', icon: LayoutDashboard },
+      ],
     },
     {
-      title: 'SANDY DIGITAL STUDIO (TECH & SOFTWARE)',
+      title: 'DIGITAL SERVICES & UTILITIES',
       items: [
-        { label: 'Sandy Digital Studio', path: '/studio', icon: Briefcase, badge: 'STUDIO', color: 'text-indigo-700 bg-indigo-50 border-indigo-200' },
-        { label: 'Custom Websites & Web Apps', path: '/studio#services', icon: Sparkles },
-        { label: 'Client Work & Portfolio', path: '/portfolio', icon: FileText },
+        { label: 'Citizen Services Catalog', path: '/services', icon: Zap },
+        { label: 'My Requested Services', path: '/requests', icon: ShoppingBag },
+        { label: 'Track Service Request', path: '/track-order', icon: PackageCheck },
+        { label: 'Free Digital Tools Hub', path: '/tools', icon: Wrench },
+      ],
+    },
+    {
+      title: 'SANDY DIGITAL STUDIO & SUPPORT',
+      items: [
+        { label: 'Sandy Digital Studio', path: '/studio', icon: Briefcase },
+        { label: 'Portfolio & Case Studies', path: '/portfolio', icon: Layers },
         { label: 'Development Packages', path: '/pricing', icon: Tag },
-        { label: 'Start Project Enquiry', path: '/studio#quote', icon: Lock },
-      ]
+        { label: 'Support & Help Center', path: '/support', icon: PhoneCall },
+      ],
     },
-    {
-      title: 'SUPPORT & LEGAL TRANSPARENCY',
-      items: [
-        { label: 'Customer Reviews', path: '/reviews', icon: Star },
-        { label: 'Contact & Help Desk', path: '/contact', icon: PhoneCall },
-        { label: 'Terms & Service Policies', path: '/terms', icon: ShieldCheck },
-      ]
-    }
   ];
 
   const drawerContent = (
-    <div className="fixed inset-0 z-[999999] overflow-hidden">
-      {/* Dark Backdrop Overlay */}
+    <div className="fixed inset-0 z-[999999] overflow-hidden" role="dialog" aria-modal="true" aria-label="Site Navigation">
       <div
         onClick={handleClose}
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
         aria-hidden="true"
       />
 
-      {/* Slide-out Off-Canvas Drawer (Slide from Left or Right) */}
-      <aside className="fixed top-0 right-0 bottom-0 h-full w-full max-w-sm sm:max-w-md bg-white shadow-2xl border-l border-slate-200 flex flex-col z-10 animate-in slide-in-from-right duration-300 overflow-hidden">
-        
-        {/* Header: Logo + Close Button */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 bg-white flex items-center justify-between gap-3 shrink-0">
-          <Link href="/" onClick={handleClose} className="flex items-center gap-2">
-            <Image
-              src="/logo.png"
-              alt="Sandy Digital Hub"
-              width={150}
-              height={42}
-              className="h-8 w-auto object-contain"
-              priority
-            />
+      <aside className="fixed top-0 right-0 bottom-0 h-full w-full max-w-sm bg-[#090D18] text-slate-100 shadow-2xl border-l border-[#8B5CF6]/25 flex flex-col z-10 overflow-hidden">
+        {/* Header */}
+        <div className="p-4 border-b border-white/10 bg-[#090D18] flex items-center justify-between gap-3 shrink-0">
+          <Link href="/" onClick={handleClose} className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-xl overflow-hidden ring-1 ring-[#8B5CF6]/40 shrink-0">
+              <Image src="/icon.svg" alt="SDH" width={32} height={32} className="w-full h-full object-contain" priority />
+            </div>
+            <div className="min-w-0">
+              <div className="font-display text-sm font-bold text-white truncate">SANDY DIGITAL HUB</div>
+              <div className="text-[10px] font-mono-tech text-[#22D3EE] truncate">Explore Beyond Ordinary.</div>
+            </div>
           </Link>
 
           <button
+            type="button"
             onClick={handleClose}
-            className="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 transition-colors flex items-center justify-center cursor-pointer border border-slate-200"
+            className="w-10 h-10 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-300 hover:text-white transition-colors flex items-center justify-center cursor-pointer border border-white/10"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Live Search Bar */}
-        <div className="p-4 bg-white border-b border-slate-100 shrink-0">
+        {/* Filter Search Bar */}
+        <div className="p-4 border-b border-white/10 shrink-0">
           <div className="relative">
-            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7C3AED] pointer-events-none" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#22D3EE] pointer-events-none" />
             <input
               ref={searchInputRef}
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search pages, services & tools..."
-              className="w-full bg-white border-2 border-slate-200 hover:border-purple-200 focus:border-[#7C3AED] rounded-2xl pl-10 pr-9 py-2.5 text-xs font-semibold text-slate-900 placeholder:text-slate-400 focus:ring-4 focus:ring-purple-500/10 outline-none transition-all shadow-2xs"
+              placeholder="Jump to game, world, or tool..."
+              aria-label="Search navigation menu"
+              className="w-full bg-[#17152B] border border-[#8B5CF6]/25 focus:border-[#22D3EE] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-white placeholder:text-slate-400 outline-none transition-colors"
             />
             {searchQuery && (
               <button
+                type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-slate-400 hover:text-white bg-slate-200 hover:bg-[#7C3AED] rounded-full w-4.5 h-4.5 flex items-center justify-center transition-all cursor-pointer shadow-2xs"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300 hover:text-white bg-white/10 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer"
                 aria-label="Clear search"
               >
                 ✕
@@ -167,21 +199,20 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
         </div>
 
         {/* Scrollable Navigation Body */}
-        <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
-          {/* Admin Highlight Banner (For Authenticated Admins) */}
+        <div className="flex-1 overflow-y-auto p-4 space-y-6 no-scrollbar">
           {isAdmin && (
-            <div className="bg-gradient-to-r from-[#7C3AED] via-[#6D28D9] to-[#5B21B6] p-4 rounded-3xl text-white shadow-lg shadow-purple-500/20 space-y-2.5">
+            <div className="bg-gradient-to-r from-[#8B5CF6]/25 to-[#22D3EE]/15 p-4 rounded-2xl border border-[#8B5CF6]/40 text-white space-y-2.5">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full backdrop-blur-xs">
-                  SUPER ADMIN MODE
+                <span className="text-[10px] font-mono-tech uppercase tracking-wider bg-[#8B5CF6] px-2.5 py-0.5 rounded-full">
+                  ADMIN MODE
                 </span>
-                <ShieldCheck size={18} className="text-purple-200" />
+                <ShieldCheck size={17} className="text-[#22D3EE]" />
               </div>
-              <div className="text-sm font-extrabold tracking-tight">Control Center & Audit Console</div>
+              <div className="font-display text-sm font-bold">Platform Control Center</div>
               <Link
                 href="/admin"
                 onClick={handleClose}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-[#7C3AED] font-black text-xs shadow-md hover:bg-purple-50 transition-all w-full justify-center"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-[#090D18] font-bold text-xs hover:bg-slate-100 transition-colors w-full justify-center"
               >
                 <span>Open Admin Console</span>
                 <ArrowRight size={14} />
@@ -189,56 +220,64 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
             </div>
           )}
 
-          {/* Categorized Menu Groups */}
           {menuSections.map((section) => {
-            const filteredItems = section.items.filter(item =>
-              !searchQuery.trim() ||
-              item.label.toLowerCase().includes(searchQuery.toLowerCase().trim())
+            const filteredItems = section.items.filter(
+              (item) =>
+                !searchQuery.trim() ||
+                item.label.toLowerCase().includes(searchQuery.toLowerCase().trim()),
             );
 
             if (filteredItems.length === 0) return null;
 
             return (
               <div key={section.title} className="space-y-2">
-                <div className="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider px-2">
+                <div className="text-[10px] font-mono-tech font-semibold text-slate-400 uppercase tracking-widest px-1">
                   {section.title}
                 </div>
 
                 <div className="space-y-1.5">
                   {filteredItems.map((item) => {
                     const Icon = item.icon;
-                    const isActive = pathname === item.path;
+                    const isActive =
+                      item.path === '/'
+                        ? pathname === '/'
+                        : Boolean(pathname === item.path || pathname?.startsWith(`${item.path}/`));
 
                     return (
                       <Link
                         key={item.path}
                         href={item.path}
                         onClick={handleClose}
-                        className={`flex items-center justify-between p-3 rounded-2xl text-xs transition-all group ${
+                        className={`flex items-center justify-between p-3 rounded-xl text-xs transition-all group border ${
                           isActive
-                            ? 'bg-purple-50 border border-purple-200 text-[#7C3AED] font-black shadow-xs'
-                            : 'bg-white hover:bg-purple-50/50 text-slate-700 hover:text-[#7C3AED] font-bold border border-slate-100 hover:border-purple-200 shadow-2xs'
+                            ? 'bg-[#17152B] border-[#8B5CF6]/55 text-white font-semibold'
+                            : 'bg-[#17152B]/45 hover:bg-[#17152B] text-slate-300 hover:text-white border-white/5 hover:border-[#8B5CF6]/30'
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                            isActive
-                              ? 'bg-[#7C3AED] text-white shadow-xs'
-                              : 'bg-slate-50 text-slate-600 group-hover:text-[#7C3AED] group-hover:bg-purple-100 border border-slate-100'
-                          }`}>
+                          <div
+                            className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                              isActive
+                                ? 'bg-[#8B5CF6] text-white'
+                                : 'bg-white/5 text-slate-300 group-hover:text-[#22D3EE]'
+                            }`}
+                          >
                             <Icon size={16} />
                           </div>
                           <span className="truncate">{item.label}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
-                          {item.badge && !isActive && (
-                            <span className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full border ${item.color || 'bg-slate-100 text-slate-600'}`}>
+                          {'badge' in item && item.badge && (
+                            <span
+                              className={`text-[9.5px] font-mono-tech font-bold uppercase px-2 py-0.5 rounded-full border ${
+                                'color' in item && item.color ? item.color : ''
+                              }`}
+                            >
                               {item.badge}
                             </span>
                           )}
-
-                          <ChevronRight size={14} className={`shrink-0 opacity-40 group-hover:opacity-100 transition-opacity ${isActive ? 'text-[#7C3AED]' : 'text-slate-400'}`} />
+                          <ChevronRight size={14} className="shrink-0 text-slate-500 group-hover:text-slate-200" />
                         </div>
                       </Link>
                     );
@@ -249,66 +288,53 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
           })}
         </div>
 
-        {/* Footer: User Account / Auth Actions */}
-        <div className="p-3 sm:p-4 border-t border-slate-200 bg-slate-50/95 shrink-0 space-y-2">
+        {/* Footer Auth Block */}
+        <div className="p-4 border-t border-white/10 bg-[#090D18] shrink-0 space-y-2">
           {session ? (
             <div className="space-y-2">
-              <div className="flex items-center justify-between p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200 shadow-xs">
+              <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#17152B] border border-white/10">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#7C3AED] text-white font-extrabold text-xs flex items-center justify-center shrink-0 shadow-xs">
+                  <div className="w-8 h-8 rounded-lg bg-[#8B5CF6] text-white font-bold text-xs flex items-center justify-center shrink-0">
                     {session.user?.name ? session.user.name.charAt(0).toUpperCase() : 'U'}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-extrabold text-slate-900 truncate">
-                      {session.user?.name || 'Customer Account'}
+                    <div className="text-xs font-bold text-white truncate">
+                      {session.user?.name || 'User Account'}
                     </div>
-                    <div className="text-[10px] text-slate-500 font-medium truncate">
-                      {session.user?.email}
-                    </div>
+                    <div className="text-[10px] text-slate-400 truncate">{session.user?.email}</div>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5 shrink-0">
-                  <Link
-                    href="/requests"
-                    onClick={handleClose}
-                    className="px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#7C3AED] text-xs font-bold transition-colors flex items-center gap-1 border border-purple-200"
-                  >
-                    <ShoppingBag size={12} />
-                    <span>Requests</span>
-                  </Link>
-                  <Link
-                    href="/account"
-                    onClick={handleClose}
-                    className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors"
-                  >
-                    Profile
-                  </Link>
-                </div>
+                <Link
+                  href="/dashboard"
+                  onClick={handleClose}
+                  className="px-3 py-1.5 rounded-lg bg-[#8B5CF6]/20 hover:bg-[#8B5CF6]/35 text-[#22D3EE] text-xs font-semibold border border-[#8B5CF6]/35 transition-colors shrink-0"
+                >
+                  Dashboard
+                </Link>
               </div>
 
-              <NavLogoutButton className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-rose-50 hover:bg-rose-100/90 text-rose-600 hover:text-rose-700 border border-rose-200 text-xs font-bold transition-all shadow-xs cursor-pointer h-9.5" />
+              <NavLogoutButton className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-semibold transition-all cursor-pointer h-9" />
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-2">
               <Link
                 href="/login"
                 onClick={handleClose}
-                className="py-2.5 px-4 rounded-xl bg-white border border-slate-200 text-slate-800 text-xs font-extrabold hover:bg-slate-100 text-center transition-colors shadow-xs"
+                className="py-2.5 px-4 rounded-xl bg-[#17152B] border border-white/15 text-slate-100 text-xs font-semibold hover:bg-white/10 text-center transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 href="/signup"
                 onClick={handleClose}
-                className="py-2.5 px-4 rounded-xl bg-[#7C3AED] text-white text-xs font-extrabold hover:bg-[#6D28D9] text-center transition-all shadow-sm shadow-purple-200"
+                className="py-2.5 px-4 rounded-xl bg-[#8B5CF6] text-white text-xs font-semibold hover:bg-[#7C3AED] text-center transition-all"
               >
-                Get Started
+                Create Account
               </Link>
             </div>
           )}
         </div>
-
       </aside>
     </div>
   );
@@ -317,8 +343,9 @@ export function MobileNavDrawer({ session, controlledOpen, onClose, hideTrigger 
     <>
       {!hideTrigger && (
         <button
-          onClick={handleOpen}
-          className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition-all cursor-pointer border border-slate-200 flex items-center justify-center"
+          type="button"
+          onClick={() => setInternalOpen(true)}
+          className="p-2 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-100 transition-all cursor-pointer border border-white/10 flex items-center justify-center"
           aria-label="Open Navigation Drawer"
         >
           <Menu className="w-5 h-5" />

@@ -19,10 +19,10 @@ interface PageGuardProps {
   children: ReactNode;
   navbar: ReactNode;
   footer: ReactNode;
-  liveChat: ReactNode;
+  liveChat?: ReactNode;
 }
 
-export function PageGuard({ children, navbar, footer, liveChat }: PageGuardProps) {
+export function PageGuard({ children, navbar, footer, liveChat = null }: PageGuardProps) {
   const pathname = usePathname();
   const { data: session } = useSession();
   const [settings, setSettings] = useState<SiteSettings | null>(null);
@@ -40,9 +40,9 @@ export function PageGuard({ children, navbar, footer, liveChat }: PageGuardProps
         setSettings(data.settings);
         return data.settings;
       }
-    } catch (error: any) {
-      if (error?.name !== 'AbortError') {
-        console.warn('Site control fetch info:', error?.message || error);
+    } catch (error: unknown) {
+      if (error instanceof Error && error.name !== 'AbortError') {
+        console.warn('Site control fetch info:', error.message);
       }
     } finally {
       setLoading(false);
@@ -51,7 +51,25 @@ export function PageGuard({ children, navbar, footer, liveChat }: PageGuardProps
   };
 
   useEffect(() => {
-    fetchSettings();
+    let active = true;
+    (async () => {
+      try {
+        const res = await fetch('/api/site-control', { cache: 'no-store' });
+        if (active && res.ok) {
+          const data = await res.json();
+          setSettings(data.settings);
+        }
+      } catch (error: unknown) {
+        if (error instanceof Error && error.name !== 'AbortError') {
+          console.warn('Site control fetch info:', error.message);
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    })();
+    return () => {
+      active = false;
+    };
   }, [pathname, isAdmin]);
 
   const handleRefreshStatus = async () => {
@@ -65,6 +83,12 @@ export function PageGuard({ children, navbar, footer, liveChat }: PageGuardProps
   };
 
   const isAdminRoute = pathname?.startsWith('/admin');
+  const isPlatformDarkRoute =
+    pathname === '/' ||
+    pathname?.startsWith('/mind-arena') ||
+    pathname?.startsWith('/explore') ||
+    pathname?.startsWith('/discover') ||
+    pathname?.startsWith('/dashboard');
   const { isCollapsed } = useSidebar();
 
   const renderNormalPageLayout = (content: ReactNode) => {
@@ -80,7 +104,10 @@ export function PageGuard({ children, navbar, footer, liveChat }: PageGuardProps
     }
 
     return (
-      <div className="min-h-screen flex flex-col bg-white pb-20 lg:pb-0">
+      <div
+        className={`min-h-screen flex flex-col pb-20 lg:pb-0 ${isPlatformDarkRoute ? 'bg-[#090D18] text-slate-50 sdh-platform' : 'bg-white text-slate-900'
+          }`}
+      >
         {navbar}
         <div className={`flex-1 flex flex-col ${isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-[272px]'} min-w-0 transition-all duration-300 ease-in-out`}>
           <BrandSwitcherBanner />

@@ -6,13 +6,13 @@ import { usePathname } from 'next/navigation';
 
 interface Message {
   id: string;
-  sender: 'suzu' | 'admin';
+  sender: 'sara' | 'admin';
   text: string;
   quickActions?: string[];
   timestamp: string;
 }
 
-export function SuzuWidget() {
+export function SaraWidget() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -20,8 +20,8 @@ export function SuzuWidget() {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: '1',
-      sender: 'suzu',
-      text: '🤖 **Hello Admin! I am SUZU, your AI Admin Copilot.**\n\nI can analyze store sales, check security firewall alerts, monitor traffic, and help you manage Sandy Digital Hub in real time. How can I help you today?',
+      sender: 'sara',
+      text: '🤖 **Hello Admin! I am SARA Ai, your AI Admin Copilot.**\n\nI can analyze store sales, check security firewall alerts, monitor traffic, and help you manage Sandy Digital Hub in real time. How can I help you today?',
       quickActions: [
         'Show today sales & order summary',
         'Check security firewall status',
@@ -57,7 +57,7 @@ export function SuzuWidget() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/admin/suzu', {
+      const res = await fetch('/api/admin/sara', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ query: queryText }),
@@ -65,56 +65,56 @@ export function SuzuWidget() {
 
       if (res.ok) {
         const data = await res.json();
-        const suzuMsg: Message = {
+        const saraMsg: Message = {
           id: (Date.now() + 1).toString(),
-          sender: 'suzu',
-          text: data.reply || 'SUZU AI processed your request.',
+          sender: 'sara',
+          text: data.reply || 'SARA Ai processed your request.',
           quickActions: data.quickActions || [],
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         };
-        setMessages((prev) => [...prev, suzuMsg]);
+        setMessages((prev) => [...prev, saraMsg]);
       } else {
         setMessages((prev) => [
           ...prev,
           {
             id: (Date.now() + 1).toString(),
-            sender: 'suzu',
-            text: '⚠️ Unable to connect to SUZU AI server. Please try again.',
+            sender: 'sara',
+            text: '⚠️ Unable to connect to SARA Ai server. Please try again.',
             timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           }
         ]);
       }
     } catch (error) {
-      console.error('SUZU Agent error:', error);
+      console.error('SARA Ai Agent error:', error);
     } finally {
       setLoading(false);
     }
   };
 
-  // Only render SUZU widget inside Admin routes
+  // Only render SARA Ai widget inside Admin routes
   if (!pathname?.startsWith('/admin')) {
     return null;
   }
 
   return (
     <div className="fixed bottom-6 right-6 z-[99999]">
-      {/* Floating SUZU Button */}
+      {/* Floating SARA Ai Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
           className="relative group bg-gray-900 hover:bg-black text-white p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center border-2 border-purple-500/50 cursor-pointer"
-          title="SUZU AI Admin Copilot"
+          title="SARA Ai Admin Copilot"
         >
           <span className="absolute -inset-1 rounded-full bg-[#7C3AED] opacity-40 group-hover:opacity-75 animate-ping"></span>
           <div className="relative z-10 flex items-center gap-2">
             <Bot size={24} className="text-[#7C3AED]" />
-            <span className="text-xs font-black text-white hidden sm:inline-block pr-1">SUZU AI</span>
+            <span className="text-xs font-black text-white hidden sm:inline-block pr-1">SARA Ai</span>
           </div>
           <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full z-20"></span>
         </button>
       )}
 
-      {/* SUZU AI Assistant Chat Drawer */}
+      {/* SARA Ai Assistant Chat Drawer */}
       {isOpen && (
         <div className="bg-white border border-gray-200 rounded-3xl shadow-2xl w-[360px] sm:w-[420px] h-[580px] max-h-[85vh] flex flex-col overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
           {/* Drawer Header */}
@@ -126,7 +126,7 @@ export function SuzuWidget() {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-black text-sm text-white">SUZU AI</h3>
+                  <h3 className="font-black text-sm text-white">SARA Ai</h3>
                   <span className="px-2 py-0.5 rounded-md bg-[#7C3AED]/20 text-[#7C3AED] text-[9px] font-black uppercase border border-[#7C3AED]/30">
                     Copilot
                   </span>
@@ -182,11 +182,10 @@ export function SuzuWidget() {
                 className={`flex flex-col ${msg.sender === 'admin' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] p-3.5 rounded-2xl text-xs leading-relaxed space-y-2 ${
-                    msg.sender === 'admin'
-                      ? 'bg-[#7C3AED] text-white font-semibold rounded-br-none shadow-sm'
-                      : 'bg-white border border-gray-200 text-gray-900 rounded-bl-none shadow-sm font-medium'
-                  }`}
+                  className={`max-w-[88%] p-3.5 rounded-2xl text-xs leading-relaxed space-y-2 ${msg.sender === 'admin'
+                    ? 'bg-[#7C3AED] text-white font-semibold rounded-br-none shadow-sm'
+                    : 'bg-white border border-gray-200 text-gray-900 rounded-bl-none shadow-sm font-medium'
+                    }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
 
@@ -213,7 +212,7 @@ export function SuzuWidget() {
             {loading && (
               <div className="flex items-center gap-2 text-gray-500 text-xs font-semibold bg-white p-3 rounded-2xl border border-gray-200 w-fit">
                 <Loader2 size={15} className="animate-spin text-[#7C3AED]" />
-                <span>SUZU is analyzing store data...</span>
+                <span>SARA Ai is analyzing store data...</span>
               </div>
             )}
 
@@ -233,7 +232,7 @@ export function SuzuWidget() {
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask SUZU AI about sales, users, firewall..."
+                placeholder="Ask SARA Ai about sales, users, firewall..."
                 className="flex-1 bg-gray-50 text-gray-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#7C3AED] outline-none placeholder:text-gray-400"
               />
               <button

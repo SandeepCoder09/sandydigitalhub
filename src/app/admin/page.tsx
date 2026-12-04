@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars, @typescript-eslint/no-require-imports, @next/next/no-img-element, @next/next/no-sync-scripts, react/no-unescaped-entities */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/authOptions";
 import { redirect } from "next/navigation";
@@ -35,7 +35,7 @@ export default async function AdminDashboard() {
     totalOrders = await Order.countDocuments();
     totalUsers = await User.countDocuments({ role: 'CUSTOMER' });
     totalServices = await Service.countDocuments();
-    
+
     const revenueResult = await Order.aggregate([
       { $match: { paymentStatus: 'PAID' } },
       { $group: { _id: null, totalRevenue: { $sum: '$total' } } }
@@ -135,9 +135,8 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <h2 className="text-xl sm:text-3xl font-black text-gray-900">₹{revenue.toLocaleString('en-IN')}</h2>
-            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-extrabold text-emerald-600">
-              <span>↑ 12.4%</span>
-              <span className="text-gray-400 font-medium">vs last month</span>
+            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-bold text-gray-500">
+              <span>Today: ₹{todayRevenue.toLocaleString('en-IN')}</span>
             </div>
           </div>
         </div>
@@ -152,9 +151,8 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <h2 className="text-xl sm:text-3xl font-black text-gray-900">{totalOrders}</h2>
-            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-extrabold text-emerald-600">
-              <span>↑ 8.1%</span>
-              <span className="text-gray-400 font-medium">98% rate</span>
+            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-bold text-gray-500">
+              <span>Recorded bookings</span>
             </div>
           </div>
         </div>
@@ -169,9 +167,8 @@ export default async function AdminDashboard() {
           </div>
           <div>
             <h2 className="text-xl sm:text-3xl font-black text-gray-900">{totalUsers}</h2>
-            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-extrabold text-emerald-600">
-              <span>↑ 5.2%</span>
-              <span className="text-gray-400 font-medium">clients</span>
+            <div className="flex items-center gap-1 mt-0.5 sm:mt-1 text-[10px] sm:text-[11px] font-bold text-gray-500">
+              <span>Registered clients</span>
             </div>
           </div>
         </div>
@@ -288,11 +285,10 @@ export default async function AdminDashboard() {
                       ₹{order.total}
                     </td>
                     <td className="p-4">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
-                        order.paymentStatus === 'PAID'
-                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                          : 'bg-amber-100 text-amber-800 border border-amber-200'
-                      }`}>
+                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${order.paymentStatus === 'PAID'
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-amber-100 text-amber-800 border border-amber-200'
+                        }`}>
                         {order.paymentStatus}
                       </span>
                     </td>

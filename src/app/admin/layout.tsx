@@ -1,6 +1,6 @@
 import { AdminSidebar } from '@/components/admin/AdminSidebar';
 import { AdminHeader } from '@/components/admin/AdminHeader';
-import { SuzuWidget } from '@/components/SuzuWidget';
+import { SaraWidget } from '@/components/SaraWidget';
 
 export default function AdminLayout({
   children,
@@ -16,7 +16,7 @@ export default function AdminLayout({
           {children}
         </main>
       </div>
-      <SuzuWidget />
+      <SaraWidget />
     </div>
   );
 }

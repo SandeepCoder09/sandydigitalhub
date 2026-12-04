@@ -1,0 +1,161 @@
+import Link from 'next/link';
+import {
+  ArrowRight,
+  BrainCircuit,
+  Code2,
+  Compass,
+  Clock,
+  ShieldCheck,
+  Wrench,
+} from 'lucide-react';
+import { FUTURE_EXPERIENCE_MODULES } from '@/lib/mind-arena/types';
+import {
+  GlassPanel,
+  PlatformBadge,
+  SectionHeader,
+} from '@/components/platform/DesignPrimitives';
+
+const LIVE_WORLDS = [
+  {
+    slug: 'mind-arena',
+    title: 'Mind Arena',
+    subtitle: 'Flagship Cognitive Gaming',
+    description:
+      'Six playable reflex, memory, numerical speed, logic, and perception challenges engineered for zero-friction browser play.',
+    href: '/mind-arena',
+    badge: 'LIVE FLAGSHIP',
+    icon: BrainCircuit,
+    tone: 'cyan' as const,
+  },
+  {
+    slug: 'digital-tools',
+    title: 'Browser Utility Suite',
+    subtitle: 'Zero-Upload Local Utilities',
+    description:
+      'Instant browser tools including image compression, cropping, PDF conversion, QR generation, and password strength generators.',
+    href: '/tools',
+    badge: 'LIVE TOOLS',
+    icon: Wrench,
+    tone: 'purple' as const,
+  },
+  {
+    slug: 'citizen-services',
+    title: 'Citizen & Form Facilitation',
+    subtitle: 'SARA Digital Services Hub',
+    description:
+      'Independent guided assistance for document applications, request tracking, partner center lookups, and verification checklists.',
+    href: '/services',
+    badge: 'LIVE PORTAL',
+    icon: ShieldCheck,
+    tone: 'emerald' as const,
+  },
+  {
+    slug: 'digital-studio',
+    title: 'Sandy Digital Studio',
+    subtitle: 'Full-Stack Web & App Engineering',
+    description:
+      'Custom web applications, UI/UX engineering, interactive digital products, transparent project pricing, and portfolio case studies.',
+    href: '/studio',
+    badge: 'STUDIO',
+    icon: Code2,
+    tone: 'purple' as const,
+  },
+];
+
+export function PlatformWorldsSection() {
+  return (
+    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#090D18] via-[#0D1121] to-[#090D18] border-b border-white/10">
+      <div className="container mx-auto max-w-7xl space-y-12">
+        <SectionHeader
+          eyebrow="Platform Ecosystem"
+          eyebrowTone="cyan"
+          title="One Connected Digital Universe"
+          description="Access active live divisions immediately, or preview upcoming architectural worlds currently in planning."
+          action={
+            <Link
+              href="/explore"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/15 px-4 py-2.5 text-xs sm:text-sm font-semibold text-slate-100 transition-colors"
+            >
+              <Compass size={16} className="text-[#22D3EE]" />
+              <span>Open Full Explore Directory</span>
+              <ArrowRight size={15} />
+            </Link>
+          }
+        />
+
+        {/* Active Live Worlds */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {LIVE_WORLDS.map((world) => {
+            const Icon = world.icon;
+            return (
+              <Link
+                key={world.slug}
+                href={world.href}
+                className="group rounded-2xl p-5 sdh-glass hover:border-[#22D3EE]/45 transition-all flex flex-col justify-between space-y-5"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-10 h-10 rounded-xl bg-[#17152B] border border-[#8B5CF6]/35 text-[#22D3EE] flex items-center justify-center">
+                      <Icon size={20} />
+                    </div>
+                    <PlatformBadge tone={world.tone}>{world.badge}</PlatformBadge>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="text-[11px] font-mono-tech text-[#22D3EE]">{world.subtitle}</div>
+                    <h3 className="font-display text-lg font-bold text-white group-hover:text-[#22D3EE] transition-colors">
+                      {world.title}
+                    </h3>
+                    <p className="text-xs text-slate-300/90 leading-relaxed">{world.description}</p>
+                  </div>
+                </div>
+
+                <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-semibold text-slate-200 group-hover:text-[#22D3EE]">
+                  <span>Open World</span>
+                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+
+        {/* Upcoming Horizon Modules (Strictly marked Coming Soon) */}
+        <GlassPanel className="p-5 sm:p-7 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
+            <div className="space-y-1">
+              <div className="text-[11px] font-mono-tech uppercase tracking-wider text-amber-300">
+                Architectural Horizon · Preview Only
+              </div>
+              <h3 className="font-display text-lg sm:text-xl font-bold text-white">
+                Future SANDY DIGITAL HUB Modules
+              </h3>
+            </div>
+            <PlatformBadge tone="amber">
+              <Clock size={12} /> Coming Soon Roadmap
+            </PlatformBadge>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {FUTURE_EXPERIENCE_MODULES.map((mod) => (
+              <Link
+                key={mod.slug}
+                href={mod.href}
+                className="rounded-xl bg-[#090D18]/80 border border-white/10 hover:border-[#8B5CF6]/40 p-4 space-y-2 transition-colors group"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-display text-sm font-semibold text-slate-100 group-hover:text-[#C4B5FD] transition-colors">
+                    {mod.title}
+                  </span>
+                  <span className="text-[9.5px] font-mono-tech uppercase px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-400/25 shrink-0">
+                    Coming Soon
+                  </span>
+                </div>
+                <p className="text-[11.5px] text-slate-400 leading-relaxed">{mod.tagline}</p>
+              </Link>
+            ))}
+          </div>
+        </GlassPanel>
+      </div>
+    </section>
+  );
+}

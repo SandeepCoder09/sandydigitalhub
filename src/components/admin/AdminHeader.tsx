@@ -5,10 +5,9 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
 import {
-  Shield, Bell, User, LogOut, Search, ChevronRight, CheckCircle2,
-  ExternalLink, Sparkles
+  Shield, User, LogOut, ChevronRight,
+  ExternalLink
 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { AdminCommandPalette } from './AdminCommandPalette';
 import { AdminNotificationCenter } from './AdminNotificationCenter';
 
@@ -19,6 +18,7 @@ export function AdminHeader() {
 
   const getBreadcrumbTitle = (path: string) => {
     if (path === '/admin') return 'Dashboard Overview';
+    if (path.startsWith('/admin/mind-arena')) return 'Mind Arena & Platform Modules';
     if (path.startsWith('/admin/orders')) return 'Manage Customer Orders';
     if (path.startsWith('/admin/users')) return 'Manage Registered Users';
     if (path.startsWith('/admin/services')) return 'Manage Services Catalog';

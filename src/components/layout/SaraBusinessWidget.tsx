@@ -9,10 +9,10 @@ import {
   RotateCcw, Bot
 } from 'lucide-react';
 
-const SUZU_BASE_URL = 'https://suzuai.vercel.app';
+const SARA_BASE_URL = process.env.NEXT_PUBLIC_SARA_URL || 'https://saraai.vercel.app';
 
-// System prompt for customer-facing SUZU on Sandy Digital Hub
-const CUSTOMER_SYSTEM_PROMPT = `You are SUZU, the friendly AI assistant for Sandy Digital Hub — a premium digital services & Jan Seva center in Fatehpur, UP, India.
+// System prompt for customer-facing SARA Ai on Sandy Digital Hub
+const CUSTOMER_SYSTEM_PROMPT = `You are SARA Ai, the friendly AI assistant for Sandy Digital Hub — a premium digital services & Jan Seva center in Fatehpur, UP, India.
 
 SERVICES YOU KNOW ABOUT:
 - Government Document Services: Aadhaar, PAN Card, Passport, Voter ID, Income Certificate, Domicile (Niwas), Caste (Jati), GST Registration, EPFO, Ration Card, Birth/Death Certificate
@@ -50,7 +50,7 @@ const QUICK_CHIPS = [
   '⏱️ How long for Passport?',
 ];
 
-export function SuzuBusinessWidget() {
+export function SaraBusinessWidget() {
   const pathname = usePathname();
   const { data: session } = useSession();
   const [isOpen, setIsOpen] = useState(false);
@@ -60,7 +60,7 @@ export function SuzuBusinessWidget() {
     {
       id: '1',
       role: 'assistant',
-      content: 'नमस्ते! 👋 I\'m SUZU, your Sandy Digital Hub assistant. I can help you with government document services, website development, or any other queries. How can I help you today?',
+      content: 'नमस्ते! 👋 I\'m SARA Ai, your Sandy Digital Hub assistant. I can help you with government document services, website development, or any other queries. How can I help you today?',
       timestamp: new Date(),
     }
   ]);
@@ -116,8 +116,8 @@ export function SuzuBusinessWidget() {
         content: m.content,
       }));
 
-      // Call SUZU brain API with customer system prompt injected as first message
-      const res = await fetch(`${SUZU_BASE_URL}/api/brain/chat`, {
+      // Call SARA Ai brain API with customer system prompt injected as first message
+      const res = await fetch(`${SARA_BASE_URL}/api/brain/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -162,7 +162,7 @@ export function SuzuBusinessWidget() {
   const speakText = async (text: string) => {
     if (isMuted) return;
     try {
-      const res = await fetch(`${SUZU_BASE_URL}/api/voice/synthesize`, {
+      const res = await fetch(`${SARA_BASE_URL}/api/voice/synthesize`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ text }),
@@ -226,7 +226,7 @@ export function SuzuBusinessWidget() {
       // Step 1: Transcribe
       const formData = new FormData();
       formData.append('file', audioBlob, 'recording.webm');
-      const transcribeRes = await fetch(`${SUZU_BASE_URL}/api/voice/transcribe`, {
+      const transcribeRes = await fetch(`${SARA_BASE_URL}/api/voice/transcribe`, {
         method: 'POST',
         body: formData,
       });
@@ -253,7 +253,7 @@ export function SuzuBusinessWidget() {
 
       // Step 2: Get AI response
       const historyForApi = [...messages, userMsg].map(m => ({ role: m.role, content: m.content }));
-      const chatRes = await fetch(`${SUZU_BASE_URL}/api/brain/chat`, {
+      const chatRes = await fetch(`${SARA_BASE_URL}/api/brain/chat`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -318,7 +318,7 @@ export function SuzuBusinessWidget() {
 
   return (
     <div className="fixed bottom-24 right-5 sm:bottom-6 sm:right-6 z-[99990]">
-      {/* Floating SUZU Business Button */}
+      {/* Floating SARA Ai Business Button */}
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
@@ -334,7 +334,7 @@ export function SuzuBusinessWidget() {
             <Sparkles size={16} className="text-blue-400" />
           </div>
           <div className="relative z-10">
-            <div className="text-xs font-black text-white leading-none">SUZU AI</div>
+            <div className="text-xs font-black text-white leading-none">SARA Ai</div>
             <div className="text-[9px] font-semibold text-blue-400/80 leading-none mt-0.5">Talk or Chat</div>
           </div>
           <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full z-20"></span>
@@ -369,7 +369,7 @@ export function SuzuBusinessWidget() {
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="font-black text-sm text-white">SUZU AI</span>
+                  <span className="font-black text-sm text-white">SARA Ai</span>
                   <span className="px-1.5 py-0.5 rounded-md text-[9px] font-black uppercase text-blue-400 border"
                     style={{ background: 'rgba(255,122,0,0.1)', borderColor: 'rgba(255,122,0,0.25)' }}
                   >
@@ -426,7 +426,7 @@ export function SuzuBusinessWidget() {
                   <div key={msg.id} className={`flex flex-col gap-1 ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
                     {msg.role === 'assistant' && (
                       <div className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-blue-400">
-                        <Sparkles size={8} /> SUZU AI
+                        <Sparkles size={8} /> SARA Ai
                       </div>
                     )}
                     <div
@@ -451,7 +451,7 @@ export function SuzuBusinessWidget() {
                 {isChatLoading && (
                   <div className="flex items-center gap-2 text-xs font-medium" style={{ color: '#64748B' }}>
                     <Loader2 size={13} className="animate-spin text-blue-400" />
-                    SUZU is thinking...
+                    SARA Ai is thinking...
                   </div>
                 )}
                 <div ref={messagesEndRef} />
@@ -488,7 +488,7 @@ export function SuzuBusinessWidget() {
                     type="text"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
-                    placeholder="Ask SUZU anything..."
+                    placeholder="Ask SARA Ai anything..."
                     className="flex-1 px-4 py-2.5 rounded-2xl text-xs font-medium outline-none transition-all"
                     style={{
                       background: 'rgba(255,255,255,0.06)',
@@ -574,10 +574,10 @@ export function SuzuBusinessWidget() {
                     background: voiceState === 'recording'
                       ? 'linear-gradient(135deg, #22C55E, #16A34A)'
                       : voiceState === 'speaking'
-                      ? 'linear-gradient(135deg, #8B5CF6, #7C3AED)'
-                      : voiceState === 'processing'
-                      ? 'linear-gradient(135deg, #FF7A00, #FF5500)'
-                      : 'linear-gradient(135deg, #FF7A00, #FF5500)',
+                        ? 'linear-gradient(135deg, #8B5CF6, #7C3AED)'
+                        : voiceState === 'processing'
+                          ? 'linear-gradient(135deg, #FF7A00, #FF5500)'
+                          : 'linear-gradient(135deg, #FF7A00, #FF5500)',
                     boxShadow: voiceState === 'recording'
                       ? '0 0 40px rgba(34,197,94,0.5)'
                       : '0 0 40px rgba(255,122,0,0.4)',
@@ -636,7 +636,7 @@ export function SuzuBusinessWidget() {
           }}
         >
           <Sparkles size={16} className="text-blue-400" />
-          <span className="text-xs font-black text-white">SUZU AI</span>
+          <span className="text-xs font-black text-white">SARA Ai</span>
           <ChevronDown size={13} className="text-slate-400 rotate-180" />
           <span className="absolute -top-1 -right-1 w-3 h-3 bg-emerald-400 border-2 border-gray-900 rounded-full"></span>
         </button>

@@ -18,44 +18,44 @@ export async function Navbar() {
 
   return (
     <>
-      {/* ─────────────────────────────────────────────────────────────
-          1. DESKTOP PERMANENT LEFT SIDEBAR (lg+)
-      ───────────────────────────────────────────────────────────── */}
+      {/* 1. Desktop Permanent Sidebar (lg+) */}
       <AppSidebar initialSession={session} />
 
-      {/* ─────────────────────────────────────────────────────────────
-          2. MOBILE TOP HEADER BAR (< lg)
-      ───────────────────────────────────────────────────────────── */}
-      <header className="lg:hidden sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md shadow-2xs">
+      {/* 2. Mobile Top Header Bar (< lg) */}
+      <header className="lg:hidden sticky top-0 z-40 w-full border-b border-[#8B5CF6]/20 bg-[#090D18]/95 backdrop-blur-xl text-slate-100">
         <div className="container mx-auto px-3 sm:px-6">
-          <div className="flex h-13 sm:h-14 items-center justify-between gap-2.5">
-            {/* Logo */}
-            <div className="flex items-center shrink-0">
-              <Link href="/" className="flex items-center transition-transform hover:scale-105 shrink-0">
+          <div className="flex h-14 items-center justify-between gap-2.5">
+            <Link href="/" className="flex items-center gap-2.5 min-w-0 shrink-0 group">
+              <div className="w-8 h-8 rounded-xl overflow-hidden ring-1 ring-[#8B5CF6]/40 shrink-0">
                 <Image
-                  src="/logo.png"
-                  alt="Sandy Digital Hub"
-                  width={130}
-                  height={36}
-                  className="h-7 sm:h-8 w-auto object-contain shrink-0 max-w-[125px] sm:max-w-[140px]"
+                  src="/icon.svg"
+                  alt="SANDY DIGITAL HUB"
+                  width={32}
+                  height={32}
+                  className="w-full h-full object-contain"
                   priority
                 />
-              </Link>
-            </div>
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-white leading-none truncate">
+                  SANDY DIGITAL HUB
+                </span>
+                <span className="text-[9px] font-mono-tech uppercase tracking-[0.14em] text-[#22D3EE] leading-tight mt-0.5">
+                  Explore Beyond Ordinary
+                </span>
+              </div>
+            </Link>
 
-            {/* Mobile Top Quick Actions (Language, Notification, Cart) */}
             <div className="flex items-center gap-1.5 shrink-0">
-              <LanguageNavToggle />
-              <NotificationBell />
-              <CartDrawer />
+              <LanguageNavToggle theme="dark" compact />
+              <NotificationBell theme="dark" />
+              <CartDrawer theme="dark" />
             </div>
           </div>
         </div>
       </header>
 
-      {/* ─────────────────────────────────────────────────────────────
-          3. MOBILE BOTTOM NAVIGATION DOCK (< lg)
-      ───────────────────────────────────────────────────────────── */}
+      {/* 3. Mobile Bottom Navigation Dock (< lg) */}
       <MobileBottomNav session={session} />
     </>
   );

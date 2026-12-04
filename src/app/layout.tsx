@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -7,20 +7,29 @@ import AuthProvider from "@/components/providers/AuthProvider";
 import { ToastProvider } from "@/components/ui/Toast";
 import { PageGuard } from "@/components/layout/PageGuard";
 import { VisitorTracker } from "@/components/layout/VisitorTracker";
-import { SuzuBusinessWidget } from "@/components/layout/SuzuBusinessWidget";
 import { CookieConsentPopup } from "@/components/layout/CookieConsentPopup";
 import { AnnouncementBanner } from "@/components/layout/AnnouncementBanner";
 
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SidebarProvider } from "@/context/SidebarContext";
+import { PlatformMotionProvider } from "@/components/platform/DesignPrimitives";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-heading" });
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-heading",
+});
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
-  title: "Sandy Digital Hub | Your One-Stop Digital Solution Center",
-  description: "Sandy Digital Hub provides premium Website Development, Mobile Apps, UI/UX Design, and Digital Services in Fatehpur and beyond.",
-  keywords: "Sandy Digital Hub, Website Development in Fatehpur, App Development in Fatehpur, Digital Services Near Me, Online Services Fatehpur, SEO, Web Design",
+  title: "SANDY DIGITAL HUB | Explore Beyond Ordinary.",
+  description:
+    "SANDY DIGITAL HUB (sandydigitalhub.org) — Interactive digital experience platform featuring Mind Arena mental skill games, future digital worlds, developer studio, and facilitation services.",
+  keywords:
+    "Sandy Digital Hub, Mind Arena, Brain Games, Cognitive Skill Platform, Digital Experience Platform, Web Development, Digital Tools",
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -29,10 +38,11 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   openGraph: {
-    title: "Sandy Digital Hub | Your One-Stop Digital Solution Center",
-    description: "Premium Website Development, Mobile Apps, and Digital Services.",
-    url: "https://sandydigitalhub.com",
-    siteName: "Sandy Digital Hub",
+    title: "SANDY DIGITAL HUB | Explore Beyond Ordinary.",
+    description:
+      "Home of Mind Arena — browser-based mental skill gaming, interactive digital experiences, and technology services.",
+    url: "https://sandydigitalhub.org",
+    siteName: "SANDY DIGITAL HUB",
     type: "website",
   },
 };
@@ -44,17 +54,21 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${manrope.variable} font-sans min-h-screen flex flex-col antialiased`}>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans min-h-screen flex flex-col antialiased`}
+      >
         <AuthProvider>
           <LanguageProvider>
             <SidebarProvider>
               <ToastProvider>
-                <VisitorTracker />
-                <AnnouncementBanner />
-                <PageGuard navbar={<Navbar />} footer={<Footer />} liveChat={<SuzuBusinessWidget />}>
-                  {children}
-                </PageGuard>
-                <CookieConsentPopup />
+                <PlatformMotionProvider>
+                  <VisitorTracker />
+                  <AnnouncementBanner />
+                  <PageGuard navbar={<Navbar />} footer={<Footer />}>
+                    {children}
+                  </PageGuard>
+                  <CookieConsentPopup />
+                </PlatformMotionProvider>
               </ToastProvider>
             </SidebarProvider>
           </LanguageProvider>
