@@ -96,7 +96,7 @@ export function CustomerNotificationsPage() {
         setNotifs(data.notifications || []);
         setUnreadCount(data.unreadCount || 0);
       }
-    } catch {}
+    } catch { }
     finally { setLoading(false); }
   }, []);
 
@@ -116,7 +116,7 @@ export function CustomerNotificationsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids: [id] }),
       });
-    } catch {}
+    } catch { }
   };
 
   const markAllRead = async () => {
@@ -128,7 +128,7 @@ export function CustomerNotificationsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ markAll: true }),
       });
-    } catch {}
+    } catch { }
   };
 
   const openNotif = (n: Notif) => {
@@ -140,9 +140,9 @@ export function CustomerNotificationsPage() {
   const filtered = notifs.filter(n => {
     const matchTab =
       tab === 'ALL' ? true :
-      tab === 'UNREAD' ? !n.isRead :
-      tab === 'ORDERS' ? !n.isAnnouncement && n.type.startsWith('ORDER') :
-      n.isAnnouncement;
+        tab === 'UNREAD' ? !n.isRead :
+          tab === 'ORDERS' ? !n.isAnnouncement && n.type.startsWith('ORDER') :
+            n.isAnnouncement;
     const matchSearch = !search ||
       n.title.toLowerCase().includes(search.toLowerCase()) ||
       n.body.toLowerCase().includes(search.toLowerCase());
@@ -200,11 +200,10 @@ export function CustomerNotificationsPage() {
             <button
               key={t}
               onClick={() => setTab(t)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                tab === t
-                  ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
-                  : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
-              }`}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${tab === t
+                ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
+                : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
+                }`}
             >
               {t === 'ALL' && <Bell size={12} />}
               {t === 'UNREAD' && <span className="w-2 h-2 rounded-full bg-current" />}
@@ -212,9 +211,8 @@ export function CustomerNotificationsPage() {
               {t === 'PLATFORM' && <Megaphone size={12} />}
               {t === 'ALL' ? 'All' : t === 'UNREAD' ? 'Unread' : t === 'ORDERS' ? 'My Orders' : 'Platform'}
               {tabCounts[t] > 0 && (
-                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-md ${
-                  tab === t ? 'bg-white/20' : 'bg-gray-100'
-                }`}>
+                <span className={`text-[10px] font-black px-1.5 py-0.5 rounded-md ${tab === t ? 'bg-white/20' : 'bg-gray-100'
+                  }`}>
                   {tabCounts[t]}
                 </span>
               )}
@@ -270,13 +268,12 @@ export function CustomerNotificationsPage() {
                     <button
                       key={n.id}
                       onClick={() => openNotif(n)}
-                      className={`w-full text-left rounded-2xl border p-4 transition-all cursor-pointer group flex items-start gap-4 ${
-                        isActive
-                          ? 'bg-violet-50 border-violet-300 shadow-sm shadow-violet-100'
-                          : !n.isRead
+                      className={`w-full text-left rounded-2xl border p-4 transition-all cursor-pointer group flex items-start gap-4 ${isActive
+                        ? 'bg-violet-50 border-violet-300 shadow-sm shadow-violet-100'
+                        : !n.isRead
                           ? 'bg-white border-violet-100 hover:border-violet-200 shadow-xs hover:shadow-sm'
                           : 'bg-white border-gray-200 hover:border-gray-300 shadow-xs'
-                      }`}
+                        }`}
                     >
                       {/* Icon */}
                       <div className={`p-2.5 rounded-xl shrink-0 ${conf.bg} mt-0.5`}>

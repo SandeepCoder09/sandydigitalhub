@@ -8,7 +8,7 @@ type QRType = "url" | "upi" | "wifi" | "text";
 
 export default function QrGeneratorPage() {
   const [qrType, setQrType] = useState<QRType>("url");
-  
+
   // Custom inputs
   const [urlInput, setUrlInput] = useState("https://sandydigitalhub.com");
   const [upiVpa, setUpiVpa] = useState("8756454282@upi");
@@ -54,7 +54,7 @@ export default function QrGeneratorPage() {
     const encodedText = encodeURIComponent(text);
     const fgClean = fgColor.replace("#", "");
     const bgClean = bgColor.replace("#", "");
-    
+
     // High-res QR URL
     const chartUrl = `https://quickchart.io/qr?text=${encodedText}&size=400&dark=${fgClean}&light=${bgClean}&margin=2`;
     setQrDataUrl(chartUrl);
@@ -91,11 +91,10 @@ export default function QrGeneratorPage() {
             <button
               key={tab.id}
               onClick={() => setQrType(tab.id as QRType)}
-              className={`px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all ${
-                qrType === tab.id
+              className={`px-4 py-2.5 rounded-xl text-sm font-semibold border transition-all ${qrType === tab.id
                   ? "border-purple-500 bg-purple-500 text-white shadow-md"
                   : "border-gray-200 bg-white text-gray-600 hover:bg-gray-100"
-              }`}
+                }`}
             >
               {tab.label}
             </button>

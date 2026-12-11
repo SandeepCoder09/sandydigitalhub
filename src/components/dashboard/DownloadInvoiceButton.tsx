@@ -5,7 +5,7 @@ import { generateInvoice } from '@/lib/invoice';
 
 export function DownloadInvoiceButton({ order, user }: { order: any; user: any }) {
   return (
-    <button 
+    <button
       onClick={() => generateInvoice(order, user)}
       className="text-[#7C3AED] hover:underline cursor-pointer"
     >

@@ -88,17 +88,15 @@ export function ServicesCatalogClient({ initialServices }: ServicesCatalogClient
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full sm:rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0 shadow-2xs ${
-                  isSelected
-                    ? 'bg-[#7C3AED] text-white shadow-xs scale-[1.02]'
-                    : 'bg-slate-100 hover:bg-purple-50 text-slate-600 hover:text-[#7C3AED] border border-slate-200/70'
-                }`}
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full sm:rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 shrink-0 shadow-2xs ${isSelected
+                  ? 'bg-[#7C3AED] text-white shadow-xs scale-[1.02]'
+                  : 'bg-slate-100 hover:bg-purple-50 text-slate-600 hover:text-[#7C3AED] border border-slate-200/70'
+                  }`}
               >
                 <span>{cat === 'ALL' ? t('All Services', 'All Services') : cat}</span>
                 <span
-                  className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${
-                    isSelected ? 'bg-white/25 text-white' : 'bg-slate-200/80 text-slate-600'
-                  }`}
+                  className={`text-[10px] font-black px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-slate-200/80 text-slate-600'
+                    }`}
                 >
                   {count}
                 </span>

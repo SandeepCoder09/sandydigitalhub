@@ -1,4 +1,4 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export interface IOrderItem {
   serviceId: mongoose.Types.ObjectId;
@@ -31,9 +31,14 @@ export interface IOrder extends Document {
   tax: number;
   total: number;
   commission?: IOrderCommission;
-  paymentMethod: 'online' | 'pay_at_shop';
-  paymentStatus: 'PENDING' | 'PAID' | 'FAILED';
-  orderStatus: 'PENDING' | 'AWAITING_CUSTOMER_VISIT' | 'PROCESSING' | 'COMPLETED' | 'CANCELLED';
+  paymentMethod: "online" | "pay_at_shop";
+  paymentStatus: "PENDING" | "PAID" | "FAILED";
+  orderStatus:
+    | "PENDING"
+    | "AWAITING_CUSTOMER_VISIT"
+    | "PROCESSING"
+    | "COMPLETED"
+    | "CANCELLED";
   assignedStaffId?: mongoose.Types.ObjectId;
   timeline?: IOrderTimeline[];
   razorpayOrderId?: string;
@@ -50,14 +55,18 @@ export interface IOrder extends Document {
 const orderSchema = new Schema<IOrder>(
   {
     customOrderId: { type: String, unique: true, sparse: true, index: true },
-    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    userId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     partnerId: { type: String, default: null, index: true },
     customerName: { type: String },
     customerPhone: { type: String },
     customerEmail: { type: String },
     services: [
       {
-        serviceId: { type: Schema.Types.ObjectId, ref: 'Service', required: true },
+        serviceId: {
+          type: Schema.Types.ObjectId,
+          ref: "Service",
+          required: true,
+        },
         title: { type: String, required: true },
         price: { type: Number, required: true },
         quantity: { type: Number, required: true, default: 1 },
@@ -70,20 +79,34 @@ const orderSchema = new Schema<IOrder>(
       partnerEarnings: { type: Number, default: 0 },
       platformFee: { type: Number, default: 0 },
     },
-    paymentMethod: { type: String, enum: ['online', 'pay_at_shop'], required: true },
-    paymentStatus: { type: String, enum: ['PENDING', 'PAID', 'FAILED'], default: 'PENDING' },
+    paymentMethod: {
+      type: String,
+      enum: ["online", "pay_at_shop"],
+      required: true,
+    },
+    paymentStatus: {
+      type: String,
+      enum: ["PENDING", "PAID", "FAILED"],
+      default: "PENDING",
+    },
     orderStatus: {
       type: String,
-      enum: ['PENDING', 'AWAITING_CUSTOMER_VISIT', 'PROCESSING', 'COMPLETED', 'CANCELLED'],
-      default: 'PENDING',
+      enum: [
+        "PENDING",
+        "AWAITING_CUSTOMER_VISIT",
+        "PROCESSING",
+        "COMPLETED",
+        "CANCELLED",
+      ],
+      default: "PENDING",
     },
-    assignedStaffId: { type: Schema.Types.ObjectId, ref: 'User' },
+    assignedStaffId: { type: Schema.Types.ObjectId, ref: "User" },
     timeline: [
       {
         status: { type: String, required: true },
         timestamp: { type: Date, default: Date.now },
-        note: { type: String, default: '' },
-        updatedBy: { type: String, default: 'System' },
+        note: { type: String, default: "" },
+        updatedBy: { type: String, default: "System" },
       },
     ],
     razorpayOrderId: { type: String },
@@ -95,7 +118,7 @@ const orderSchema = new Schema<IOrder>(
     reviewText: { type: String },
     createdAt: { type: Date, default: Date.now },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Compound indexes for user requests, partner dashboards, and order tracking
@@ -104,4 +127,5 @@ orderSchema.index({ partnerId: 1, orderStatus: 1, createdAt: -1 });
 orderSchema.index({ paymentStatus: 1, orderStatus: 1, createdAt: -1 });
 orderSchema.index({ createdAt: -1 });
 
-export const Order: Model<IOrder> = mongoose.models.Order || mongoose.model<IOrder>('Order', orderSchema);
+export const Order: Model<IOrder> =
+  mongoose.models.Order || mongoose.model<IOrder>("Order", orderSchema);

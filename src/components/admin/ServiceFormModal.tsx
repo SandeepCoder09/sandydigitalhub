@@ -166,7 +166,7 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
     image: "",
     status: "ACTIVE",
   });
-  
+
   const [selectedPresetId, setSelectedPresetId] = useState<string>("");
   const [imageMode, setImageMode] = useState<'upload' | 'gallery' | 'url'>('upload');
   const [existingImages, setExistingImages] = useState<string[]>([]);
@@ -281,10 +281,10 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
     setError("");
 
     try {
-      const url = initialData 
-        ? `/api/services/${initialData._id}` 
+      const url = initialData
+        ? `/api/services/${initialData._id}`
         : '/api/services';
-        
+
       const method = initialData ? 'PUT' : 'POST';
 
       const res = await fetch(url, {
@@ -325,7 +325,7 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
           <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
             {initialData ? 'Edit Service' : 'Add New Service'}
           </h2>
-          <button 
+          <button
             onClick={onClose}
             className="text-gray-500 hover:text-gray-900 transition-colors p-2 rounded-lg bg-gray-50"
           >
@@ -362,7 +362,7 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Title with Preset Dropdown & Custom Input */}
             <div className="space-y-2">
               <label className="text-xs sm:text-sm font-medium text-gray-700">Service Title</label>
@@ -444,9 +444,8 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
                   <button
                     type="button"
                     onClick={() => setImageMode('upload')}
-                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${
-                      imageMode === 'upload' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${imageMode === 'upload' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
+                      }`}
                   >
                     <Upload size={12} />
                     <span>Upload</span>
@@ -454,9 +453,8 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
                   <button
                     type="button"
                     onClick={() => setImageMode('gallery')}
-                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${
-                      imageMode === 'gallery' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${imageMode === 'gallery' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
+                      }`}
                   >
                     <ImageIcon size={12} />
                     <span>Server Photos ({existingImages.length})</span>
@@ -464,9 +462,8 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
                   <button
                     type="button"
                     onClick={() => setImageMode('url')}
-                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${
-                      imageMode === 'url' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
-                    }`}
+                    className={`px-2.5 py-1 rounded-lg transition-all inline-flex items-center gap-1 ${imageMode === 'url' ? 'bg-[#7C3AED] text-gray-900 font-bold' : 'text-gray-500 hover:text-gray-900'
+                      }`}
                   >
                     <LinkIcon size={12} />
                     <span>URL</span>
@@ -519,9 +516,8 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
                           <div
                             key={idx}
                             onClick={() => setFormData(prev => ({ ...prev, image: imgPath }))}
-                            className={`relative h-20 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${
-                              isSelected ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/30 scale-95' : 'border-gray-200 hover:border-white/30'
-                            }`}
+                            className={`relative h-20 rounded-lg overflow-hidden border-2 cursor-pointer transition-all ${isSelected ? 'border-[#7C3AED] ring-2 ring-[#7C3AED]/30 scale-95' : 'border-gray-200 hover:border-white/30'
+                              }`}
                           >
                             <Image
                               src={imgPath}
@@ -564,9 +560,9 @@ export function ServiceFormModal({ isOpen, onClose, initialData, onSuccess }: Pr
                     <span>Selected Photo Path: <code className="text-[#7C3AED] font-mono">{formData.image}</code></span>
                   </div>
                   <div className="w-full h-36 bg-white rounded-xl border border-gray-200 overflow-hidden flex items-center justify-center relative">
-                    <Image 
-                      src={formData.image} 
-                      alt="Preview" 
+                    <Image
+                      src={formData.image}
+                      alt="Preview"
                       fill
                       className="object-contain"
                       unoptimized

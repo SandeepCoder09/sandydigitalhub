@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
-import { ContactEnquiry } from '@/models/ContactEnquiry';
-import { Order } from '@/models/Order';
-import { handleApiError, AppError } from '@/lib/errors';
-import { contactEnquirySchema } from '@/lib/validation/schemas';
+import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/db";
+import { ContactEnquiry } from "@/models/ContactEnquiry";
+import { Order } from "@/models/Order";
+import { handleApiError, AppError } from "@/lib/errors";
+import { contactEnquirySchema } from "@/lib/validation/schemas";
 
 function generateEnquiryNumber(): string {
   const year = new Date().getFullYear();
@@ -28,9 +28,9 @@ export async function POST(req: NextRequest) {
         ],
       }).lean();
 
-      if (!orderExists && validated.department === 'EXISTING_REQUEST') {
+      if (!orderExists && validated.department === "EXISTING_REQUEST") {
         throw AppError.notFound(
-          'The provided Request ID could not be found. Please check your tracking number or select General Support.'
+          "The provided Request ID could not be found. Please check your tracking number or select General Support.",
         );
       }
     }
@@ -54,15 +54,16 @@ export async function POST(req: NextRequest) {
       relatedRequestNumber: validated.relatedRequestNumber,
       subject: validated.subject,
       message: validated.message,
-      status: 'NEW',
+      status: "NEW",
     });
 
     return NextResponse.json({
       success: true,
       enquiryNumber: enquiry.enquiryNumber,
-      message: 'Your inquiry has been successfully routed to the responsible department.',
+      message:
+        "Your inquiry has been successfully routed to the responsible department.",
     });
   } catch (error: any) {
-    return handleApiError(error, 'POST /api/contact');
+    return handleApiError(error, "POST /api/contact");
   }
 }

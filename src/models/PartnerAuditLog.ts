@@ -1,4 +1,4 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export interface IPartnerAuditLog extends Document {
   actorId?: string;
@@ -26,8 +26,9 @@ const partnerAuditLogSchema = new Schema<IPartnerAuditLog>(
     ipAddress: { type: String },
     createdAt: { type: Date, default: Date.now },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 export const PartnerAuditLog: Model<IPartnerAuditLog> =
-  mongoose.models.PartnerAuditLog || mongoose.model<IPartnerAuditLog>('PartnerAuditLog', partnerAuditLogSchema);
+  mongoose.models.PartnerAuditLog ||
+  mongoose.model<IPartnerAuditLog>("PartnerAuditLog", partnerAuditLogSchema);

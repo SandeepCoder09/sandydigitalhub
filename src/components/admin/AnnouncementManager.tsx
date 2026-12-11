@@ -227,11 +227,10 @@ export function AnnouncementManager() {
           <button
             key={s}
             onClick={() => setFilterStatus(s)}
-            className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${
-              filterStatus === s
+            className={`px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all cursor-pointer ${filterStatus === s
                 ? 'bg-violet-600 text-white shadow-sm'
                 : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'
-            }`}
+              }`}
           >
             {s === 'ALL' ? 'All' : STATUS_CONFIG[s as StatusType].label}
           </button>
@@ -473,13 +472,12 @@ export function AnnouncementManager() {
                         <button
                           key={p}
                           onClick={() => setForm((f) => ({ ...f, priority: p }))}
-                          className={`flex-1 py-2 rounded-xl text-[11px] font-bold cursor-pointer border transition-all ${
-                            form.priority === p
+                          className={`flex-1 py-2 rounded-xl text-[11px] font-bold cursor-pointer border transition-all ${form.priority === p
                               ? p === 'URGENT' ? 'bg-red-600 text-white border-red-600'
-                              : p === 'HIGH' ? 'bg-amber-500 text-white border-amber-500'
-                              : 'bg-violet-600 text-white border-violet-600'
+                                : p === 'HIGH' ? 'bg-amber-500 text-white border-amber-500'
+                                  : 'bg-violet-600 text-white border-violet-600'
                               : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'
-                          }`}
+                            }`}
                         >
                           {p}
                         </button>
@@ -491,14 +489,13 @@ export function AnnouncementManager() {
                     <label className="block text-xs font-black text-gray-700 mb-1.5">Pinned Banner</label>
                     <button
                       onClick={() => setForm((f) => ({ ...f, pinned: !f.pinned }))}
-                      className={`w-full py-2.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
-                        form.pinned
+                      className={`w-full py-2.5 rounded-xl border text-[11px] font-bold cursor-pointer transition-all flex items-center justify-center gap-1.5 ${form.pinned
                           ? 'bg-amber-50 border-amber-300 text-amber-700 shadow-xs'
                           : 'bg-white border-gray-200 text-gray-500 hover:bg-gray-50'
-                      }`}
+                        }`}
                     >
-                        <Pin size={13} className={form.pinned ? 'text-amber-600' : 'text-gray-400'} />
-                        {form.pinned ? 'Pinned — Shows as Banner' : 'Pin as Top Banner'}
+                      <Pin size={13} className={form.pinned ? 'text-amber-600' : 'text-gray-400'} />
+                      {form.pinned ? 'Pinned — Shows as Banner' : 'Pin as Top Banner'}
                     </button>
                   </div>
                 </div>

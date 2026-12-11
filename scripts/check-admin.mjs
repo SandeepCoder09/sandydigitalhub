@@ -1,8 +1,8 @@
-import mongoose from 'mongoose';
-import dotenv from 'dotenv';
-import path from 'path';
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import path from "path";
 
-dotenv.config({ path: path.join(process.cwd(), '.env.local') });
+dotenv.config({ path: path.join(process.cwd(), ".env.local") });
 
 const userSchema = new mongoose.Schema({
   name: String,
@@ -10,29 +10,32 @@ const userSchema = new mongoose.Schema({
   role: String,
 });
 
-const User = mongoose.models.User || mongoose.model('User', userSchema);
+const User = mongoose.models.User || mongoose.model("User", userSchema);
 
 async function check() {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
-    console.error('No MONGODB_URI found in .env.local');
+    console.error("No MONGODB_URI found in .env.local");
     process.exit(1);
   }
-  
-  console.log('Connecting to DB...');
+
+  console.log("Connecting to DB...");
   await mongoose.connect(uri);
-  console.log('Connected.');
-  
+  console.log("Connected.");
+
   const users = await User.find({});
-  console.log('All users in DB:', users.map(u => ({ email: u.email, role: u.role })));
-  
-  const admin = await User.findOne({ email: 'admin@sandydigitalhub.com' });
+  console.log(
+    "All users in DB:",
+    users.map((u) => ({ email: u.email, role: u.role })),
+  );
+
+  const admin = await User.findOne({ email: "admin@sandydigitalhub.com" });
   if (!admin) {
-    console.log('admin@sandydigitalhub.com NOT FOUND');
+    console.log("admin@sandydigitalhub.com NOT FOUND");
   } else {
-    console.log('admin@sandydigitalhub.com FOUND, role:', admin.role);
+    console.log("admin@sandydigitalhub.com FOUND, role:", admin.role);
   }
-  
+
   process.exit(0);
 }
 

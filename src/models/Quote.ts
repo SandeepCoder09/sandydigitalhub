@@ -1,6 +1,12 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
-export type QuoteStatus = 'DRAFT' | 'SAVED' | 'SENT' | 'ACCEPTED' | 'EXPIRED' | 'DECLINED';
+export type QuoteStatus =
+  | "DRAFT"
+  | "SAVED"
+  | "SENT"
+  | "ACCEPTED"
+  | "EXPIRED"
+  | "DECLINED";
 
 export interface IQuoteItem {
   id?: string;
@@ -40,13 +46,13 @@ export interface IQuote extends Document {
 const quoteSchema = new Schema<IQuote>(
   {
     quoteNumber: { type: String, required: true, unique: true },
-    customerId: { type: Schema.Types.ObjectId, ref: 'User' },
+    customerId: { type: Schema.Types.ObjectId, ref: "User" },
     name: { type: String, required: true },
     email: { type: String, required: true },
     phone: { type: String },
     companyName: { type: String },
     projectType: { type: String, required: true },
-    scope: { type: String, default: 'Standard' },
+    scope: { type: String, default: "Standard" },
     timelineWeeks: { type: Number, default: 2 },
     selectedItems: { type: Schema.Types.Mixed, default: [] },
     basePrice: { type: Number, required: true },
@@ -55,12 +61,12 @@ const quoteSchema = new Schema<IQuote>(
     taxRate: { type: Number, default: 0 },
     taxAmount: { type: Number, default: 0 },
     estimatedTotal: { type: Number, required: true },
-    currency: { type: String, default: 'INR' },
+    currency: { type: String, default: "INR" },
     notes: { type: String },
     status: {
       type: String,
-      enum: ['DRAFT', 'SAVED', 'SENT', 'ACCEPTED', 'EXPIRED', 'DECLINED'],
-      default: 'SAVED',
+      enum: ["DRAFT", "SAVED", "SENT", "ACCEPTED", "EXPIRED", "DECLINED"],
+      default: "SAVED",
     },
     leadAssignedTo: { type: String },
     expiresAt: {
@@ -68,13 +74,13 @@ const quoteSchema = new Schema<IQuote>(
       default: () => new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days validity
     },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 quoteSchema.index({ quoteNumber: 1 });
 quoteSchema.index({ customerId: 1, createdAt: -1 });
 
 export const Quote: Model<IQuote> =
-  mongoose.models.Quote || mongoose.model<IQuote>('Quote', quoteSchema);
+  mongoose.models.Quote || mongoose.model<IQuote>("Quote", quoteSchema);
 
 export default Quote;

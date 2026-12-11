@@ -8,12 +8,12 @@ import { DownloadButton } from "@/components/image-tools/DownloadButton";
 import { ToolHero } from "@/components/image-tools/ToolHero";
 
 const POSITIONS = [
-  { label: "Top-Left",     value: "tl" },
-  { label: "Top-Right",    value: "tr" },
-  { label: "Centre",       value: "c"  },
-  { label: "Bottom-Left",  value: "bl" },
+  { label: "Top-Left", value: "tl" },
+  { label: "Top-Right", value: "tr" },
+  { label: "Centre", value: "c" },
+  { label: "Bottom-Left", value: "bl" },
   { label: "Bottom-Right", value: "br" },
-  { label: "Tiled",        value: "tile"},
+  { label: "Tiled", value: "tile" },
 ];
 
 export default function WatermarkPage() {
@@ -64,7 +64,7 @@ export default function WatermarkPage() {
       const positions: Record<string, [number, number]> = {
         tl: [MARGIN, MARGIN + th / 2],
         tr: [img.width - tw - MARGIN, MARGIN + th / 2],
-        c:  [(img.width - tw) / 2, img.height / 2],
+        c: [(img.width - tw) / 2, img.height / 2],
         bl: [MARGIN, img.height - MARGIN - th / 2],
         br: [img.width - tw - MARGIN, img.height - MARGIN - th / 2],
       };

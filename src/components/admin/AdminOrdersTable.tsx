@@ -48,12 +48,12 @@ export function AdminOrdersTable({ initialOrders }: AdminOrdersTableProps) {
     const serviceTitles = order.services?.map((s: any) => s.title).join(' ').toLowerCase() || '';
 
     const query = searchQuery.toLowerCase().trim();
-    const matchesQuery = 
-      brandedId.includes(query) || 
-      rawId.includes(query) || 
-      customerName.includes(query) || 
-      customerEmail.includes(query) || 
-      customerMobile.includes(query) || 
+    const matchesQuery =
+      brandedId.includes(query) ||
+      rawId.includes(query) ||
+      customerName.includes(query) ||
+      customerEmail.includes(query) ||
+      customerMobile.includes(query) ||
       serviceTitles.includes(query);
 
     if (!matchesQuery) return false;
@@ -112,11 +112,10 @@ export function AdminOrdersTable({ initialOrders }: AdminOrdersTableProps) {
             <button
               key={tab.id}
               onClick={() => setStatusFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap cursor-pointer shrink-0 ${
-                statusFilter === tab.id
-                  ? 'bg-violet-600 text-white shadow-xs font-bold'
-                  : 'bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200 border border-gray-200/60'
-              }`}
+              className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap cursor-pointer shrink-0 ${statusFilter === tab.id
+                ? 'bg-violet-600 text-white shadow-xs font-bold'
+                : 'bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200 border border-gray-200/60'
+                }`}
             >
               {tab.label}
             </button>
@@ -134,10 +133,10 @@ export function AdminOrdersTable({ initialOrders }: AdminOrdersTableProps) {
           {/* Mobile & Tablet Responsive Cards View (< xl) */}
           <div className="block xl:hidden space-y-4">
             {paginatedOrders.map((order: any) => (
-              <OrderRow 
-                key={order._id.toString()} 
-                order={order} 
-                isMobile 
+              <OrderRow
+                key={order._id.toString()}
+                order={order}
+                isMobile
                 onInspect={(ord) => setInspectingOrder(ord)}
               />
             ))}
@@ -160,9 +159,9 @@ export function AdminOrdersTable({ initialOrders }: AdminOrdersTableProps) {
                 </thead>
                 <tbody className="divide-y divide-gray-100 text-xs">
                   {paginatedOrders.map((order: any) => (
-                    <OrderRow 
-                      key={order._id.toString()} 
-                      order={order} 
+                    <OrderRow
+                      key={order._id.toString()}
+                      order={order}
                       onInspect={(ord) => setInspectingOrder(ord)}
                     />
                   ))}
@@ -218,11 +217,10 @@ export function AdminOrdersTable({ initialOrders }: AdminOrdersTableProps) {
                       <button
                         key={pageNum}
                         onClick={() => setCurrentPage(pageNum)}
-                        className={`w-8 h-8 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${
-                          currentPage === pageNum
-                            ? 'bg-violet-600 text-white shadow-xs'
-                            : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                        }`}
+                        className={`w-8 h-8 rounded-xl text-xs font-extrabold transition-all cursor-pointer ${currentPage === pageNum
+                          ? 'bg-violet-600 text-white shadow-xs'
+                          : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                          }`}
                       >
                         {pageNum}
                       </button>

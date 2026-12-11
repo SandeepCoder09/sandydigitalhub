@@ -157,16 +157,14 @@ export default function AdminSiteControlPage() {
       ) : (
         <div className="space-y-6">
           {/* Section 1: Emergency System Lockdown */}
-          <div className={`p-6 rounded-3xl border transition-all ${
-            isEmergencyLockdown
-              ? 'bg-red-50/70 border-red-300 shadow-md'
-              : 'bg-white border-gray-200 shadow-2xs'
-          }`}>
+          <div className={`p-6 rounded-3xl border transition-all ${isEmergencyLockdown
+            ? 'bg-red-50/70 border-red-300 shadow-md'
+            : 'bg-white border-gray-200 shadow-2xs'
+            }`}>
             <div className="flex items-start justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
-                  isEmergencyLockdown ? 'bg-red-600 text-white animate-pulse' : 'bg-gray-100 text-gray-700'
-                }`}>
+                <div className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${isEmergencyLockdown ? 'bg-red-600 text-white animate-pulse' : 'bg-gray-100 text-gray-700'
+                  }`}>
                   {isEmergencyLockdown ? <Lock size={20} /> : <Unlock size={20} />}
                 </div>
                 <div>
@@ -179,11 +177,10 @@ export default function AdminSiteControlPage() {
 
               <button
                 onClick={() => setIsEmergencyLockdown(!isEmergencyLockdown)}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${
-                  isEmergencyLockdown
-                    ? 'bg-red-600 text-white shadow-md'
-                    : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer shrink-0 ${isEmergencyLockdown
+                  ? 'bg-red-600 text-white shadow-md'
+                  : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
+                  }`}
               >
                 {isEmergencyLockdown ? 'Lockdown ACTIVE' : 'Enable Lockdown'}
               </button>
@@ -217,11 +214,10 @@ export default function AdminSiteControlPage() {
               </div>
               <button
                 onClick={() => setAllowFileUploads(!allowFileUploads)}
-                className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
-                  allowFileUploads
-                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
-                    : 'bg-red-100 text-red-800 border border-red-300'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${allowFileUploads
+                  ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                  : 'bg-red-100 text-red-800 border border-red-300'
+                  }`}
               >
                 {allowFileUploads ? 'Uploads ALLOWED' : 'Uploads RESTRICTED'}
               </button>
@@ -245,11 +241,10 @@ export default function AdminSiteControlPage() {
                   <div
                     key={pg.path}
                     onClick={() => toggleBlockedPage(pg.path)}
-                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
-                      isBlocked
-                        ? 'bg-red-50/60 border-red-200 text-red-900'
-                        : 'bg-gray-50/60 border-gray-200 hover:border-violet-300 text-gray-900'
-                    }`}
+                    className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${isBlocked
+                      ? 'bg-red-50/60 border-red-200 text-red-900'
+                      : 'bg-gray-50/60 border-gray-200 hover:border-violet-300 text-gray-900'
+                      }`}
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-extrabold flex items-center gap-1.5">
@@ -259,9 +254,8 @@ export default function AdminSiteControlPage() {
                       <p className="text-[11px] text-gray-500 font-medium truncate mt-0.5">{pg.desc}</p>
                     </div>
 
-                    <span className={`px-2.5 py-1 rounded-xl text-[10px] font-black uppercase shrink-0 ${
-                      isBlocked ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'
-                    }`}>
+                    <span className={`px-2.5 py-1 rounded-xl text-[10px] font-black uppercase shrink-0 ${isBlocked ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-800'
+                      }`}>
                       {isBlocked ? 'RESTRICTED' : 'ACTIVE'}
                     </span>
                   </div>

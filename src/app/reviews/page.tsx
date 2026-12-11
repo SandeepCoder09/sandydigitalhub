@@ -150,31 +150,28 @@ export default function ReviewsPage() {
             <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200 shadow-xs">
               <button
                 onClick={() => setSelectedDivision('ALL')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  selectedDivision === 'ALL'
-                    ? 'bg-white text-slate-900 shadow-xs'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${selectedDivision === 'ALL'
+                  ? 'bg-white text-slate-900 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
+                  }`}
               >
                 All Reviews ({stats.totalReviews})
               </button>
               <button
                 onClick={() => setSelectedDivision('SARA_HUB')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  selectedDivision === 'SARA_HUB'
-                    ? 'bg-white text-purple-700 shadow-xs'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${selectedDivision === 'SARA_HUB'
+                  ? 'bg-white text-purple-700 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
+                  }`}
               >
                 <FileText size={13} className="text-purple-600" /> SARA Digital Hub
               </button>
               <button
                 onClick={() => setSelectedDivision('SANDY_STUDIO')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  selectedDivision === 'SANDY_STUDIO'
-                    ? 'bg-white text-indigo-700 shadow-xs'
-                    : 'text-slate-500 hover:text-slate-800'
-                }`}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${selectedDivision === 'SANDY_STUDIO'
+                  ? 'bg-white text-indigo-700 shadow-xs'
+                  : 'text-slate-500 hover:text-slate-800'
+                  }`}
               >
                 <Globe size={13} className="text-indigo-600" /> Sandy Digital Studio
               </button>
@@ -241,9 +238,8 @@ export default function ReviewsPage() {
                     <div className="text-xs font-bold text-gray-900">{r.name}</div>
                     <div className="text-[10px] text-gray-500 font-semibold">{r.serviceCategory}</div>
                   </div>
-                  <span className={`text-[9px] font-black px-2 py-0.5 rounded-md ${
-                    r.division === 'SANDY_STUDIO' ? 'bg-indigo-50 text-indigo-700' : 'bg-purple-50 text-purple-700'
-                  }`}>
+                  <span className={`text-[9px] font-black px-2 py-0.5 rounded-md ${r.division === 'SANDY_STUDIO' ? 'bg-indigo-50 text-indigo-700' : 'bg-purple-50 text-purple-700'
+                    }`}>
                     {r.division === 'SANDY_STUDIO' ? 'Studio' : 'SARA Hub'}
                   </span>
                 </div>

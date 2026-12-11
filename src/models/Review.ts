@@ -1,6 +1,6 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
-export type ReviewStatus = 'PENDING' | 'APPROVED' | 'REJECTED' | 'FEATURED';
+export type ReviewStatus = "PENDING" | "APPROVED" | "REJECTED" | "FEATURED";
 
 export interface IReview extends Document {
   _id: mongoose.Types.ObjectId;
@@ -13,7 +13,7 @@ export interface IReview extends Document {
   partnerId?: mongoose.Types.ObjectId; // If fulfilled by a partner
   serviceId?: mongoose.Types.ObjectId;
   serviceCategory: string;
-  division: 'SARA_HUB' | 'SANDY_STUDIO' | 'PARTNER_CENTER';
+  division: "SARA_HUB" | "SANDY_STUDIO" | "PARTNER_CENTER";
   rating: number; // 1 to 5
   title?: string;
   comment: string;
@@ -29,31 +29,39 @@ export interface IReview extends Document {
 
 const reviewSchema = new Schema<IReview>(
   {
-    customerId: { type: Schema.Types.ObjectId, ref: 'User' },
+    customerId: { type: Schema.Types.ObjectId, ref: "User" },
     customerName: { type: String, required: true },
     customerEmail: { type: String },
     customerPhone: { type: String },
-    requestId: { type: Schema.Types.ObjectId, ref: 'Order' },
+    requestId: { type: Schema.Types.ObjectId, ref: "Order" },
     requestNumber: { type: String },
-    partnerId: { type: Schema.Types.ObjectId, ref: 'Partner' },
-    serviceId: { type: Schema.Types.ObjectId, ref: 'Service' },
-    serviceCategory: { type: String, required: true, default: 'General Digital Service' },
-    division: { type: String, enum: ['SARA_HUB', 'SANDY_STUDIO', 'PARTNER_CENTER'], default: 'SARA_HUB' },
+    partnerId: { type: Schema.Types.ObjectId, ref: "Partner" },
+    serviceId: { type: Schema.Types.ObjectId, ref: "Service" },
+    serviceCategory: {
+      type: String,
+      required: true,
+      default: "General Digital Service",
+    },
+    division: {
+      type: String,
+      enum: ["SARA_HUB", "SANDY_STUDIO", "PARTNER_CENTER"],
+      default: "SARA_HUB",
+    },
     rating: { type: Number, required: true, min: 1, max: 5 },
     title: { type: String },
     comment: { type: String, required: true },
     verifiedOrder: { type: Boolean, default: false },
     status: {
       type: String,
-      enum: ['PENDING', 'APPROVED', 'REJECTED', 'FEATURED'],
-      default: 'APPROVED', // verified submissions default to approved
+      enum: ["PENDING", "APPROVED", "REJECTED", "FEATURED"],
+      default: "APPROVED", // verified submissions default to approved
     },
     isApproved: { type: Boolean, default: true },
     featuredInHomepage: { type: Boolean, default: false },
     verifiedAt: { type: Date },
     publishedAt: { type: Date, default: Date.now },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Indexes for fast lookup
@@ -63,6 +71,6 @@ reviewSchema.index({ serviceCategory: 1, status: 1, publishedAt: -1 });
 reviewSchema.index({ customerId: 1, createdAt: -1 });
 
 export const Review: Model<IReview> =
-  mongoose.models.Review || mongoose.model<IReview>('Review', reviewSchema);
+  mongoose.models.Review || mongoose.model<IReview>("Review", reviewSchema);
 
 export default Review;

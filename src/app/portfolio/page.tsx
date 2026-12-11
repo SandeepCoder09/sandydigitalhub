@@ -24,13 +24,13 @@ interface PortfolioItem {
 
 const PORTFOLIO_PROJECTS: PortfolioItem[] = [
   {
-    id: 'suzu-ai',
-    title: 'SUZU AI Operating System',
+    id: 'sara-ai',
+    title: 'SARA Ai Operating System',
     category: 'Website Development',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
     description: 'Next-generation AI voice & text operating platform built for automated client interaction and business operations.',
     techStack: ['Next.js 15', 'Three.js', 'Groq Llama-3', 'ElevenLabs TTS', 'Tailwind CSS'],
-    liveUrl: 'https://suzuai.vercel.app/dashboard/voice',
+    liveUrl: 'https://saraai.vercel.app/dashboard/voice',
     rating: 5.0,
     clientName: 'Internal AI Product'
   },
@@ -102,11 +102,10 @@ export default function PortfolioPage() {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${
-                  selectedCategory === cat
-                    ? 'bg-[#7C3AED] text-white shadow-md'
-                    : 'bg-slate-100/90 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
-                }`}
+                className={`px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer ${selectedCategory === cat
+                  ? 'bg-[#7C3AED] text-white shadow-md'
+                  : 'bg-slate-100/90 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
+                  }`}
               >
                 {cat}
               </button>

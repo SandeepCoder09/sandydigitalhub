@@ -168,7 +168,7 @@ export default function DocumentChecklistPage() {
     const text = `📋 *Document Checklist for ${selectedService.title}*\n\nRequired Documents:\n` +
       selectedService.documentsRequired.map((d, i) => `${i + 1}. ${d.name} ${d.isMandatory ? '(Mandatory)' : '(Optional)'}`).join('\n') +
       `\n\n📌 Apply Online at Sandy Digital Hub: https://sandydigitalhub.com/services\n📞 Phone: +91 8756454282`;
-    
+
     if (navigator.share) {
       navigator.share({ title: selectedService.title, text });
     } else {
@@ -199,7 +199,7 @@ export default function DocumentChecklistPage() {
 
       <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-8">
-          
+
           {/* Left Panel: Service Selector Sidebar */}
           <div className="lg:col-span-4 space-y-3 sm:space-y-4">
             <div className="bg-white rounded-xl sm:rounded-2xl p-3 sm:p-4 border border-gray-200 shadow-xs space-y-2.5 sm:space-y-3">
@@ -234,11 +234,10 @@ export default function DocumentChecklistPage() {
                     <button
                       key={service.id}
                       onClick={() => { setSelectedService(service); setCheckedDocs({}); }}
-                      className={`w-full text-left p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl transition-all cursor-pointer border flex items-center justify-between gap-2 sm:gap-3 ${
-                        isSelected
+                      className={`w-full text-left p-2.5 sm:p-3.5 rounded-lg sm:rounded-xl transition-all cursor-pointer border flex items-center justify-between gap-2 sm:gap-3 ${isSelected
                           ? 'bg-purple-50 border-[#7C3AED] text-gray-900 shadow-xs'
                           : 'bg-white border-gray-100 hover:border-gray-200 text-gray-700'
-                      }`}
+                        }`}
                     >
                       <div className="min-w-0">
                         <div className={`text-[11px] sm:text-xs font-bold truncate ${isSelected ? 'text-[#7C3AED]' : 'text-gray-900'}`}>
@@ -279,7 +278,7 @@ export default function DocumentChecklistPage() {
 
           {/* Right Panel: Selected Service Detail & Document Interactive Checklist */}
           <div className="lg:col-span-8 space-y-4 sm:space-y-6">
-            
+
             {/* Overview Card */}
             <div className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-6 border border-gray-200 shadow-xs space-y-3.5 sm:space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-gray-100">
@@ -363,11 +362,10 @@ export default function DocumentChecklistPage() {
                       {checkedMandatoryCount} of {totalMandatory} Mandatory Ready
                     </div>
                   </div>
-                  <div className={`w-10 h-10 rounded-full font-black text-xs flex items-center justify-center border-2 ${
-                    readinessPercent === 100
+                  <div className={`w-10 h-10 rounded-full font-black text-xs flex items-center justify-center border-2 ${readinessPercent === 100
                       ? 'bg-emerald-50 text-emerald-600 border-emerald-500'
                       : 'bg-purple-50 text-[#7C3AED] border-[#7C3AED]'
-                  }`}>
+                    }`}>
                     {readinessPercent}%
                   </div>
                 </div>
@@ -376,9 +374,8 @@ export default function DocumentChecklistPage() {
               {/* Progress Bar */}
               <div className="w-full bg-gray-100 h-2.5 rounded-full overflow-hidden">
                 <div
-                  className={`h-full transition-all duration-500 ${
-                    readinessPercent === 100 ? 'bg-emerald-500' : 'bg-[#7C3AED]'
-                  }`}
+                  className={`h-full transition-all duration-500 ${readinessPercent === 100 ? 'bg-emerald-500' : 'bg-[#7C3AED]'
+                    }`}
                   style={{ width: `${readinessPercent}%` }}
                 />
               </div>
@@ -391,11 +388,10 @@ export default function DocumentChecklistPage() {
                     <div
                       key={doc.name}
                       onClick={() => toggleCheck(doc.name)}
-                      className={`p-4 rounded-xl transition-all cursor-pointer border flex items-start gap-3.5 ${
-                        isChecked
+                      className={`p-4 rounded-xl transition-all cursor-pointer border flex items-start gap-3.5 ${isChecked
                           ? 'bg-emerald-50/60 border-emerald-300 text-gray-900'
                           : 'bg-white border-gray-200 hover:border-gray-300 text-gray-700'
-                      }`}
+                        }`}
                     >
                       <div className="pt-0.5">
                         {isChecked ? (

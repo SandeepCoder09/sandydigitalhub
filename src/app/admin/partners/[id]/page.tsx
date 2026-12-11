@@ -223,11 +223,10 @@ export default function AdminPartnerDetailPage({ params }: { params: Promise<{ i
               <button
                 key={tab.key}
                 onClick={() => setActiveTab(tab.key as any)}
-                className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 cursor-pointer ${
-                  isActive
-                    ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40 shadow-xs'
-                    : 'text-slate-400 hover:text-white hover:bg-[#181B21]'
-                }`}
+                className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 shrink-0 cursor-pointer ${isActive
+                  ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40 shadow-xs'
+                  : 'text-slate-400 hover:text-white hover:bg-[#181B21]'
+                  }`}
               >
                 <Icon size={14} className={isActive ? 'text-violet-400' : 'text-slate-500'} />
                 <span>{tab.label}</span>
@@ -401,11 +400,10 @@ export default function AdminPartnerDetailPage({ params }: { params: Promise<{ i
             {availableServices.map((srv) => (
               <div
                 key={srv.serviceId}
-                className={`p-5 rounded-2xl border transition-all flex flex-col justify-between space-y-3 ${
-                  srv.enabled
-                    ? 'bg-[#181B21] border-violet-500/40 shadow-xs'
-                    : 'bg-[#14161C] border-[#2B3038] opacity-60'
-                }`}
+                className={`p-5 rounded-2xl border transition-all flex flex-col justify-between space-y-3 ${srv.enabled
+                  ? 'bg-[#181B21] border-violet-500/40 shadow-xs'
+                  : 'bg-[#14161C] border-[#2B3038] opacity-60'
+                  }`}
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between">
@@ -424,11 +422,10 @@ export default function AdminPartnerDetailPage({ params }: { params: Promise<{ i
                   <button
                     type="button"
                     onClick={() => handleToggleService(srv.serviceId, srv.enabled)}
-                    className={`px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer transition-all ${
-                      srv.enabled
-                        ? 'bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30'
-                        : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30'
-                    }`}
+                    className={`px-3 py-1 rounded-xl text-xs font-extrabold cursor-pointer transition-all ${srv.enabled
+                      ? 'bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30'
+                      : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30'
+                      }`}
                   >
                     {srv.enabled ? 'Disable' : 'Enable'}
                   </button>

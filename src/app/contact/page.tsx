@@ -73,10 +73,10 @@ export default function ContactPage() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+
           {/* Left Column: Direct Contact Details & SLA Info */}
           <div className="lg:col-span-5 space-y-6">
-            
+
             <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-xs space-y-5">
               <h3 className="text-base font-black text-gray-900">Direct Contact Channels</h3>
 
@@ -184,11 +184,10 @@ export default function ContactPage() {
                           key={dept.id}
                           type="button"
                           onClick={() => setForm(f => ({ ...f, department: dept.id }))}
-                          className={`p-3 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${
-                            form.department === dept.id
+                          className={`p-3 rounded-xl border text-left text-xs font-bold transition-all cursor-pointer ${form.department === dept.id
                               ? 'bg-purple-50 border-[#7C3AED] text-purple-900'
                               : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
-                          }`}
+                            }`}
                         >
                           {dept.label}
                         </button>

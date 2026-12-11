@@ -53,11 +53,10 @@ export function EditProfileForm({ user }: EditProfileFormProps) {
     <div className="space-y-4">
       {message && (
         <div
-          className={`p-3 rounded-xl text-xs sm:text-sm font-medium ${
-            message.type === 'success'
+          className={`p-3 rounded-xl text-xs sm:text-sm font-medium ${message.type === 'success'
               ? 'bg-green-50 text-green-700 border border-green-200'
               : 'bg-red-50 text-red-700 border border-red-200'
-          }`}
+            }`}
         >
           {message.text}
         </div>

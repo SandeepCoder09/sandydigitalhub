@@ -30,7 +30,7 @@ export default function AboutPage() {
       </section>
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
-        
+
         {/* ── TWO ECOSYSTEM DIVISIONS ── */}
         <div className="space-y-6">
           <div className="text-center max-w-2xl mx-auto space-y-2">
@@ -42,7 +42,7 @@ export default function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            
+
             {/* Division 1: SARA DIGITAL HUB */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 border border-purple-200 shadow-xs hover:shadow-md transition-all space-y-5 flex flex-col justify-between">
               <div className="space-y-4">

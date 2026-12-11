@@ -38,7 +38,7 @@ export function ConfirmModal({
               <p className="text-xs text-gray-500 font-medium">Confirmation required</p>
             </div>
           </div>
-          <button 
+          <button
             onClick={onClose}
             disabled={isLoading}
             className="text-gray-400 hover:text-gray-700 p-1.5 rounded-xl hover:bg-gray-100 transition-colors"
@@ -46,11 +46,11 @@ export function ConfirmModal({
             <X size={18} />
           </button>
         </div>
-        
+
         <p className="text-gray-600 text-sm leading-relaxed font-medium">
           {message}
         </p>
-        
+
         <div className="flex justify-end gap-3 pt-2">
           <button
             onClick={onClose}

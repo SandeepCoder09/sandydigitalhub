@@ -40,7 +40,7 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
     <AnimatePresence>
       {isOpen && (
         <>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -48,8 +48,8 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
             className="fixed inset-0 bg-black/50 backdrop-blur-sm"
             style={{ zIndex: 9998 }}
           />
-          
-          <motion.div 
+
+          <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -66,8 +66,8 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
                   <p className="text-xs text-gray-500 font-medium">{items.length} {items.length === 1 ? 'service' : 'services'} selected</p>
                 </div>
               </div>
-              <button 
-                onClick={() => setIsOpen(false)} 
+              <button
+                onClick={() => setIsOpen(false)}
                 className="p-2 text-gray-400 hover:text-gray-800 hover:bg-gray-200 rounded-xl transition-colors cursor-pointer"
               >
                 <X size={20} />
@@ -82,8 +82,8 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
                   </div>
                   <h3 className="font-bold text-gray-700 text-sm">Your cart is empty</h3>
                   <p className="text-xs text-gray-400 mt-1 max-w-[200px]">Browse our digital catalog to add fast and secure services.</p>
-                  <Link 
-                    href="/services" 
+                  <Link
+                    href="/services"
                     onClick={() => setIsOpen(false)}
                     className="mt-4 px-4 py-2 bg-[#7C3AED] hover:bg-[#6D28D9] text-white text-xs font-bold rounded-xl transition-all shadow-md shadow-purple-500/20"
                   >
@@ -103,24 +103,24 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
                     <div className="flex-1 min-w-0">
                       <h4 className="text-xs font-bold text-gray-900 truncate">{item.title}</h4>
                       <p className="text-[11px] font-black text-[#7C3AED] mt-0.5">₹{item.price * item.quantity}</p>
-                      
+
                       <div className="flex items-center justify-between mt-2">
                         <div className="flex items-center border border-gray-200 rounded-lg bg-gray-50">
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.serviceId, item.quantity - 1)}
                             className="p-1 text-gray-500 hover:text-black cursor-pointer"
                           >
                             <Minus size={12} />
                           </button>
                           <span className="text-xs font-bold px-2 text-gray-800">{item.quantity}</span>
-                          <button 
+                          <button
                             onClick={() => updateQuantity(item.serviceId, item.quantity + 1)}
                             className="p-1 text-gray-500 hover:text-black cursor-pointer"
                           >
                             <Plus size={12} />
                           </button>
                         </div>
-                        <button 
+                        <button
                           onClick={() => removeItem(item.serviceId)}
                           className="text-gray-400 hover:text-red-500 p-1 transition-colors cursor-pointer"
                           title="Remove item"
@@ -173,13 +173,12 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
 
   return (
     <>
-      <button 
+      <button
         onClick={() => setIsOpen(true)}
-        className={className || `relative p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${
-          theme === 'dark'
-            ? 'bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white shadow-inner'
-            : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
-        }`}
+        className={className || `relative p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${theme === 'dark'
+          ? 'bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white shadow-inner'
+          : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
+          }`}
         aria-label="Shopping Cart"
         title="Shopping Cart"
       >

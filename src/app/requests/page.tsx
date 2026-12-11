@@ -63,9 +63,9 @@ export default async function RequestsPage({ searchParams }: RequestsPageProps) 
         )}
 
         <div className="space-y-4">
-          <RequestsTable 
-            orders={JSON.parse(JSON.stringify(orders))} 
-            user={JSON.parse(JSON.stringify(user))} 
+          <RequestsTable
+            orders={JSON.parse(JSON.stringify(orders))}
+            user={JSON.parse(JSON.stringify(user))}
           />
         </div>
       </div>

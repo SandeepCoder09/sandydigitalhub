@@ -92,18 +92,17 @@ export default function HelpCenterPage() {
 
       {/* Main Content Area */}
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        
+
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 no-scrollbar">
           {categories.map(cat => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                selectedCategory === cat
+              className={`px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${selectedCategory === cat
                   ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-sm'
                   : 'bg-white text-slate-600 border-gray-200 hover:border-gray-300'
-              }`}
+                }`}
             >
               {cat === 'ALL' ? 'All Guides' : cat}
             </button>

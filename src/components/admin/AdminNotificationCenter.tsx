@@ -62,7 +62,7 @@ export function AdminNotificationCenter() {
       if (res.ok) {
         const data = await res.json();
         const rawNotifs: NotificationItem[] = data.notifications || [];
-        
+
         // Merge with local read/deleted states
         const savedRead = JSON.parse(localStorage.getItem(READ_STORAGE_KEY) || '[]');
         const savedDeleted = JSON.parse(localStorage.getItem(DELETED_STORAGE_KEY) || '[]');
@@ -94,7 +94,7 @@ export function AdminNotificationCenter() {
             setNotifications([...processed, ...annNotifs]);
             return;
           }
-        } catch {}
+        } catch { }
 
         setNotifications(processed);
       }
@@ -121,7 +121,7 @@ export function AdminNotificationCenter() {
     setReadIds(updated);
     try {
       localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch { }
     setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
 
@@ -130,7 +130,7 @@ export function AdminNotificationCenter() {
     setReadIds(updated);
     try {
       localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch { }
     setNotifications((prev) =>
       prev.map((n) => (n.id === id ? { ...n, read: true } : n))
     );
@@ -143,7 +143,7 @@ export function AdminNotificationCenter() {
     setDeletedIds(updated);
     try {
       localStorage.setItem(DELETED_STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
+    } catch { }
     setNotifications((prev) => prev.filter((n) => n.id !== id));
   };
 
@@ -237,11 +237,10 @@ export function AdminNotificationCenter() {
               <button
                 key={f}
                 onClick={() => setFilter(f)}
-                className={`px-3 py-1 rounded-xl transition-all whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1 shadow-2xs ${
-                  filter === f
-                    ? 'bg-violet-600 text-white font-extrabold scale-[1.02]'
-                    : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200/80'
-                }`}
+                className={`px-3 py-1 rounded-xl transition-all whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1 shadow-2xs ${filter === f
+                  ? 'bg-violet-600 text-white font-extrabold scale-[1.02]'
+                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200/80'
+                  }`}
               >
                 {f === 'ANNOUNCEMENT' && <Megaphone size={11} />}
                 <span>{f === 'ALL' ? 'All' : f === 'UNREAD' ? 'Unread' : f === 'PAYMENT' ? 'Payment' : f === 'ORDER' ? 'Order' : 'Platform'}</span>
@@ -274,9 +273,8 @@ export function AdminNotificationCenter() {
                   markItemRead(n.id);
                   setIsOpen(false);
                 }}
-                className={`p-3.5 flex items-start justify-between gap-3 hover:bg-violet-50/50 transition-colors block text-left group ${
-                  !n.read ? 'bg-violet-50/40 font-semibold' : 'bg-white'
-                }`}
+                className={`p-3.5 flex items-start justify-between gap-3 hover:bg-violet-50/50 transition-colors block text-left group ${!n.read ? 'bg-violet-50/40 font-semibold' : 'bg-white'
+                  }`}
               >
                 <div className="flex items-start gap-2.5 min-w-0 flex-1">
                   <div className="p-2 rounded-xl bg-gray-100 group-hover:bg-white transition-colors shrink-0 mt-0.5 border border-gray-200/50">

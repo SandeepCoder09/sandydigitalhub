@@ -142,11 +142,10 @@ export default function AdminSecurityLogsPage() {
                   return (
                     <tr key={log._id || log.timestamp} className="hover:bg-gray-50/80 transition-colors">
                       <td className="p-4">
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${
-                          isHigh
-                            ? 'bg-red-100 text-red-800 border border-red-200'
-                            : 'bg-amber-100 text-amber-800 border border-amber-200'
-                        }`}>
+                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase ${isHigh
+                          ? 'bg-red-100 text-red-800 border border-red-200'
+                          : 'bg-amber-100 text-amber-800 border border-amber-200'
+                          }`}>
                           {log.severity || 'INFO'}
                         </span>
                       </td>

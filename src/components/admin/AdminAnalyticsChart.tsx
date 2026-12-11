@@ -64,11 +64,10 @@ export function AdminAnalyticsChart({ totalRevenue, totalOrders, data }: AdminAn
             <button
               key={tf}
               onClick={() => setTimeframe(tf)}
-              className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${
-                timeframe === tf
-                  ? 'bg-violet-600 text-white font-extrabold shadow-2xs'
-                  : 'text-gray-600 hover:text-gray-900'
-              }`}
+              className={`px-3 py-1 rounded-xl transition-all cursor-pointer ${timeframe === tf
+                ? 'bg-violet-600 text-white font-extrabold shadow-2xs'
+                : 'text-gray-600 hover:text-gray-900'
+                }`}
             >
               {tf}
             </button>
@@ -91,11 +90,10 @@ export function AdminAnalyticsChart({ totalRevenue, totalOrders, data }: AdminAn
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all cursor-pointer ${
-                isActive
-                  ? 'bg-violet-600 text-white font-extrabold shadow-2xs'
-                  : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-              }`}
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl transition-all cursor-pointer ${isActive
+                ? 'bg-violet-600 text-white font-extrabold shadow-2xs'
+                : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
+                }`}
             >
               <Icon size={14} />
               <span>{tab.label}</span>

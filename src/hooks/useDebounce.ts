@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from "react";
 
 /**
  * Returns a debounced version of any state value.
@@ -26,7 +26,7 @@ export function useDebounceValue<T>(value: T, delayMs: number = 300): T {
  */
 export function useDebouncedCallback<Args extends any[]>(
   callback: (...args: Args) => void,
-  delayMs: number = 300
+  delayMs: number = 300,
 ) {
   const callbackRef = useRef(callback);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -51,7 +51,7 @@ export function useDebouncedCallback<Args extends any[]>(
         callbackRef.current(...args);
       }, delayMs);
     },
-    [delayMs]
+    [delayMs],
   );
 }
 
@@ -63,12 +63,15 @@ export function useThrottle<T>(value: T, limitMs: number = 200): T {
   const lastRan = useRef(Date.now());
 
   useEffect(() => {
-    const handler = setTimeout(() => {
-      if (Date.now() - lastRan.current >= limitMs) {
-        setThrottledValue(value);
-        lastRan.current = Date.now();
-      }
-    }, limitMs - (Date.now() - lastRan.current));
+    const handler = setTimeout(
+      () => {
+        if (Date.now() - lastRan.current >= limitMs) {
+          setThrottledValue(value);
+          lastRan.current = Date.now();
+        }
+      },
+      limitMs - (Date.now() - lastRan.current),
+    );
 
     return () => {
       clearTimeout(handler);
@@ -83,7 +86,7 @@ export function useThrottle<T>(value: T, limitMs: number = 200): T {
  */
 export function useThrottledCallback<Args extends any[]>(
   callback: (...args: Args) => void,
-  limitMs: number = 200
+  limitMs: number = 200,
 ) {
   const callbackRef = useRef(callback);
   const lastRanRef = useRef(0);
@@ -107,12 +110,15 @@ export function useThrottledCallback<Args extends any[]>(
         lastRanRef.current = now;
       } else {
         if (timerRef.current) clearTimeout(timerRef.current);
-        timerRef.current = setTimeout(() => {
-          callbackRef.current(...args);
-          lastRanRef.current = Date.now();
-        }, limitMs - (now - lastRanRef.current));
+        timerRef.current = setTimeout(
+          () => {
+            callbackRef.current(...args);
+            lastRanRef.current = Date.now();
+          },
+          limitMs - (now - lastRanRef.current),
+        );
       }
     },
-    [limitMs]
+    [limitMs],
   );
 }

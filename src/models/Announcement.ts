@@ -1,21 +1,25 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export type AnnouncementType =
-  | 'NEW_SERVICE'
-  | 'NEW_FEATURE'
-  | 'PARTNER_APPROVED'
-  | 'PARTNER_SUSPENDED'
-  | 'REQUEST_STATUS_CHANGED'
-  | 'ACTION_REQUIRED'
-  | 'PLAN_UPDATE'
-  | 'MAINTENANCE'
-  | 'SECURITY_NOTICE'
-  | 'PLATFORM_UPDATE'
-  | 'GENERAL';
+  | "NEW_SERVICE"
+  | "NEW_FEATURE"
+  | "PARTNER_APPROVED"
+  | "PARTNER_SUSPENDED"
+  | "REQUEST_STATUS_CHANGED"
+  | "ACTION_REQUIRED"
+  | "PLAN_UPDATE"
+  | "MAINTENANCE"
+  | "SECURITY_NOTICE"
+  | "PLATFORM_UPDATE"
+  | "GENERAL";
 
-export type AnnouncementAudience = 'ALL' | 'CUSTOMER' | 'PARTNER' | 'ADMIN';
-export type AnnouncementPriority = 'NORMAL' | 'HIGH' | 'URGENT';
-export type AnnouncementStatus = 'DRAFT' | 'SCHEDULED' | 'PUBLISHED' | 'ARCHIVED';
+export type AnnouncementAudience = "ALL" | "CUSTOMER" | "PARTNER" | "ADMIN";
+export type AnnouncementPriority = "NORMAL" | "HIGH" | "URGENT";
+export type AnnouncementStatus =
+  | "DRAFT"
+  | "SCHEDULED"
+  | "PUBLISHED"
+  | "ARCHIVED";
 
 export interface IAnnouncement extends Document {
   title: string;
@@ -42,27 +46,35 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
     type: {
       type: String,
       enum: [
-        'NEW_SERVICE', 'NEW_FEATURE', 'PARTNER_APPROVED', 'PARTNER_SUSPENDED',
-        'REQUEST_STATUS_CHANGED', 'ACTION_REQUIRED', 'PLAN_UPDATE',
-        'MAINTENANCE', 'SECURITY_NOTICE', 'PLATFORM_UPDATE', 'GENERAL',
+        "NEW_SERVICE",
+        "NEW_FEATURE",
+        "PARTNER_APPROVED",
+        "PARTNER_SUSPENDED",
+        "REQUEST_STATUS_CHANGED",
+        "ACTION_REQUIRED",
+        "PLAN_UPDATE",
+        "MAINTENANCE",
+        "SECURITY_NOTICE",
+        "PLATFORM_UPDATE",
+        "GENERAL",
       ],
-      default: 'GENERAL',
+      default: "GENERAL",
     },
     targetAudience: {
       type: String,
-      enum: ['ALL', 'CUSTOMER', 'PARTNER', 'ADMIN'],
-      default: 'ALL',
+      enum: ["ALL", "CUSTOMER", "PARTNER", "ADMIN"],
+      default: "ALL",
     },
     targetPartnerId: { type: String, default: null, index: true },
     priority: {
       type: String,
-      enum: ['NORMAL', 'HIGH', 'URGENT'],
-      default: 'NORMAL',
+      enum: ["NORMAL", "HIGH", "URGENT"],
+      default: "NORMAL",
     },
     status: {
       type: String,
-      enum: ['DRAFT', 'SCHEDULED', 'PUBLISHED', 'ARCHIVED'],
-      default: 'DRAFT',
+      enum: ["DRAFT", "SCHEDULED", "PUBLISHED", "ARCHIVED"],
+      default: "DRAFT",
     },
     scheduledAt: { type: Date, default: null },
     publishedAt: { type: Date, default: null },
@@ -71,7 +83,7 @@ const AnnouncementSchema = new Schema<IAnnouncement>(
     readBy: [{ type: String }],
     pinned: { type: Boolean, default: false },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Index for fast audience queries
@@ -80,4 +92,4 @@ AnnouncementSchema.index({ status: 1, publishedAt: -1 });
 
 export const Announcement: Model<IAnnouncement> =
   mongoose.models.Announcement ||
-  mongoose.model<IAnnouncement>('Announcement', AnnouncementSchema);
+  mongoose.model<IAnnouncement>("Announcement", AnnouncementSchema);

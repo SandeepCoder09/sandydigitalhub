@@ -107,7 +107,7 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
         setUnreadCount(data.unreadCount || 0);
         setAdminChatCount(data.adminChatCount || 0);
       }
-    } catch {}
+    } catch { }
   }, [session]);
 
   // ─── 2. Full Notification Feed Fetch (Triggered on open/refresh) ───
@@ -123,7 +123,7 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
         setNotifications(data.notifications || []);
         setUnreadCount(data.unreadCount || 0);
       }
-    } catch {}
+    } catch { }
     finally {
       setLoading(false);
     }
@@ -162,7 +162,7 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids: [id] }),
       });
-    } catch {}
+    } catch { }
   };
 
   // ─── Mark all read ─────────────────────────────────────────────────────────
@@ -175,7 +175,7 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ markAll: true }),
       });
-    } catch {}
+    } catch { }
   };
 
   if (!session?.user) return null;
@@ -305,9 +305,8 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
                         if (!n.isRead) markRead(n.id);
                         setIsOpen(false);
                       }}
-                      className={`flex items-start gap-3.5 p-4 hover:bg-purple-50/40 transition-colors ${
-                        !n.isRead ? 'bg-purple-50/25' : 'bg-white'
-                      }`}
+                      className={`flex items-start gap-3.5 p-4 hover:bg-purple-50/40 transition-colors ${!n.isRead ? 'bg-purple-50/25' : 'bg-white'
+                        }`}
                     >
                       <div className={`p-2.5 rounded-2xl shrink-0 mt-0.5 ${color} shadow-2xs`}>
                         <Icon size={18} />
@@ -369,10 +368,9 @@ export function NotificationBell({ theme = 'auto', className }: NotificationBell
         onClick={() => setIsOpen(true)}
         className={
           className ||
-          `relative p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${
-            theme === 'dark'
-              ? 'bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white shadow-inner'
-              : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
+          `relative p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${theme === 'dark'
+            ? 'bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white shadow-inner'
+            : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
           }`
         }
         aria-label="Notifications"

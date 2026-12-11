@@ -1,6 +1,6 @@
-import { connectDB } from '@/lib/db';
-import { Partner, IPartner } from '@/models/Partner';
-import { Session } from 'next-auth';
+import { connectDB } from "@/lib/db";
+import { Partner, IPartner } from "@/models/Partner";
+import { Session } from "next-auth";
 
 /**
  * Resolve an active partner tenant from their unique slug (e.g. 'sharma-digital')
@@ -8,14 +8,18 @@ import { Session } from 'next-auth';
 export async function getPartnerBySlug(slug: string): Promise<IPartner | null> {
   if (!slug) return null;
   await connectDB();
-  const partner = await Partner.findOne({ slug: slug.toLowerCase().trim() }).lean();
+  const partner = await Partner.findOne({
+    slug: slug.toLowerCase().trim(),
+  }).lean();
   return partner as IPartner | null;
 }
 
 /**
  * Resolve a partner tenant from their immutable partnerId (e.g. 'SARA-0001')
  */
-export async function getPartnerById(partnerId: string): Promise<IPartner | null> {
+export async function getPartnerById(
+  partnerId: string,
+): Promise<IPartner | null> {
   if (!partnerId) return null;
   await connectDB();
   const partner = await Partner.findOne({ partnerId }).lean();
@@ -32,17 +36,26 @@ export async function getPartnerById(partnerId: string): Promise<IPartner | null
  */
 export function verifyPartnerAccess(
   session: Session | null | any,
-  requestedPartnerId?: string
-): { authorized: boolean; partnerId?: string; isSuperAdmin: boolean; error?: string } {
+  requestedPartnerId?: string,
+): {
+  authorized: boolean;
+  partnerId?: string;
+  isSuperAdmin: boolean;
+  error?: string;
+} {
   if (!session?.user) {
-    return { authorized: false, isSuperAdmin: false, error: 'Unauthorized: Session missing' };
+    return {
+      authorized: false,
+      isSuperAdmin: false,
+      error: "Unauthorized: Session missing",
+    };
   }
 
   const role = session.user.role;
   const userPartnerId = session.user.partnerId;
 
   // Global Super Admin
-  if (role === 'SUPER_ADMIN' || (role === 'ADMIN' && !userPartnerId)) {
+  if (role === "SUPER_ADMIN" || (role === "ADMIN" && !userPartnerId)) {
     return {
       authorized: true,
       partnerId: requestedPartnerId || undefined,
@@ -51,9 +64,13 @@ export function verifyPartnerAccess(
   }
 
   // Partner Admin or Partner Staff
-  if (role === 'PARTNER_ADMIN' || role === 'PARTNER_STAFF') {
+  if (role === "PARTNER_ADMIN" || role === "PARTNER_STAFF") {
     if (!userPartnerId) {
-      return { authorized: false, isSuperAdmin: false, error: 'User is not assigned to any partner center' };
+      return {
+        authorized: false,
+        isSuperAdmin: false,
+        error: "User is not assigned to any partner center",
+      };
     }
 
     // If a specific partnerId was requested, it MUST match the user's partnerId
@@ -61,7 +78,7 @@ export function verifyPartnerAccess(
       return {
         authorized: false,
         isSuperAdmin: false,
-        error: 'Forbidden: Access denied to other partner center data',
+        error: "Forbidden: Access denied to other partner center data",
       };
     }
 
@@ -72,7 +89,11 @@ export function verifyPartnerAccess(
     };
   }
 
-  return { authorized: false, isSuperAdmin: false, error: 'Forbidden: Insufficient privileges' };
+  return {
+    authorized: false,
+    isSuperAdmin: false,
+    error: "Forbidden: Insufficient privileges",
+  };
 }
 
 /**
@@ -85,7 +106,7 @@ export function calculateOrderCommission(
     partnerShare?: number;
     platformShare?: number;
     fixedPlatformFee?: number;
-  }
+  },
 ): { partnerEarnings: number; platformFee: number } {
   if (!partnerCommission) {
     // Default 80/20 split
@@ -94,7 +115,7 @@ export function calculateOrderCommission(
     return { partnerEarnings, platformFee };
   }
 
-  if (partnerCommission.model === 'FIXED') {
+  if (partnerCommission.model === "FIXED") {
     const fixedFee = partnerCommission.fixedPlatformFee || 0;
     const partnerEarnings = Math.max(0, orderAmount - fixedFee);
     return { partnerEarnings, platformFee: Math.min(orderAmount, fixedFee) };

@@ -169,7 +169,7 @@ export default function GovtPhotoResizerPage() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
+
           {/* Left Column: Preset Selector */}
           <div className="lg:col-span-5 space-y-4">
             <div className="bg-white rounded-2xl p-5 border border-gray-200 shadow-sm space-y-4">
@@ -183,11 +183,10 @@ export default function GovtPhotoResizerPage() {
                     <button
                       key={preset.id}
                       onClick={() => setSelectedPreset(preset)}
-                      className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
-                        isSelected
-                          ? 'bg-purple-50 border-[#7C3AED] ring-1 ring-[#7C3AED]'
-                          : 'bg-white border-gray-200 hover:border-gray-300'
-                      }`}
+                      className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${isSelected
+                        ? 'bg-purple-50 border-[#7C3AED] ring-1 ring-[#7C3AED]'
+                        : 'bg-white border-gray-200 hover:border-gray-300'
+                        }`}
                     >
                       <div className="flex items-center justify-between">
                         <span className={`text-xs font-bold ${isSelected ? 'text-[#7C3AED]' : 'text-gray-900'}`}>
@@ -213,7 +212,7 @@ export default function GovtPhotoResizerPage() {
           {/* Right Column: Upload & Live Canvas Preview */}
           <div className="lg:col-span-7 space-y-6">
             <div className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm space-y-6">
-              
+
               {/* Dropzone */}
               <input
                 ref={fileInputRef}

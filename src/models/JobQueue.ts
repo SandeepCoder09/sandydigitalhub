@@ -1,13 +1,13 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export type JobType =
-  | 'ANNOUNCEMENT_DELIVERY'
-  | 'NOTIFICATION_BATCH'
-  | 'EMAIL_DELIVERY'
-  | 'ANALYTICS_AGGREGATION'
-  | 'AUDIT_CLEANUP';
+  | "ANNOUNCEMENT_DELIVERY"
+  | "NOTIFICATION_BATCH"
+  | "EMAIL_DELIVERY"
+  | "ANALYTICS_AGGREGATION"
+  | "AUDIT_CLEANUP";
 
-export type JobStatus = 'PENDING' | 'PROCESSING' | 'COMPLETED' | 'FAILED';
+export type JobStatus = "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED";
 
 export interface IJobQueue extends Document {
   type: JobType;
@@ -30,11 +30,11 @@ const jobQueueSchema = new Schema<IJobQueue>(
     type: {
       type: String,
       enum: [
-        'ANNOUNCEMENT_DELIVERY',
-        'NOTIFICATION_BATCH',
-        'EMAIL_DELIVERY',
-        'ANALYTICS_AGGREGATION',
-        'AUDIT_CLEANUP',
+        "ANNOUNCEMENT_DELIVERY",
+        "NOTIFICATION_BATCH",
+        "EMAIL_DELIVERY",
+        "ANALYTICS_AGGREGATION",
+        "AUDIT_CLEANUP",
       ],
       required: true,
       index: true,
@@ -43,8 +43,8 @@ const jobQueueSchema = new Schema<IJobQueue>(
     payload: { type: Schema.Types.Mixed, required: true },
     status: {
       type: String,
-      enum: ['PENDING', 'PROCESSING', 'COMPLETED', 'FAILED'],
-      default: 'PENDING',
+      enum: ["PENDING", "PROCESSING", "COMPLETED", "FAILED"],
+      default: "PENDING",
       index: true,
     },
     retryCount: { type: Number, default: 0 },
@@ -55,11 +55,12 @@ const jobQueueSchema = new Schema<IJobQueue>(
     startedAt: { type: Date, default: null },
     completedAt: { type: Date, default: null },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 // Compound index for queue polling
 jobQueueSchema.index({ status: 1, createdAt: 1 });
 
 export const JobQueue: Model<IJobQueue> =
-  mongoose.models.JobQueue || mongoose.model<IJobQueue>('JobQueue', jobQueueSchema);
+  mongoose.models.JobQueue ||
+  mongoose.model<IJobQueue>("JobQueue", jobQueueSchema);

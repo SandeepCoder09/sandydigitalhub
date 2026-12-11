@@ -227,22 +227,20 @@ export default function CalculatorPage() {
           <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80 mt-2 shadow-xs">
             <button
               onClick={() => setCalculatorMode('studio')}
-              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
-                calculatorMode === 'studio'
+              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'studio'
                   ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <Globe size={14} className="text-indigo-600" />
               <span>SANDY DIGITAL STUDIO (Software & Web)</span>
             </button>
             <button
               onClick={() => setCalculatorMode('hub')}
-              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
-                calculatorMode === 'hub'
+              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'hub'
                   ? 'bg-white text-purple-700 shadow-sm border border-slate-200/60'
                   : 'text-slate-600 hover:text-slate-900'
-              }`}
+                }`}
             >
               <FileText size={14} className="text-purple-600" />
               <span>SARA DIGITAL HUB (Citizen Services)</span>
@@ -252,14 +250,14 @@ export default function CalculatorPage() {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        
+
         {/* ── MODE 1: SANDY DIGITAL STUDIO ESTIMATOR ── */}
         {calculatorMode === 'studio' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-            
+
             {/* Left Selection Columns */}
             <div className="lg:col-span-8 space-y-6">
-              
+
               {/* Step 1: Package Selection */}
               <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
@@ -279,11 +277,10 @@ export default function CalculatorPage() {
                       <div
                         key={key}
                         onClick={() => setProjectType(key)}
-                        className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
-                          isSelected
+                        className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${isSelected
                             ? 'bg-indigo-50/70 border-indigo-600 ring-1 ring-indigo-600'
                             : 'bg-white border-gray-200 hover:border-gray-300'
-                        }`}
+                          }`}
                       >
                         <div>
                           <div className="flex items-center justify-between">
@@ -343,11 +340,10 @@ export default function CalculatorPage() {
                       <div
                         key={addon.id}
                         onClick={() => toggleStudioAddon(addon.id)}
-                        className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
-                          isSelected
+                        className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${isSelected
                             ? 'bg-indigo-50/70 border-indigo-600'
                             : 'bg-white border-gray-200 hover:border-gray-300'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-start gap-2.5">
                           <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-gray-300'}`} />
@@ -372,18 +368,16 @@ export default function CalculatorPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     onClick={() => setTimeline('normal')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
-                      timeline === 'normal' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
-                    }`}
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'normal' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
+                      }`}
                   >
                     <div className="text-xs font-bold text-gray-900">Standard Delivery</div>
                     <div className="text-[11px] text-gray-500 mt-1">Normal agile sprint cycles (No surge)</div>
                   </button>
                   <button
                     onClick={() => setTimeline('express')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
-                      timeline === 'express' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
-                    }`}
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'express' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
+                      }`}
                   >
                     <div className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
                       <Zap size={13} className="text-amber-500" />
@@ -399,7 +393,7 @@ export default function CalculatorPage() {
             {/* Right Sticky Cost Summary Panel */}
             <div className="lg:col-span-4 space-y-4">
               <div className="bg-slate-900 text-white rounded-2xl sm:rounded-3xl p-4 sm:p-6 border border-slate-800 shadow-2xl sticky top-24 space-y-4 sm:space-y-5">
-                
+
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-black uppercase tracking-widest text-indigo-400">
@@ -493,7 +487,7 @@ export default function CalculatorPage() {
         {calculatorMode === 'hub' && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
             <div className="lg:col-span-8 space-y-6">
-              
+
               <div className="bg-white rounded-2xl p-5 sm:p-6 border border-gray-200 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm sm:text-base font-black text-gray-900 flex items-center gap-2">
@@ -511,11 +505,10 @@ export default function CalculatorPage() {
                       <div
                         key={sId}
                         onClick={() => toggleHubService(sId)}
-                        className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
-                          isSelected
+                        className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${isSelected
                             ? 'bg-purple-50/70 border-purple-600'
                             : 'bg-white border-gray-200 hover:border-gray-300'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-start gap-2.5">
                           <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-purple-600' : 'text-gray-300'}`} />
@@ -537,18 +530,16 @@ export default function CalculatorPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
                     onClick={() => setDeliveryOption('digital')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
-                      deliveryOption === 'digital' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
-                    }`}
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'digital' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
+                      }`}
                   >
                     <div className="text-xs font-bold text-gray-900">Digital / Partner Center Pickup</div>
                     <div className="text-[11px] text-gray-500 mt-1">Download PDF online or pick at nearest partner center (Free)</div>
                   </button>
                   <button
                     onClick={() => setDeliveryOption('home_delivery')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${
-                      deliveryOption === 'home_delivery' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
-                    }`}
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'home_delivery' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
+                      }`}
                   >
                     <div className="text-xs font-bold text-gray-900">Doorstep Laminated Delivery</div>
                     <div className="text-[11px] text-purple-700 font-semibold mt-1">Physical laminated print delivery in Fatehpur (+₹100)</div>
@@ -612,7 +603,7 @@ export default function CalculatorPage() {
       {isQuoteModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl border border-gray-200 shadow-2xl max-w-lg w-full p-6 space-y-5 animate-in fade-in zoom-in duration-150">
-            
+
             <div className="flex items-center justify-between border-b border-gray-100 pb-3">
               <div>
                 <h3 className="text-base font-black text-gray-900">

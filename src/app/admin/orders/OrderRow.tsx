@@ -14,8 +14,8 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
   const handleUpdate = async (type: 'payment' | 'order', value: string) => {
     setLoading(true);
     try {
-      const payload = type === 'payment' 
-        ? { paymentStatus: value, orderStatus } 
+      const payload = type === 'payment'
+        ? { paymentStatus: value, orderStatus }
         : { paymentStatus, orderStatus: value };
 
       const res = await fetch(`/api/admin/orders/${order._id}`, {
@@ -183,11 +183,10 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
               <div className="absolute left-2.5 pointer-events-none">
                 {getPaymentIcon(paymentStatus)}
               </div>
-              <select 
+              <select
                 disabled={loading}
-                className={`w-full pl-7 pr-2 py-1.5 text-xs font-black rounded-xl outline-none cursor-pointer border ${
-                  paymentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-amber-50 text-amber-900 border-amber-300'
-                }`}
+                className={`w-full pl-7 pr-2 py-1.5 text-xs font-black rounded-xl outline-none cursor-pointer border ${paymentStatus === 'PAID' ? 'bg-emerald-50 text-emerald-900 border-emerald-300' : 'bg-amber-50 text-amber-900 border-amber-300'
+                  }`}
                 value={paymentStatus}
                 onChange={(e) => handleUpdate('payment', e.target.value)}
               >
@@ -204,7 +203,7 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
               <div className="absolute left-2.5 pointer-events-none">
                 {getOrderIcon(orderStatus)}
               </div>
-              <select 
+              <select
                 disabled={loading}
                 className="w-full pl-7 pr-2 py-1.5 bg-white border border-gray-200 rounded-xl text-gray-900 outline-none text-xs font-bold"
                 value={orderStatus}
@@ -284,15 +283,14 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
           <div className="absolute left-2.5 pointer-events-none">
             {getPaymentIcon(paymentStatus)}
           </div>
-          <select 
+          <select
             disabled={loading}
-            className={`pl-7 pr-2 py-1 text-[11px] font-extrabold rounded-xl outline-none cursor-pointer border shadow-2xs transition-colors appearance-none ${
-              paymentStatus === 'PAID'
-                ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
-                : paymentStatus === 'FAILED'
+            className={`pl-7 pr-2 py-1 text-[11px] font-extrabold rounded-xl outline-none cursor-pointer border shadow-2xs transition-colors appearance-none ${paymentStatus === 'PAID'
+              ? 'bg-emerald-50 text-emerald-900 border-emerald-300 hover:bg-emerald-100'
+              : paymentStatus === 'FAILED'
                 ? 'bg-red-50 text-red-900 border-red-300 hover:bg-red-100'
                 : 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
-            }`}
+              }`}
             value={paymentStatus}
             onChange={(e) => handleUpdate('payment', e.target.value)}
           >
@@ -309,7 +307,7 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
           <div className="absolute left-2.5 pointer-events-none">
             {getOrderIcon(orderStatus)}
           </div>
-          <select 
+          <select
             disabled={loading}
             className="pl-7 pr-2 py-1 bg-white border border-gray-200 hover:border-violet-300 rounded-xl text-gray-900 outline-none text-[11px] font-extrabold cursor-pointer shadow-2xs appearance-none transition-colors"
             value={orderStatus}

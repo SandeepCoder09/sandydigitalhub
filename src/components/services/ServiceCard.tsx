@@ -74,11 +74,10 @@ export function ServiceCard({ service }: ServiceCardProps) {
           <div className="pt-2 sm:pt-3 border-t border-slate-100 flex items-center gap-1.5 sm:gap-2">
             <button
               onClick={handleAddToCart}
-              className={`flex-1 py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-sm active:scale-95 ${
-                isAdded
-                  ? 'bg-emerald-600 text-white shadow-emerald-200'
-                  : 'bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-purple-200 hover:shadow-md'
-              }`}
+              className={`flex-1 py-1.5 sm:py-2.5 px-2 sm:px-3 rounded-lg sm:rounded-xl font-bold text-[11px] sm:text-sm transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer shadow-sm active:scale-95 ${isAdded
+                ? 'bg-emerald-600 text-white shadow-emerald-200'
+                : 'bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-purple-200 hover:shadow-md'
+                }`}
             >
               {isAdded ? (
                 <>

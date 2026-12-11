@@ -11,11 +11,11 @@ import { OrderReviewModal } from './OrderReviewModal';
 import { CopyButton } from '@/components/ui/CopyButton';
 import { useCartStore } from '@/store/cartStore';
 import { toast } from '@/components/ui/Toast';
-import { 
-  ShoppingBag, 
-  Search, 
-  Calendar, 
-  PackageSearch, 
+import {
+  ShoppingBag,
+  Search,
+  Calendar,
+  PackageSearch,
   Paperclip,
   CheckCircle2,
   Clock,
@@ -97,8 +97,8 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
             Explore our wide catalog of Jan Seva Kendra, government certificates, and digital services.
           </p>
         </div>
-        <Link 
-          href="/services" 
+        <Link
+          href="/services"
           className="mt-2 bg-[#7C3AED] text-white px-7 py-3 rounded-2xl text-xs sm:text-sm font-black hover:bg-[#6D28D9] transition-all shadow-md active:scale-95 flex items-center gap-2"
         >
           <Sparkles size={16} />
@@ -114,15 +114,15 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
     const serviceTitles = order.services?.map((s: any) => s.title).join(' ').toLowerCase() || '';
     const query = searchQuery.toLowerCase().trim();
     const matchesQuery = !query || brandedId.includes(query) || serviceTitles.includes(query);
-    
+
     if (!matchesQuery) return false;
-    
+
     if (statusFilter === 'PAID') return order.paymentStatus === 'PAID';
     if (statusFilter === 'AWAITING_VISIT') return order.orderStatus === 'AWAITING_CUSTOMER_VISIT';
     if (statusFilter === 'PROCESSING') return order.orderStatus === 'PROCESSING';
     if (statusFilter === 'COMPLETED') return order.orderStatus === 'COMPLETED';
     if (statusFilter === 'CANCELLED') return order.orderStatus === 'CANCELLED';
-    
+
     return true;
   });
 
@@ -251,17 +251,15 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shadow-2xs ${
-                  isActive
-                    ? 'bg-[#7C3AED] text-white shadow-xs scale-[1.01]'
-                    : 'bg-slate-100 hover:bg-purple-50 text-slate-600 hover:text-[#7C3AED] border border-slate-200/80'
-                }`}
+                className={`flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer shadow-2xs ${isActive
+                  ? 'bg-[#7C3AED] text-white shadow-xs scale-[1.01]'
+                  : 'bg-slate-100 hover:bg-purple-50 text-slate-600 hover:text-[#7C3AED] border border-slate-200/80'
+                  }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                    isActive ? 'bg-white/25 text-white' : 'bg-slate-200/80 text-slate-600'
-                  }`}
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${isActive ? 'bg-white/25 text-white' : 'bg-slate-200/80 text-slate-600'
+                    }`}
                 >
                   {tab.count}
                 </span>
@@ -301,8 +299,8 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
             const itemImage = getServiceImage(primaryService.title, primaryService.image);
 
             return (
-              <div 
-                key={order._id.toString()} 
+              <div
+                key={order._id.toString()}
                 className="bg-white rounded-2xl sm:rounded-3xl border border-slate-200/90 shadow-2xs hover:shadow-md transition-all overflow-hidden group"
               >
                 {/* ── Order Top Meta Header (Flipkart / Amazon Style) ── */}
@@ -315,9 +313,8 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
 
                     <div className="sm:hidden flex items-center gap-1.5">
                       <span className="text-xs font-black text-slate-900">₹{order.total}</span>
-                      <span className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded border ${
-                        isPaid ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
-                      }`}>
+                      <span className={`text-[9.5px] font-extrabold px-1.5 py-0.5 rounded border ${isPaid ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                        }`}>
                         {isPaid ? 'Paid' : 'Pay at Shop'}
                       </span>
                     </div>
@@ -331,9 +328,8 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
 
                     <div className="hidden sm:flex items-center gap-2">
                       <span className="text-xs sm:text-sm font-black text-slate-900">₹{order.total}</span>
-                      <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${
-                        isPaid ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
-                      }`}>
+                      <span className={`text-[10px] font-extrabold px-2 py-0.5 rounded-md border ${isPaid ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-800 border-amber-200'
+                        }`}>
                         {isPaid ? '● Paid Online' : '● Pay at Shop'}
                       </span>
                     </div>
@@ -343,7 +339,7 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
                 {/* ── Order Content Body ── */}
                 <div className="p-3 sm:p-5">
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4 items-center">
-                    
+
                     {/* Left & Center: Service Thumbnail + Details (lg:col-span-7) */}
                     <div className="lg:col-span-7 flex items-start gap-3 sm:gap-3.5">
                       {/* Product / Service Thumbnail */}
@@ -435,9 +431,9 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
                   <div className="text-[10.5px] text-slate-500 font-semibold flex items-center gap-1">
                     <MessageCircle size={12} className="text-slate-400" />
                     <span>Need help?</span>
-                    <a 
+                    <a
                       href={`https://wa.me/+918756454282?text=${encodeURIComponent(`Hi Sandy Digital Hub! Need update on Order ${brandedId}`)}`}
-                      target="_blank" 
+                      target="_blank"
                       rel="noreferrer"
                       className="text-[#7C3AED] hover:underline font-bold"
                     >

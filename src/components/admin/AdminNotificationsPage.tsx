@@ -96,7 +96,7 @@ export function AdminNotificationsPage() {
     try {
       setReadIds(JSON.parse(localStorage.getItem(READ_KEY) || '[]'));
       setDeletedIds(JSON.parse(localStorage.getItem(DEL_KEY) || '[]'));
-    } catch {}
+    } catch { }
   }, []);
 
   // ─── Fetch ─────────────────────────────────────────────────────────────────
@@ -168,7 +168,7 @@ export function AdminNotificationsPage() {
   const markRead = (id: string) => {
     const updated = Array.from(new Set([...readIds, id]));
     setReadIds(updated);
-    try { localStorage.setItem(READ_KEY, JSON.stringify(updated)); } catch {}
+    try { localStorage.setItem(READ_KEY, JSON.stringify(updated)); } catch { }
     setAllNotifs(prev => prev.map(n => n.id === id ? { ...n, read: true } : n));
     if (selected?.id === id) setSelected(s => s ? { ...s, read: true } : s);
   };
@@ -177,7 +177,7 @@ export function AdminNotificationsPage() {
     const allIds = allNotifs.map(n => n.id);
     const updated = Array.from(new Set([...readIds, ...allIds]));
     setReadIds(updated);
-    try { localStorage.setItem(READ_KEY, JSON.stringify(updated)); } catch {}
+    try { localStorage.setItem(READ_KEY, JSON.stringify(updated)); } catch { }
     setAllNotifs(prev => prev.map(n => ({ ...n, read: true })));
     // Also persist to server
     try {
@@ -186,14 +186,14 @@ export function AdminNotificationsPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ markAll: true }),
       });
-    } catch {}
+    } catch { }
   };
 
   const deleteNotif = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     const updated = Array.from(new Set([...deletedIds, id]));
     setDeletedIds(updated);
-    try { localStorage.setItem(DEL_KEY, JSON.stringify(updated)); } catch {}
+    try { localStorage.setItem(DEL_KEY, JSON.stringify(updated)); } catch { }
     setAllNotifs(prev => prev.filter(n => n.id !== id));
     if (selected?.id === id) setSelected(null);
   };
@@ -202,7 +202,7 @@ export function AdminNotificationsPage() {
     const allIds = allNotifs.map(n => n.id);
     const updated = Array.from(new Set([...deletedIds, ...allIds]));
     setDeletedIds(updated);
-    try { localStorage.setItem(DEL_KEY, JSON.stringify(updated)); } catch {}
+    try { localStorage.setItem(DEL_KEY, JSON.stringify(updated)); } catch { }
     setAllNotifs([]);
     setSelected(null);
   };
@@ -221,8 +221,8 @@ export function AdminNotificationsPage() {
   const filtered = allNotifs.filter(n => {
     const matchCat =
       filter === 'ALL' ? true :
-      filter === 'UNREAD' ? !n.read :
-      n.category === filter;
+        filter === 'UNREAD' ? !n.read :
+          n.category === filter;
     const matchSearch = !search || n.title.toLowerCase().includes(search.toLowerCase()) || n.desc.toLowerCase().includes(search.toLowerCase());
     return matchCat && matchSearch;
   });
@@ -326,11 +326,10 @@ export function AdminNotificationsPage() {
                 <button
                   key={f}
                   onClick={() => setFilter(f)}
-                  className={`px-2.5 py-1 rounded-xl text-[10px] font-black transition-all cursor-pointer border flex items-center gap-1 ${
-                    filter === f
+                  className={`px-2.5 py-1 rounded-xl text-[10px] font-black transition-all cursor-pointer border flex items-center gap-1 ${filter === f
                       ? 'bg-violet-600 text-white border-violet-600 shadow-sm'
                       : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
-                  }`}
+                    }`}
                 >
                   {f === 'ALL' && <Bell size={11} />}
                   {f === 'UNREAD' && <span className="w-1.5 h-1.5 rounded-full bg-current" />}
@@ -367,11 +366,10 @@ export function AdminNotificationsPage() {
                     <button
                       key={n.id}
                       onClick={() => { setSelected(n); if (!n.read) markRead(n.id); }}
-                      className={`w-full text-left p-4 flex items-start gap-3 transition-all group cursor-pointer ${
-                        isActive ? 'bg-violet-50 border-l-2 border-violet-600' :
-                        !n.read ? 'bg-blue-50/30 hover:bg-violet-50/40 border-l-2 border-transparent hover:border-violet-300' :
-                        'hover:bg-gray-50/80 border-l-2 border-transparent'
-                      }`}
+                      className={`w-full text-left p-4 flex items-start gap-3 transition-all group cursor-pointer ${isActive ? 'bg-violet-50 border-l-2 border-violet-600' :
+                          !n.read ? 'bg-blue-50/30 hover:bg-violet-50/40 border-l-2 border-transparent hover:border-violet-300' :
+                            'hover:bg-gray-50/80 border-l-2 border-transparent'
+                        }`}
                     >
                       {/* Category Icon */}
                       <div className={`p-2 rounded-xl shrink-0 mt-0.5 ${conf.bg}`}>

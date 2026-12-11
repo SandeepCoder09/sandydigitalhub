@@ -26,7 +26,7 @@ function getDismissed(): string[] {
   catch { return []; }
 }
 function saveDismissed(ids: string[]) {
-  try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(ids)); } catch {}
+  try { localStorage.setItem(DISMISSED_KEY, JSON.stringify(ids)); } catch { }
 }
 
 // ── Per-type configuration — icons only, no emojis ──────────────────────────
@@ -146,7 +146,7 @@ export function AnnouncementBanner() {
           }));
         setBanners(pinned);
         setCurrentIdx(0);
-      } catch {}
+      } catch { }
     };
     load();
   }, [session]);
@@ -168,7 +168,7 @@ export function AnnouncementBanner() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ids: [id.startsWith('ann-') ? id : `ann-${id}`] }),
       });
-    } catch {}
+    } catch { }
   };
 
   const visible = banners.filter(
@@ -221,9 +221,8 @@ export function AnnouncementBanner() {
                   <button
                     key={i}
                     onClick={() => setCurrentIdx(i)}
-                    className={`rounded-full transition-all cursor-pointer ${
-                      i === idx ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/40'
-                    }`}
+                    className={`rounded-full transition-all cursor-pointer ${i === idx ? 'w-4 h-1.5 bg-white' : 'w-1.5 h-1.5 bg-white/40'
+                      }`}
                     aria-label={`Go to announcement ${i + 1}`}
                   />
                 ))}

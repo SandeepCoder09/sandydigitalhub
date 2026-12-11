@@ -176,9 +176,8 @@ export function AdminChatInbox() {
               <button
                 key={s._id}
                 onClick={() => selectSession(s._id)}
-                className={`w-full p-3.5 text-left transition-all flex items-start gap-3 ${
-                  isSelected ? 'bg-[#7C3AED]/15 border-l-4 border-[#7C3AED]' : 'hover:bg-gray-100'
-                }`}
+                className={`w-full p-3.5 text-left transition-all flex items-start gap-3 ${isSelected ? 'bg-[#7C3AED]/15 border-l-4 border-[#7C3AED]' : 'hover:bg-gray-100'
+                  }`}
               >
                 <div className="w-9 h-9 rounded-full bg-purple-100 flex items-center justify-center font-bold text-xs uppercase text-purple-600 shrink-0">
                   {s.lastSender ? s.lastSender.slice(0, 2) : 'CU'}
@@ -250,13 +249,12 @@ export function AdminChatInbox() {
                     {m.senderName} ({m.senderRole})
                   </div>
                   <div
-                    className={`max-w-[85%] p-2.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${
-                      isAdmin
+                    className={`max-w-[85%] p-2.5 rounded-2xl leading-relaxed whitespace-pre-wrap ${isAdmin
                         ? 'bg-purple-600 text-white rounded-br-none shadow-md font-medium'
                         : isCustomer
-                        ? 'bg-[#7C3AED]/90 text-white rounded-bl-none font-medium'
-                        : 'bg-white/10 text-gray-700 rounded-bl-none'
-                    }`}
+                          ? 'bg-[#7C3AED]/90 text-white rounded-bl-none font-medium'
+                          : 'bg-white/10 text-gray-700 rounded-bl-none'
+                      }`}
                   >
                     {m.message}
                   </div>

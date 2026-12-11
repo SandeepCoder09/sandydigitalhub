@@ -197,10 +197,10 @@ export function OrderDetailsModal({ order, user, isOpen, onClose }: OrderDetails
                     return (
                       <div key={idx} className="flex flex-col items-center text-center space-y-1.5 bg-gray-50 sm:bg-transparent p-2.5 sm:p-0 rounded-xl">
                         <div className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center font-bold text-xs transition-all ${isDone
-                            ? 'bg-green-500 text-black shadow-lg shadow-green-500/20'
-                            : isCurrent
-                              ? 'bg-[#7C3AED] text-gray-800 ring-4 ring-[#7C3AED]/20 animate-pulse'
-                              : 'bg-gray-100 text-gray-400'
+                          ? 'bg-green-500 text-black shadow-lg shadow-green-500/20'
+                          : isCurrent
+                            ? 'bg-[#7C3AED] text-gray-800 ring-4 ring-[#7C3AED]/20 animate-pulse'
+                            : 'bg-gray-100 text-gray-400'
                           }`}>
                           {isDone ? <CheckCircle2 size={16} /> : isCurrent ? <Loader2 size={15} className="animate-spin" /> : stepNum}
                         </div>
@@ -239,7 +239,7 @@ export function OrderDetailsModal({ order, user, isOpen, onClose }: OrderDetails
                     {activeOrder.paymentMethod === 'online' ? 'Pay Online' : 'Pay at Shop'}
                   </span>
                   <span className={`px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-bold ${activeOrder.paymentStatus === 'PAID' ? 'bg-green-500/20 text-green-400' :
-                      activeOrder.paymentStatus === 'FAILED' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'
+                    activeOrder.paymentStatus === 'FAILED' ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'
                     }`}>
                     {activeOrder.paymentStatus}
                   </span>

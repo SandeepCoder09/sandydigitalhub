@@ -1,10 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
-import { Quote } from '@/models/Quote';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/authOptions';
-import { handleApiError, AppError } from '@/lib/errors';
-import { createQuoteSchema } from '@/lib/validation/schemas';
+import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/db";
+import { Quote } from "@/models/Quote";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/authOptions";
+import { handleApiError, AppError } from "@/lib/errors";
+import { createQuoteSchema } from "@/lib/validation/schemas";
 
 function generateQuoteNumber(): string {
   const year = new Date().getFullYear();
@@ -20,9 +20,9 @@ export async function POST(req: NextRequest) {
       name: body.name,
       email: body.email,
       phone: body.phone,
-      packageId: body.packageId || body.projectType || 'custom',
-      packageName: body.packageName || body.projectType || 'Custom Project',
-      projectType: body.projectType || 'Custom Development',
+      packageId: body.packageId || body.projectType || "custom",
+      packageName: body.packageName || body.projectType || "Custom Project",
+      projectType: body.projectType || "Custom Development",
       selectedAddons: body.selectedItems || body.selectedAddons || [],
       basePrice: Number(body.basePrice || 0),
       addonsPrice: Number(body.addOnsPrice || body.addonsPrice || 0),
@@ -52,10 +52,12 @@ export async function POST(req: NextRequest) {
       customerId: customerId || undefined,
       name: validated.name,
       email: validated.email,
-      phone: validated.phone || '',
-      companyName: body.companyName ? String(body.companyName).trim().slice(0, 100) : '',
+      phone: validated.phone || "",
+      companyName: body.companyName
+        ? String(body.companyName).trim().slice(0, 100)
+        : "",
       projectType: validated.projectType,
-      scope: body.scope ? String(body.scope).trim().slice(0, 100) : 'Standard',
+      scope: body.scope ? String(body.scope).trim().slice(0, 100) : "Standard",
       timelineWeeks: validated.timelineWeeks,
       selectedItems: validated.selectedAddons,
       basePrice: validated.basePrice,
@@ -64,9 +66,9 @@ export async function POST(req: NextRequest) {
       taxRate: Number(body.taxRate || 0),
       taxAmount: Number(body.taxAmount || 0),
       estimatedTotal: validated.estimatedTotal,
-      currency: 'INR',
-      notes: validated.notes || '',
-      status: 'SAVED',
+      currency: "INR",
+      notes: validated.notes || "",
+      status: "SAVED",
     });
 
     return NextResponse.json(
@@ -85,10 +87,10 @@ export async function POST(req: NextRequest) {
           createdAt: quote.createdAt,
         },
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: any) {
-    return handleApiError(error, 'POST /api/quotes');
+    return handleApiError(error, "POST /api/quotes");
   }
 }
 
@@ -96,16 +98,21 @@ export async function POST(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const quoteNumber = searchParams.get('quoteNumber')?.trim();
-    const page = Math.max(1, parseInt(searchParams.get('page') || '1', 10));
-    const limit = Math.min(50, Math.max(1, parseInt(searchParams.get('limit') || '20', 10)));
+    const quoteNumber = searchParams.get("quoteNumber")?.trim();
+    const page = Math.max(1, parseInt(searchParams.get("page") || "1", 10));
+    const limit = Math.min(
+      50,
+      Math.max(1, parseInt(searchParams.get("limit") || "20", 10)),
+    );
 
     await connectDB();
 
     if (quoteNumber) {
       const quote = await Quote.findOne({ quoteNumber }).lean();
       if (!quote) {
-        throw AppError.notFound('Quotation not found with provided reference number.');
+        throw AppError.notFound(
+          "Quotation not found with provided reference number.",
+        );
       }
       return NextResponse.json({ success: true, quote });
     }
@@ -115,7 +122,7 @@ export async function GET(req: NextRequest) {
       throw AppError.unauthorized();
     }
 
-    const isAdmin = ['ADMIN', 'SUPER_ADMIN'].includes(session.user.role);
+    const isAdmin = ["ADMIN", "SUPER_ADMIN"].includes(session.user.role);
     const customerId = (session.user as any).id;
 
     const filter = isAdmin ? {} : { customerId };
@@ -124,7 +131,9 @@ export async function GET(req: NextRequest) {
       .sort({ createdAt: -1 })
       .skip((page - 1) * limit)
       .limit(limit)
-      .select('quoteNumber name email projectType estimatedTotal timelineWeeks status expiresAt createdAt')
+      .select(
+        "quoteNumber name email projectType estimatedTotal timelineWeeks status expiresAt createdAt",
+      )
       .lean();
 
     return NextResponse.json({
@@ -139,6 +148,6 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (error: any) {
-    return handleApiError(error, 'GET /api/quotes');
+    return handleApiError(error, "GET /api/quotes");
   }
 }

@@ -85,11 +85,10 @@ export function StudioPricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: idx * 0.08, duration: 0.4 }}
-              className={`rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between relative transition-all duration-300 ${
-                pkg.popular
-                  ? 'bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-violet-500 shadow-2xl shadow-violet-950/50 scale-[1.01] sm:scale-[1.02]'
-                  : 'bg-slate-950/80 border border-slate-800 hover:border-slate-700'
-              }`}
+              className={`rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col justify-between relative transition-all duration-300 ${pkg.popular
+                ? 'bg-gradient-to-b from-slate-900 to-slate-950 border-2 border-violet-500 shadow-2xl shadow-violet-950/50 scale-[1.01] sm:scale-[1.02]'
+                : 'bg-slate-950/80 border border-slate-800 hover:border-slate-700'
+                }`}
             >
               {pkg.popular && (
                 <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 sm:px-4 sm:py-1 rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-black text-[9px] sm:text-[10px] uppercase tracking-wider shadow-md">
@@ -139,11 +138,10 @@ export function StudioPricing() {
               <div className="pt-4 sm:pt-8 w-full">
                 <a
                   href="#quote"
-                  className={`w-full h-11 sm:h-12 px-4 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer text-center ${
-                    pkg.popular
-                      ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-violet-900/40 hover:scale-[1.02]'
-                      : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 hover:border-slate-600'
-                  }`}
+                  className={`w-full h-11 sm:h-12 px-4 rounded-xl sm:rounded-2xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer text-center ${pkg.popular
+                    ? 'bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white shadow-lg shadow-violet-900/40 hover:scale-[1.02]'
+                    : 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 hover:border-slate-600'
+                    }`}
                 >
                   <span className="truncate">{pkg.cta}</span>
                   <ArrowRight size={14} className="shrink-0" />

@@ -74,8 +74,7 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
   const isCancelled = order.orderStatus === 'CANCELLED';
 
   const whatsappText = encodeURIComponent(
-    `Hello Sandy Digital Hub, I am tracking my order ${brandedId} for ${
-      order.services?.map((s: any) => s.title).join(', ') || 'Services'
+    `Hello Sandy Digital Hub, I am tracking my order ${brandedId} for ${order.services?.map((s: any) => s.title).join(', ') || 'Services'
     }. Please update me on the live status.`
   );
   const whatsappUrl = `https://wa.me/+918756454282?text=${whatsappText}`;
@@ -141,13 +140,12 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
               <div className="flex items-center gap-2">
                 <span className="text-purple-200 font-medium">Current Status:</span>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full font-extrabold uppercase text-[11px] ${
-                    isCancelled
-                      ? 'bg-red-500/20 text-red-100 border border-red-400/30'
-                      : order.orderStatus === 'COMPLETED'
+                  className={`px-2.5 py-0.5 rounded-full font-extrabold uppercase text-[11px] ${isCancelled
+                    ? 'bg-red-500/20 text-red-100 border border-red-400/30'
+                    : order.orderStatus === 'COMPLETED'
                       ? 'bg-emerald-400/20 text-emerald-100 border border-emerald-400/30'
                       : 'bg-amber-400/20 text-amber-100 border border-amber-400/30'
-                  }`}
+                    }`}
                 >
                   {isCancelled ? 'CANCELLED' : order.orderStatus.replace(/_/g, ' ')}
                 </span>
@@ -199,26 +197,24 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
                       <div key={step.key} className="relative flex items-start gap-3.5 group">
                         {/* Step Marker */}
                         <div
-                          className={`absolute -left-6 sm:-left-8 top-0.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
-                            isCurrent
-                              ? 'bg-[#7C3AED] text-white ring-4 ring-purple-100 shadow-md scale-110'
-                              : isDone
+                          className={`absolute -left-6 sm:-left-8 top-0.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center font-bold text-xs transition-all ${isCurrent
+                            ? 'bg-[#7C3AED] text-white ring-4 ring-purple-100 shadow-md scale-110'
+                            : isDone
                               ? 'bg-emerald-500 text-white'
                               : 'bg-gray-100 text-gray-400 border border-gray-300'
-                          }`}
+                            }`}
                         >
                           {isDone ? <CheckCircle2 size={14} /> : idx + 1}
                         </div>
 
                         {/* Step Content */}
                         <div
-                          className={`p-3.5 sm:p-4 rounded-xl border transition-all w-full ${
-                            isCurrent
-                              ? 'bg-purple-50/70 border-purple-200 shadow-xs'
-                              : isDone
+                          className={`p-3.5 sm:p-4 rounded-xl border transition-all w-full ${isCurrent
+                            ? 'bg-purple-50/70 border-purple-200 shadow-xs'
+                            : isDone
                               ? 'bg-white border-gray-200'
                               : 'bg-gray-50/50 border-gray-100 opacity-60'
-                          }`}
+                            }`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
@@ -298,10 +294,10 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
                 {order.orderStatus === 'COMPLETED'
                   ? 'Your requested service has been delivered! You can download your official document above or visit the Sandy Digital Hub center to collect your laminated printout.'
                   : order.orderStatus === 'AWAITING_CUSTOMER_VISIT'
-                  ? 'Please visit Sandy Digital Hub at GT Road, Near Bus Stand, Fatehpur with your original Aadhaar / document proofs for live verification and biometric authorization.'
-                  : order.orderStatus === 'PROCESSING'
-                  ? 'Your application has been submitted to the government portal. Processing typically takes 24–72 working hours. You will receive an SMS update once ready.'
-                  : 'Your request has been queued. Our operators are preparing your documentation for submission.'}
+                    ? 'Please visit Sandy Digital Hub at GT Road, Near Bus Stand, Fatehpur with your original Aadhaar / document proofs for live verification and biometric authorization.'
+                    : order.orderStatus === 'PROCESSING'
+                      ? 'Your application has been submitted to the government portal. Processing typically takes 24–72 working hours. You will receive an SMS update once ready.'
+                      : 'Your request has been queued. Our operators are preparing your documentation for submission.'}
               </p>
             </div>
           </div>

@@ -139,17 +139,17 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
           prev.map((u) =>
             u._id === roleModalUser._id
               ? {
-                  ...u,
-                  role: selectedTargetRole,
-                  partnerId: selectedPartnerId || null,
-                }
+                ...u,
+                role: selectedTargetRole,
+                partnerId: selectedPartnerId || null,
+              }
               : u
           )
         );
         setRoleModalUser(null);
         toast.success(
           data.message ||
-            `Role updated to ${ROLE_DISPLAY_NAMES[selectedTargetRole] || selectedTargetRole}`
+          `Role updated to ${ROLE_DISPLAY_NAMES[selectedTargetRole] || selectedTargetRole}`
         );
       } else {
         toast.error(data.message || "Failed to update role");
@@ -275,11 +275,10 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
             <button
               key={tab.id}
               onClick={() => setRoleFilter(tab.id)}
-              className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${
-                roleFilter === tab.id
-                  ? "bg-violet-600 text-white shadow-xs font-bold"
-                  : "bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200"
-              }`}
+              className={`px-3 py-1.5 rounded-xl transition-all whitespace-nowrap cursor-pointer ${roleFilter === tab.id
+                ? "bg-violet-600 text-white shadow-xs font-bold"
+                : "bg-gray-100 text-gray-600 hover:text-gray-900 hover:bg-gray-200"
+                }`}
             >
               {tab.label}
             </button>
@@ -329,15 +328,14 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
                     </div>
 
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                        isSuper
-                          ? "bg-purple-100 text-purple-800 border border-purple-200"
-                          : user.role === "PARTNER_ADMIN"
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isSuper
+                        ? "bg-purple-100 text-purple-800 border border-purple-200"
+                        : user.role === "PARTNER_ADMIN"
                           ? "bg-indigo-100 text-indigo-800 border border-indigo-200"
                           : user.role === "PARTNER_STAFF"
-                          ? "bg-blue-100 text-blue-800 border border-blue-200"
-                          : "bg-gray-100 text-gray-700 border border-gray-200"
-                      }`}
+                            ? "bg-blue-100 text-blue-800 border border-blue-200"
+                            : "bg-gray-100 text-gray-700 border border-gray-200"
+                        }`}
                     >
                       {ROLE_DISPLAY_NAMES[user.role] || user.role}
                     </span>
@@ -346,16 +344,14 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
                   <div className="flex items-center justify-between pt-1">
                     <div className="flex items-center gap-2">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${
-                          isSuspended
-                            ? "bg-red-50 text-red-700 border border-red-200"
-                            : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                        }`}
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 ${isSuspended
+                          ? "bg-red-50 text-red-700 border border-red-200"
+                          : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                          }`}
                       >
                         <span
-                          className={`w-1.5 h-1.5 rounded-full ${
-                            isSuspended ? "bg-red-500" : "bg-emerald-500"
-                          }`}
+                          className={`w-1.5 h-1.5 rounded-full ${isSuspended ? "bg-red-500" : "bg-emerald-500"
+                            }`}
                         />
                         {user.status || "ACTIVE"}
                       </span>
@@ -518,15 +514,14 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
                         <td className="p-4">
                           <div className="space-y-1">
                             <span
-                              className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                                isSuper
-                                  ? "bg-purple-100 text-purple-800 border border-purple-200"
-                                  : user.role === "PARTNER_ADMIN"
+                              className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isSuper
+                                ? "bg-purple-100 text-purple-800 border border-purple-200"
+                                : user.role === "PARTNER_ADMIN"
                                   ? "bg-indigo-100 text-indigo-800 border border-indigo-200"
                                   : user.role === "PARTNER_STAFF"
-                                  ? "bg-blue-100 text-blue-800 border border-blue-200"
-                                  : "bg-gray-100 text-gray-700 border border-gray-200"
-                              }`}
+                                    ? "bg-blue-100 text-blue-800 border border-blue-200"
+                                    : "bg-gray-100 text-gray-700 border border-gray-200"
+                                }`}
                             >
                               {ROLE_DISPLAY_NAMES[user.role] || user.role}
                             </span>
@@ -545,16 +540,14 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
                         {/* Status */}
                         <td className="p-4">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${
-                              isSuspended
-                                ? "bg-red-50 text-red-700 border border-red-200"
-                                : "bg-emerald-50 text-emerald-700 border border-emerald-200"
-                            }`}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${isSuspended
+                              ? "bg-red-50 text-red-700 border border-red-200"
+                              : "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                              }`}
                           >
                             <span
-                              className={`w-1.5 h-1.5 rounded-full ${
-                                isSuspended ? "bg-red-500" : "bg-emerald-500"
-                              }`}
+                              className={`w-1.5 h-1.5 rounded-full ${isSuspended ? "bg-red-500" : "bg-emerald-500"
+                                }`}
                             />
                             {user.status || "ACTIVE"}
                           </span>
@@ -717,11 +710,10 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
                         <div
                           key={option.role}
                           onClick={() => setSelectedTargetRole(option.role)}
-                          className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${
-                            isSelected
-                              ? "bg-purple-50/80 border-purple-600 shadow-xs"
-                              : "bg-white border-gray-200 hover:border-gray-300"
-                          }`}
+                          className={`p-3.5 rounded-2xl border transition-all cursor-pointer flex items-start gap-3 ${isSelected
+                            ? "bg-purple-50/80 border-purple-600 shadow-xs"
+                            : "bg-white border-gray-200 hover:border-gray-300"
+                            }`}
                         >
                           <input
                             type="radio"
@@ -890,11 +882,10 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
               <button
                 onClick={handleConfirmStatusChange}
                 disabled={isProcessing}
-                className={`flex-1 py-2.5 rounded-xl text-white text-xs font-black shadow-md cursor-pointer flex items-center justify-center gap-2 ${
-                  statusModalData.newStatus === "SUSPENDED"
-                    ? "bg-red-600 hover:bg-red-700 shadow-red-600/30"
-                    : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
-                }`}
+                className={`flex-1 py-2.5 rounded-xl text-white text-xs font-black shadow-md cursor-pointer flex items-center justify-center gap-2 ${statusModalData.newStatus === "SUSPENDED"
+                  ? "bg-red-600 hover:bg-red-700 shadow-red-600/30"
+                  : "bg-emerald-600 hover:bg-emerald-700 shadow-emerald-600/30"
+                  }`}
               >
                 {isProcessing && <RefreshCw size={14} className="animate-spin" />}
                 <span>
@@ -951,9 +942,8 @@ export function AdminUsersManager({ initialUsers, initialPartners = [], currentU
               <div className="flex justify-between py-1.5 border-b border-gray-100">
                 <span className="text-gray-500 font-medium">Status</span>
                 <span
-                  className={`font-bold ${
-                    detailsUser.status === "SUSPENDED" ? "text-red-600" : "text-emerald-600"
-                  }`}
+                  className={`font-bold ${detailsUser.status === "SUSPENDED" ? "text-red-600" : "text-emerald-600"
+                    }`}
                 >
                   {detailsUser.status || "ACTIVE"}
                 </span>

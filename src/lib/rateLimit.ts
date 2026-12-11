@@ -29,35 +29,35 @@ export function getClientIp(req: Request | Headers | any): string {
   let headers: Headers;
   if (req instanceof Request) {
     headers = req.headers;
-  } else if (req && typeof req.get === 'function') {
+  } else if (req && typeof req.get === "function") {
     // NextRequest or custom request object
-    const xff = req.headers.get('x-forwarded-for');
-    if (xff) return xff.split(',')[0].trim();
-    const xri = req.headers.get('x-real-ip');
+    const xff = req.headers.get("x-forwarded-for");
+    if (xff) return xff.split(",")[0].trim();
+    const xri = req.headers.get("x-real-ip");
     if (xri) return xri.trim();
-    return '127.0.0.1';
-  } else if (req && typeof req.entries === 'function') {
+    return "127.0.0.1";
+  } else if (req && typeof req.entries === "function") {
     headers = req;
   } else {
-    return '127.0.0.1';
+    return "127.0.0.1";
   }
 
-  const forwardedFor = headers.get('x-forwarded-for');
+  const forwardedFor = headers.get("x-forwarded-for");
   if (forwardedFor) {
-    return forwardedFor.split(',')[0].trim();
+    return forwardedFor.split(",")[0].trim();
   }
 
-  const realIp = headers.get('x-real-ip');
+  const realIp = headers.get("x-real-ip");
   if (realIp) {
     return realIp.trim();
   }
 
-  const cfConnectingIp = headers.get('cf-connecting-ip');
+  const cfConnectingIp = headers.get("cf-connecting-ip");
   if (cfConnectingIp) {
     return cfConnectingIp.trim();
   }
 
-  return '127.0.0.1';
+  return "127.0.0.1";
 }
 
 /**
@@ -65,7 +65,7 @@ export function getClientIp(req: Request | Headers | any): string {
  */
 export function checkRateLimit(
   identifier: string,
-  options: RateLimitOptions = {}
+  options: RateLimitOptions = {},
 ): { success: boolean; remaining: number; reset: number } {
   const limit = options.limit ?? 60;
   const windowMs = (options.windowSeconds ?? 60) * 1000;
@@ -142,10 +142,17 @@ export function checkLoginAttempts(identifier: string): {
 /**
  * Records a failed login attempt for an identifier (e.g. email or IP)
  */
-export function recordFailedLogin(identifier: string): { locked: boolean; lockTimeSeconds?: number } {
+export function recordFailedLogin(identifier: string): {
+  locked: boolean;
+  lockTimeSeconds?: number;
+} {
   const key = identifier.toLowerCase().trim();
   const now = Date.now();
-  const record = loginAttemptStore.get(key) || { attempts: 0, lockedUntil: null, lastAttempt: now };
+  const record = loginAttemptStore.get(key) || {
+    attempts: 0,
+    lockedUntil: null,
+    lastAttempt: now,
+  };
 
   record.attempts += 1;
   record.lastAttempt = now;

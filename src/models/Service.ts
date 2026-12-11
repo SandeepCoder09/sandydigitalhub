@@ -1,4 +1,4 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export interface IService extends Document {
   title: string;
@@ -6,7 +6,7 @@ export interface IService extends Document {
   category: string;
   price: number;
   image: string;
-  status: 'ACTIVE' | 'INACTIVE';
+  status: "ACTIVE" | "INACTIVE";
   createdAt: Date;
 }
 
@@ -16,13 +16,19 @@ const serviceSchema = new Schema<IService>({
   category: { type: String, required: true, index: true },
   price: { type: Number, required: true },
   image: { type: String, required: true },
-  status: { type: String, enum: ['ACTIVE', 'INACTIVE'], default: 'ACTIVE', index: true },
+  status: {
+    type: String,
+    enum: ["ACTIVE", "INACTIVE"],
+    default: "ACTIVE",
+    index: true,
+  },
   createdAt: { type: Date, default: Date.now },
 });
 
 // Compound indexes for high-frequency catalog filtering and sorting
 serviceSchema.index({ status: 1, category: 1, createdAt: -1 });
 serviceSchema.index({ status: 1, createdAt: -1 });
-serviceSchema.index({ title: 'text', description: 'text' });
+serviceSchema.index({ title: "text", description: "text" });
 
-export const Service: Model<IService> = mongoose.models.Service || mongoose.model<IService>('Service', serviceSchema);
+export const Service: Model<IService> =
+  mongoose.models.Service || mongoose.model<IService>("Service", serviceSchema);

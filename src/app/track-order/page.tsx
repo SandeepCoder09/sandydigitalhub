@@ -108,7 +108,7 @@ export default function TrackOrderPage() {
     if (e) e.preventDefault();
 
     const query = customQuery || searchInput.trim();
-    
+
     if (!query) {
       // If empty search input but user has recent orders, pick top order
       if (recentOrderChips.length > 0) {
@@ -252,11 +252,10 @@ export default function TrackOrderPage() {
 
           <div className="text-right">
             <span
-              className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase ${
-                order.orderStatus === 'COMPLETED'
-                  ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                  : 'bg-purple-100 text-[#7C3AED] border border-purple-200'
-              }`}
+              className={`px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-black uppercase ${order.orderStatus === 'COMPLETED'
+                ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                : 'bg-purple-100 text-[#7C3AED] border border-purple-200'
+                }`}
             >
               {order.orderStatus.replace(/_/g, ' ')}
             </span>
@@ -280,13 +279,12 @@ export default function TrackOrderPage() {
               return (
                 <div key={step.key} className="flex flex-col items-center text-center space-y-1 sm:space-y-2 p-2 sm:p-0 bg-slate-50/70 sm:bg-transparent rounded-xl">
                   <div
-                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs transition-all ${
-                      isCurrent
-                        ? 'bg-[#7C3AED] text-white ring-2 sm:ring-4 ring-purple-100 shadow-md scale-105 sm:scale-110'
-                        : isDone
+                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-[11px] sm:text-xs transition-all ${isCurrent
+                      ? 'bg-[#7C3AED] text-white ring-2 sm:ring-4 ring-purple-100 shadow-md scale-105 sm:scale-110'
+                      : isDone
                         ? 'bg-emerald-500 text-white'
                         : 'bg-gray-100 text-gray-400 border border-gray-200'
-                    }`}
+                      }`}
                   >
                     {isDone ? <CheckCircle2 size={15} className="sm:w-[18px] sm:h-[18px]" /> : idx + 1}
                   </div>

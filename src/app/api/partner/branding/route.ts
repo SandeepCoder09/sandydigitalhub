@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/authOptions';
-import { connectDB } from '@/lib/db';
-import { Partner } from '@/models/Partner';
-import { verifyPartnerAccess } from '@/lib/tenant';
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/authOptions";
+import { connectDB } from "@/lib/db";
+import { Partner } from "@/models/Partner";
+import { verifyPartnerAccess } from "@/lib/tenant";
 
 // GET /api/partner/branding
 export async function GET(req: NextRequest) {
@@ -11,14 +11,16 @@ export async function GET(req: NextRequest) {
     const session = await getServerSession(authOptions);
     const access = verifyPartnerAccess(session);
     if (!access.authorized || !access.partnerId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
     await connectDB();
 
-    const partner = await Partner.findOne({ partnerId: access.partnerId }).lean();
+    const partner = await Partner.findOne({
+      partnerId: access.partnerId,
+    }).lean();
     if (!partner) {
-      return NextResponse.json({ error: 'Partner not found' }, { status: 404 });
+      return NextResponse.json({ error: "Partner not found" }, { status: 404 });
     }
 
     return NextResponse.json({
@@ -33,8 +35,11 @@ export async function GET(req: NextRequest) {
       whiteLabel: partner.whiteLabel,
     });
   } catch (error: any) {
-    console.error('Error in GET /api/partner/branding:', error);
-    return NextResponse.json({ error: error.message || 'Failed to fetch branding' }, { status: 500 });
+    console.error("Error in GET /api/partner/branding:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to fetch branding" },
+      { status: 500 },
+    );
   }
 }
 
@@ -44,7 +49,7 @@ export async function PATCH(req: NextRequest) {
     const session = await getServerSession(authOptions);
     const access = verifyPartnerAccess(session);
     if (!access.authorized || !access.partnerId) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+      return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
     }
 
     await connectDB();
@@ -52,7 +57,7 @@ export async function PATCH(req: NextRequest) {
 
     const partner = await Partner.findOne({ partnerId: access.partnerId });
     if (!partner) {
-      return NextResponse.json({ error: 'Partner not found' }, { status: 404 });
+      return NextResponse.json({ error: "Partner not found" }, { status: 404 });
     }
 
     if (body.name) partner.name = body.name;
@@ -72,7 +77,10 @@ export async function PATCH(req: NextRequest) {
 
     return NextResponse.json({ success: true, partner });
   } catch (error: any) {
-    console.error('Error in PATCH /api/partner/branding:', error);
-    return NextResponse.json({ error: error.message || 'Failed to update branding' }, { status: 500 });
+    console.error("Error in PATCH /api/partner/branding:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to update branding" },
+      { status: 500 },
+    );
   }
 }

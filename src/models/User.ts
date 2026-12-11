@@ -1,6 +1,11 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
-export type UserRole = 'ADMIN' | 'SUPER_ADMIN' | 'PARTNER_ADMIN' | 'PARTNER_STAFF' | 'CUSTOMER';
+export type UserRole =
+  | "ADMIN"
+  | "SUPER_ADMIN"
+  | "PARTNER_ADMIN"
+  | "PARTNER_STAFF"
+  | "CUSTOMER";
 
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
@@ -11,7 +16,7 @@ export interface IUser extends Document {
   role: UserRole;
   partnerId?: string; // Links user to specific partner if PARTNER_ADMIN or PARTNER_STAFF
   permissions?: string[]; // Granular permissions for PARTNER_STAFF
-  status: 'ACTIVE' | 'SUSPENDED';
+  status: "ACTIVE" | "SUSPENDED";
   resetPasswordToken?: string;
   resetPasswordExpires?: Date;
   createdAt: Date;
@@ -29,16 +34,28 @@ const userSchema = new Schema<IUser>(
       trim: true,
       maxlength: 100,
     },
-    mobile: { type: String, required: true, unique: true, trim: true, maxlength: 20 },
+    mobile: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+      maxlength: 20,
+    },
     password: { type: String },
     role: {
       type: String,
-      enum: ['ADMIN', 'SUPER_ADMIN', 'PARTNER_ADMIN', 'PARTNER_STAFF', 'CUSTOMER'],
-      default: 'CUSTOMER',
+      enum: [
+        "ADMIN",
+        "SUPER_ADMIN",
+        "PARTNER_ADMIN",
+        "PARTNER_STAFF",
+        "CUSTOMER",
+      ],
+      default: "CUSTOMER",
     },
     partnerId: { type: String, default: null, index: true },
     permissions: [{ type: String }],
-    status: { type: String, enum: ['ACTIVE', 'SUSPENDED'], default: 'ACTIVE' },
+    status: { type: String, enum: ["ACTIVE", "SUSPENDED"], default: "ACTIVE" },
     resetPasswordToken: { type: String },
     resetPasswordExpires: { type: Date },
     createdAt: { type: Date, default: Date.now },
@@ -61,13 +78,14 @@ const userSchema = new Schema<IUser>(
         return ret;
       },
     },
-  }
+  },
 );
 
 userSchema.index({ email: 1 });
 userSchema.index({ mobile: 1 });
 userSchema.index({ resetPasswordToken: 1 });
 
-export const User: Model<IUser> = mongoose.models.User || mongoose.model<IUser>('User', userSchema);
+export const User: Model<IUser> =
+  mongoose.models.User || mongoose.model<IUser>("User", userSchema);
 
 export default User;

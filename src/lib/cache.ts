@@ -1,6 +1,6 @@
 /**
  * Production-Grade Multi-Layer Caching Service
- * 
+ *
  * Features:
  * 1. Multi-Tiered Architecture: In-Memory LRU + Optional Managed Redis / Upstash
  * 2. Cache Stampede Protection: In-flight request coalescing
@@ -25,11 +25,13 @@ class CacheService {
   private upstashToken?: string;
 
   constructor() {
-    this.upstashUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.REDIS_URL;
-    this.upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.REDIS_TOKEN;
+    this.upstashUrl =
+      process.env.UPSTASH_REDIS_REST_URL || process.env.REDIS_URL;
+    this.upstashToken =
+      process.env.UPSTASH_REDIS_REST_TOKEN || process.env.REDIS_TOKEN;
     this.isRedisConfigured = Boolean(this.upstashUrl && this.upstashToken);
 
-    if (typeof setInterval !== 'undefined') {
+    if (typeof setInterval !== "undefined") {
       this.cleanupInterval = setInterval(() => this.cleanup(), 3 * 60 * 1000);
       if (this.cleanupInterval.unref) {
         this.cleanupInterval.unref();
@@ -47,7 +49,7 @@ class CacheService {
       userId?: string | null;
       role?: string | null;
       params?: Record<string, any>;
-    } = {}
+    } = {},
   ): string {
     const parts = [prefix.trim().toLowerCase()];
     if (options.tenantId) parts.push(`tenant:${options.tenantId}`);
@@ -57,15 +59,20 @@ class CacheService {
     if (options.params && Object.keys(options.params).length > 0) {
       const sortedKeys = Object.keys(options.params).sort();
       const paramStr = sortedKeys
-        .filter((k) => options.params![k] !== undefined && options.params![k] !== null && options.params![k] !== '')
+        .filter(
+          (k) =>
+            options.params![k] !== undefined &&
+            options.params![k] !== null &&
+            options.params![k] !== "",
+        )
         .map((k) => `${k}=${encodeURIComponent(String(options.params![k]))}`)
-        .join('&');
+        .join("&");
       if (paramStr) {
         parts.push(`p:${paramStr}`);
       }
     }
 
-    return parts.join('::');
+    return parts.join("::");
   }
 
   /**
@@ -76,7 +83,7 @@ class CacheService {
     key: string,
     ttlSeconds: number,
     fetcher: () => Promise<T>,
-    swrSeconds: number = 0
+    swrSeconds: number = 0,
   ): Promise<T> {
     // 1. Check local memory cache
     const memoryHit = this.get<T>(key);
@@ -133,7 +140,10 @@ class CacheService {
     const now = Date.now();
     if (now > entry.expiry) {
       // Return stale data if within SWR window
-      if (entry.staleWhileRevalidateUntil && now <= entry.staleWhileRevalidateUntil) {
+      if (
+        entry.staleWhileRevalidateUntil &&
+        now <= entry.staleWhileRevalidateUntil
+      ) {
         return entry.data as T;
       }
       this.memoryStore.delete(key);
@@ -146,7 +156,12 @@ class CacheService {
   /**
    * Set item in cache (both in-memory and remote if configured)
    */
-  async set<T>(key: string, data: T, ttlSeconds: number = 60, swrSeconds: number = 0): Promise<void> {
+  async set<T>(
+    key: string,
+    data: T,
+    ttlSeconds: number = 60,
+    swrSeconds: number = 0,
+  ): Promise<void> {
     this.setLocal(key, data, ttlSeconds, swrSeconds);
 
     if (this.isRedisConfigured) {
@@ -158,7 +173,12 @@ class CacheService {
     }
   }
 
-  private setLocal<T>(key: string, data: T, ttlSeconds: number = 60, swrSeconds: number = 0): void {
+  private setLocal<T>(
+    key: string,
+    data: T,
+    ttlSeconds: number = 60,
+    swrSeconds: number = 0,
+  ): void {
     // Evict oldest if exceeding max entries
     if (this.memoryStore.size >= this.maxMemoryEntries) {
       const firstKey = this.memoryStore.keys().next().value;
@@ -169,7 +189,8 @@ class CacheService {
     this.memoryStore.set(key, {
       data,
       expiry: now + ttlSeconds * 1000,
-      staleWhileRevalidateUntil: swrSeconds > 0 ? now + (ttlSeconds + swrSeconds) * 1000 : undefined,
+      staleWhileRevalidateUntil:
+        swrSeconds > 0 ? now + (ttlSeconds + swrSeconds) * 1000 : undefined,
     });
   }
 
@@ -196,8 +217,8 @@ class CacheService {
   // ─── Domain-Specific Invalidation Helpers ─────────────────────────────────────
 
   invalidateServices(): void {
-    this.invalidate('services');
-    this.invalidate('public:services');
+    this.invalidate("services");
+    this.invalidate("public:services");
   }
 
   invalidatePartners(partnerId?: string): void {
@@ -206,39 +227,39 @@ class CacheService {
       this.invalidate(`partner-centers`);
       this.invalidate(`public:partner:${partnerId}`);
     } else {
-      this.invalidate('partner');
-      this.invalidate('partner-centers');
-      this.invalidate('public:partners');
+      this.invalidate("partner");
+      this.invalidate("partner-centers");
+      this.invalidate("public:partners");
     }
   }
 
   invalidateAnnouncements(): void {
-    this.invalidate('announcements');
-    this.invalidate('public:announcements');
-    this.invalidate('notifications');
+    this.invalidate("announcements");
+    this.invalidate("public:announcements");
+    this.invalidate("notifications");
   }
 
   invalidateNotifications(userId?: string, tenantId?: string): void {
-    this.invalidate('notifications');
+    this.invalidate("notifications");
     if (userId) this.invalidate(`notifications::user:${userId}`);
     if (tenantId) this.invalidate(`notifications::tenant:${tenantId}`);
   }
 
   invalidateOrders(userId?: string, partnerId?: string): void {
-    this.invalidate('orders');
+    this.invalidate("orders");
     if (userId) this.invalidate(`orders::user:${userId}`);
     if (partnerId) this.invalidate(`orders::tenant:${partnerId}`);
-    this.invalidate('analytics');
+    this.invalidate("analytics");
   }
 
   invalidateReviews(): void {
-    this.invalidate('reviews');
-    this.invalidate('public:reviews');
+    this.invalidate("reviews");
+    this.invalidate("public:reviews");
   }
 
   invalidatePricing(): void {
-    this.invalidate('pricing');
-    this.invalidate('public:pricing');
+    this.invalidate("pricing");
+    this.invalidate("public:pricing");
   }
 
   clear(): void {
@@ -261,10 +282,13 @@ class CacheService {
   private async getFromRedis<T>(key: string): Promise<T | null> {
     if (!this.upstashUrl || !this.upstashToken) return null;
     try {
-      const res = await fetch(`${this.upstashUrl}/get/${encodeURIComponent(key)}`, {
-        headers: { Authorization: `Bearer ${this.upstashToken}` },
-        signal: AbortSignal.timeout(1200), // Strict 1.2s timeout
-      });
+      const res = await fetch(
+        `${this.upstashUrl}/get/${encodeURIComponent(key)}`,
+        {
+          headers: { Authorization: `Bearer ${this.upstashToken}` },
+          signal: AbortSignal.timeout(1200), // Strict 1.2s timeout
+        },
+      );
       if (!res.ok) return null;
       const json = await res.json();
       if (!json.result) return null;
@@ -274,13 +298,20 @@ class CacheService {
     }
   }
 
-  private async setInRedis<T>(key: string, data: T, ttlSeconds: number): Promise<void> {
+  private async setInRedis<T>(
+    key: string,
+    data: T,
+    ttlSeconds: number,
+  ): Promise<void> {
     if (!this.upstashUrl || !this.upstashToken) return;
     try {
-      await fetch(`${this.upstashUrl}/set/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(data))}?ex=${ttlSeconds}`, {
-        headers: { Authorization: `Bearer ${this.upstashToken}` },
-        signal: AbortSignal.timeout(1200),
-      });
+      await fetch(
+        `${this.upstashUrl}/set/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(data))}?ex=${ttlSeconds}`,
+        {
+          headers: { Authorization: `Bearer ${this.upstashToken}` },
+          signal: AbortSignal.timeout(1200),
+        },
+      );
     } catch {
       // Graceful ignore
     }
@@ -302,6 +333,6 @@ class CacheService {
 // Global singleton instance across serverless/Node.js module evaluations
 const globalForCache = global as unknown as { serverCache: CacheService };
 export const cache = globalForCache.serverCache || new CacheService();
-if (process.env.NODE_ENV !== 'production') globalForCache.serverCache = cache;
+if (process.env.NODE_ENV !== "production") globalForCache.serverCache = cache;
 
 export default cache;

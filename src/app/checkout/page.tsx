@@ -147,8 +147,8 @@ export default function CheckoutPage() {
           </div>
           <h2 className="text-2xl font-black text-gray-900 mb-2">Your Cart is Empty</h2>
           <p className="text-sm text-gray-500 mb-6">Select a digital service to proceed with checkout.</p>
-          <button 
-            onClick={() => router.push('/services')} 
+          <button
+            onClick={() => router.push('/services')}
             className="w-full bg-[#7C3AED] hover:bg-[#7C3AED]/90 text-white py-3 rounded-2xl font-bold transition-all shadow-md shadow-purple-200"
           >
             Browse Digital Services
@@ -178,7 +178,7 @@ export default function CheckoutPage() {
           <div className="space-y-4 sm:space-y-6">
             <div className="bg-white p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-gray-200 shadow-xs sm:shadow-sm space-y-4 sm:space-y-6">
               <h2 className="text-base sm:text-xl font-bold text-gray-900 border-b border-gray-100 pb-2.5 sm:pb-4">Order Summary</h2>
-              
+
               <div className="space-y-2.5 sm:space-y-3.5 divide-y divide-gray-100">
                 {items.map(item => (
                   <div key={item.serviceId} className="flex justify-between items-center text-xs sm:text-sm pt-2.5 sm:pt-3 first:pt-0">
@@ -274,11 +274,10 @@ export default function CheckoutPage() {
                 {/* Pay Online Option */}
                 <div
                   onClick={() => setPaymentMethod('online')}
-                  className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 sm:gap-4 ${
-                    paymentMethod === 'online'
-                      ? 'border-[#7C3AED] bg-purple-50/50 shadow-xs'
-                      : 'border-gray-200 bg-white hover:border-gray-300'
-                  }`}
+                  className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 sm:gap-4 ${paymentMethod === 'online'
+                    ? 'border-[#7C3AED] bg-purple-50/50 shadow-xs'
+                    : 'border-gray-200 bg-white hover:border-gray-300'
+                    }`}
                 >
                   <div className="mt-0.5">
                     {paymentMethod === 'online' ? (
@@ -289,7 +288,7 @@ export default function CheckoutPage() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-gray-900 text-xs sm:text-base mb-0.5 flex items-center gap-2">
-                      Pay Online 
+                      Pay Online
                       <span className="text-[9px] sm:text-[10px] bg-[#7C3AED] text-white px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shadow-xs">
                         Recommended
                       </span>
@@ -307,11 +306,10 @@ export default function CheckoutPage() {
                 {/* Pay at Shop Option */}
                 <div
                   onClick={() => setPaymentMethod('pay_at_shop')}
-                  className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 sm:gap-4 ${
-                    paymentMethod === 'pay_at_shop'
-                      ? 'border-[#7C3AED] bg-purple-50/50 shadow-xs'
-                      : 'border-gray-200 bg-white hover:border-gray-300'
-                  }`}
+                  className={`p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 cursor-pointer transition-all flex items-start gap-3 sm:gap-4 ${paymentMethod === 'pay_at_shop'
+                    ? 'border-[#7C3AED] bg-purple-50/50 shadow-xs'
+                    : 'border-gray-200 bg-white hover:border-gray-300'
+                    }`}
                 >
                   <div className="mt-0.5">
                     {paymentMethod === 'pay_at_shop' ? (

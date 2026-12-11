@@ -27,11 +27,10 @@ export function CopyButton({ text, className = '' }: CopyButtonProps) {
       onClick={handleCopy}
       type="button"
       title={copied ? 'Copied!' : 'Copy Order ID'}
-      className={`inline-flex items-center justify-center p-1 rounded-lg transition-all border cursor-pointer shrink-0 ${
-        copied
-          ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
-          : 'bg-gray-100 hover:bg-violet-100 text-gray-500 hover:text-violet-700 border-gray-200 hover:border-violet-300'
-      } ${className}`}
+      className={`inline-flex items-center justify-center p-1 rounded-lg transition-all border cursor-pointer shrink-0 ${copied
+        ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
+        : 'bg-gray-100 hover:bg-violet-100 text-gray-500 hover:text-violet-700 border-gray-200 hover:border-violet-300'
+        } ${className}`}
     >
       {copied ? (
         <Check size={13} className="text-emerald-700 shrink-0" />

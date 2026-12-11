@@ -42,11 +42,10 @@ export default function PricingPage() {
           {DEFAULT_STUDIO_PACKAGES.map((pkg) => (
             <div
               key={pkg.id}
-              className={`rounded-3xl p-6 flex flex-col justify-between transition-all ${
-                pkg.popular
-                  ? 'bg-slate-900 text-white border-2 border-indigo-500 shadow-xl shadow-indigo-950/40 relative'
-                  : 'bg-white text-slate-900 border border-gray-200 shadow-xs hover:shadow-md'
-              }`}
+              className={`rounded-3xl p-6 flex flex-col justify-between transition-all ${pkg.popular
+                ? 'bg-slate-900 text-white border-2 border-indigo-500 shadow-xl shadow-indigo-950/40 relative'
+                : 'bg-white text-slate-900 border border-gray-200 shadow-xs hover:shadow-md'
+                }`}
             >
               {pkg.popular && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
@@ -85,11 +84,10 @@ export default function PricingPage() {
               <div className="pt-6 mt-6 border-t border-gray-100 dark:border-slate-800">
                 <Link href={`/calculator?package=${pkg.category.toLowerCase()}`}>
                   <Button
-                    className={`w-full text-xs font-bold rounded-xl h-10 cursor-pointer ${
-                      pkg.popular
-                        ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
-                    }`}
+                    className={`w-full text-xs font-bold rounded-xl h-10 cursor-pointer ${pkg.popular
+                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white'
+                      }`}
                   >
                     Customize Scope →
                   </Button>

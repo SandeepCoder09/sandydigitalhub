@@ -245,7 +245,7 @@ export default function SupportCenterPage() {
       {/* Main Ticket Layout */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[500px]">
-          
+
           {/* Left Column: Tickets List */}
           <div className="lg:col-span-4 space-y-3">
             <div className="bg-white rounded-3xl border border-gray-200 shadow-xs overflow-hidden">
@@ -273,9 +273,8 @@ export default function SupportCenterPage() {
                       <button
                         key={t.id}
                         onClick={() => loadTicketDetail(t.ticketNumber)}
-                        className={`w-full p-4 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${
-                          isSelected ? 'bg-purple-50/70 border-l-4 border-[#7C3AED]' : 'hover:bg-gray-50'
-                        }`}
+                        className={`w-full p-4 text-left transition-colors cursor-pointer flex items-start justify-between gap-3 ${isSelected ? 'bg-purple-50/70 border-l-4 border-[#7C3AED]' : 'hover:bg-gray-50'
+                          }`}
                       >
                         <div className="min-w-0 space-y-1">
                           <div className="flex items-center gap-2">
@@ -339,13 +338,12 @@ export default function SupportCenterPage() {
                     return (
                       <div
                         key={idx}
-                        className={`p-4 rounded-2xl border text-xs space-y-2 ${
-                          isInternal
-                            ? 'bg-amber-50/90 border-amber-200 text-amber-950'
-                            : isStaff
+                        className={`p-4 rounded-2xl border text-xs space-y-2 ${isInternal
+                          ? 'bg-amber-50/90 border-amber-200 text-amber-950'
+                          : isStaff
                             ? 'bg-purple-50/80 border-purple-200 text-purple-950 ml-4'
                             : 'bg-white border-gray-200 text-gray-900 mr-4'
-                        }`}
+                          }`}
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5 font-bold">

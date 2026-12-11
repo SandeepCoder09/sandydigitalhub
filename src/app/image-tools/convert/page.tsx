@@ -11,8 +11,8 @@ type Format = "image/jpeg" | "image/png" | "image/webp";
 
 const FORMATS: { label: string; mime: Format; ext: string; desc: string }[] = [
   { label: "JPG / JPEG", mime: "image/jpeg", ext: "jpg", desc: "Best for photos. Smaller files." },
-  { label: "PNG",        mime: "image/png",  ext: "png", desc: "Lossless. Supports transparency." },
-  { label: "WebP",       mime: "image/webp", ext: "webp",desc: "Modern format. Smaller than JPG & PNG." },
+  { label: "PNG", mime: "image/png", ext: "png", desc: "Lossless. Supports transparency." },
+  { label: "WebP", mime: "image/webp", ext: "webp", desc: "Modern format. Smaller than JPG & PNG." },
 ];
 
 function formatBytes(bytes: number) {

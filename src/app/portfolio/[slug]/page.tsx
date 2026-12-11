@@ -24,14 +24,14 @@ interface CaseStudy {
 }
 
 const CASE_STUDIES: Record<string, CaseStudy> = {
-  'suzu-ai': {
-    slug: 'suzu-ai',
-    title: 'SUZU AI Conversational Operating Platform',
+  'sara-ai': {
+    slug: 'sara-ai',
+    title: 'SARA Ai Conversational Operating Platform',
     projectType: 'Internal Product',
     category: 'Fullstack AI Web Application',
     industry: 'Artificial Intelligence & Automation',
     image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80',
-    liveUrl: 'https://suzuai.vercel.app/dashboard/voice',
+    liveUrl: 'https://saraai.vercel.app/dashboard/voice',
     objective: 'Create an ultra-low latency voice & text assistant operating system for client inquiries and automated service facilitation.',
     problem: 'Traditional chatbots felt robotic, had multi-second latency, and lacked context about local Indian citizen services.',
     solution: 'Engineered a real-time voice synthesis pipeline using Groq Llama-3 inference, ElevenLabs TTS streaming, and 3D audio-reactive avatar visualization.',
@@ -142,7 +142,7 @@ export default async function PortfolioDetailPage({ params }: { params: Promise<
 
       {/* Case Study Body */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-10">
-        
+
         {/* Banner Image */}
         <div className="relative aspect-video rounded-3xl overflow-hidden border border-gray-200 shadow-md">
           <Image

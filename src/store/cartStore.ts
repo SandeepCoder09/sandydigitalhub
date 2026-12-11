@@ -1,5 +1,5 @@
-import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { create } from "zustand";
+import { persist } from "zustand/middleware";
 
 export interface CartItem {
   serviceId: string;
@@ -26,14 +26,18 @@ export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
-      notes: '',
+      notes: "",
       addItem: (item) => {
         set((state) => {
-          const existingItem = state.items.find((i) => i.serviceId === item.serviceId);
+          const existingItem = state.items.find(
+            (i) => i.serviceId === item.serviceId,
+          );
           if (existingItem) {
             return {
               items: state.items.map((i) =>
-                i.serviceId === item.serviceId ? { ...i, quantity: i.quantity + item.quantity } : i
+                i.serviceId === item.serviceId
+                  ? { ...i, quantity: i.quantity + item.quantity }
+                  : i,
               ),
             };
           }
@@ -48,14 +52,19 @@ export const useCartStore = create<CartState>()(
       updateQuantity: (serviceId, quantity) => {
         set((state) => ({
           items: state.items.map((i) =>
-            i.serviceId === serviceId ? { ...i, quantity: Math.max(1, quantity) } : i
+            i.serviceId === serviceId
+              ? { ...i, quantity: Math.max(1, quantity) }
+              : i,
           ),
         }));
       },
       setNotes: (notes: string) => set({ notes }),
-      clearCart: () => set({ items: [], notes: '' }),
+      clearCart: () => set({ items: [], notes: "" }),
       getSubtotal: () => {
-        return get().items.reduce((total, item) => total + item.price * item.quantity, 0);
+        return get().items.reduce(
+          (total, item) => total + item.price * item.quantity,
+          0,
+        );
       },
       getTax: () => {
         return 0; // Cut 18% GST (Show GST 18%: ₹0.00)
@@ -65,7 +74,7 @@ export const useCartStore = create<CartState>()(
       },
     }),
     {
-      name: 'sandy-digital-hub-cart',
-    }
-  )
+      name: "sandy-digital-hub-cart",
+    },
+  ),
 );

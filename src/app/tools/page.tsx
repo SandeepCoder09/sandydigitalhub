@@ -9,112 +9,112 @@ import {
 
 const allTools = [
   // Category: Image & Photo Tools
-  { 
-    href: "/tools/govt-photo-resizer", 
-    icon: <ImageIcon className="w-7 h-7" />, 
-    title: "Govt Job Photo & Signature Resizer", 
-    description: "Resize photos & signatures for UPSC, SSC, IBPS, State Govt & Board exams to exact KB & pixel specs.", 
-    badge: "Official Govt", 
+  {
+    href: "/tools/govt-photo-resizer",
+    icon: <ImageIcon className="w-7 h-7" />,
+    title: "Govt Job Photo & Signature Resizer",
+    description: "Resize photos & signatures for UPSC, SSC, IBPS, State Govt & Board exams to exact KB & pixel specs.",
+    badge: "Official Govt",
     category: "image",
-    color: "from-purple-600 to-indigo-600" 
+    color: "from-purple-600 to-indigo-600"
   },
-  { 
-    href: "/image-tools/compress", 
-    icon: <Minimize2 className="w-7 h-7" />, 
-    title: "Image Compressor", 
-    description: "Reduce image file size from MB to KB without quality loss. Instant client-side compression.", 
-    badge: "Most Popular", 
+  {
+    href: "/image-tools/compress",
+    icon: <Minimize2 className="w-7 h-7" />,
+    title: "Image Compressor",
+    description: "Reduce image file size from MB to KB without quality loss. Instant client-side compression.",
+    badge: "Most Popular",
     category: "image",
-    color: "from-purple-500 to-indigo-600" 
+    color: "from-purple-500 to-indigo-600"
   },
-  { 
-    href: "/image-tools/passport-photo", 
-    icon: <User className="w-7 h-7" />, 
-    title: "Passport Photo Maker", 
-    description: "Generate standard passport-size photos (35×45mm). Get a printable sheet of 8 photos instantly.", 
-    badge: "Print Ready", 
+  {
+    href: "/image-tools/passport-photo",
+    icon: <User className="w-7 h-7" />,
+    title: "Passport Photo Maker",
+    description: "Generate standard passport-size photos (35×45mm). Get a printable sheet of 8 photos instantly.",
+    badge: "Print Ready",
     category: "image",
-    color: "from-purple-600 to-purple-800" 
+    color: "from-purple-600 to-purple-800"
   },
-  { 
-    href: "/image-tools/background-remove", 
-    icon: <Eraser className="w-7 h-7" />, 
-    title: "Background Remover", 
-    description: "Remove plain backgrounds and make images transparent or white — great for product photos & logos.", 
+  {
+    href: "/image-tools/background-remove",
+    icon: <Eraser className="w-7 h-7" />,
+    title: "Background Remover",
+    description: "Remove plain backgrounds and make images transparent or white — great for product photos & logos.",
     category: "image",
-    color: "from-pink-500 to-pink-600" 
+    color: "from-pink-500 to-pink-600"
   },
-  { 
-    href: "/image-tools/convert", 
-    icon: <RefreshCcw className="w-7 h-7" />, 
-    title: "Format Converter", 
-    description: "Convert images between JPG, PNG, WebP formats instantly in your browser.", 
+  {
+    href: "/image-tools/convert",
+    icon: <RefreshCcw className="w-7 h-7" />,
+    title: "Format Converter",
+    description: "Convert images between JPG, PNG, WebP formats instantly in your browser.",
     category: "image",
-    color: "from-purple-500 to-purple-600" 
+    color: "from-purple-500 to-purple-600"
   },
-  { 
-    href: "/image-tools/resize", 
-    icon: <Maximize2 className="w-7 h-7" />, 
-    title: "Image Resizer", 
-    description: "Resize by exact pixels or percentage with aspect ratio lock and social media presets.", 
+  {
+    href: "/image-tools/resize",
+    icon: <Maximize2 className="w-7 h-7" />,
+    title: "Image Resizer",
+    description: "Resize by exact pixels or percentage with aspect ratio lock and social media presets.",
     category: "image",
-    color: "from-green-500 to-green-600" 
+    color: "from-green-500 to-green-600"
   },
-  { 
-    href: "/image-tools/crop", 
-    icon: <Crop className="w-7 h-7" />, 
-    title: "Image Cropper", 
-    description: "Crop images with interactive handles and presets (Square, 16:9, 4:3, Freehand).", 
+  {
+    href: "/image-tools/crop",
+    icon: <Crop className="w-7 h-7" />,
+    title: "Image Cropper",
+    description: "Crop images with interactive handles and presets (Square, 16:9, 4:3, Freehand).",
     category: "image",
-    color: "from-cyan-500 to-cyan-600" 
+    color: "from-cyan-500 to-cyan-600"
   },
-  { 
-    href: "/image-tools/watermark", 
-    icon: <Layers className="w-7 h-7" />, 
-    title: "Watermark Adder", 
-    description: "Stamp custom text watermarks with full opacity, size, and position control.", 
+  {
+    href: "/image-tools/watermark",
+    icon: <Layers className="w-7 h-7" />,
+    title: "Watermark Adder",
+    description: "Stamp custom text watermarks with full opacity, size, and position control.",
     category: "image",
-    color: "from-yellow-500 to-yellow-600" 
+    color: "from-yellow-500 to-yellow-600"
   },
 
   // Category: PDF & Document Tools
-  { 
-    href: "/image-tools/image-to-pdf", 
-    icon: <FileText className="w-7 h-7" />, 
-    title: "Image to PDF Converter", 
-    description: "Combine single or multiple images (JPG/PNG) into a clean, printable PDF document.", 
-    badge: "High Demand", 
+  {
+    href: "/image-tools/image-to-pdf",
+    icon: <FileText className="w-7 h-7" />,
+    title: "Image to PDF Converter",
+    description: "Combine single or multiple images (JPG/PNG) into a clean, printable PDF document.",
+    badge: "High Demand",
     category: "pdf",
-    color: "from-emerald-500 to-emerald-600" 
+    color: "from-emerald-500 to-emerald-600"
   },
 
   // Category: Utility & Generator Tools
-  { 
-    href: "/image-tools/qr-generator", 
-    icon: <QrCode className="w-7 h-7" />, 
-    title: "QR Code & UPI Generator", 
-    description: "Generate custom QR codes for Website URLs, UPI Payments, WiFi credentials, and text.", 
-    badge: "Hot", 
+  {
+    href: "/image-tools/qr-generator",
+    icon: <QrCode className="w-7 h-7" />,
+    title: "QR Code & UPI Generator",
+    description: "Generate custom QR codes for Website URLs, UPI Payments, WiFi credentials, and text.",
+    badge: "Hot",
     category: "utility",
-    color: "from-indigo-500 to-indigo-600" 
+    color: "from-indigo-500 to-indigo-600"
   },
-  { 
-    href: "/tools/word-counter", 
-    icon: <FileCode className="w-7 h-7" />, 
-    title: "Word & Character Counter", 
-    description: "Analyze word count, character count, sentence structure, reading time, and keyword frequency.", 
-    badge: "New", 
+  {
+    href: "/tools/word-counter",
+    icon: <FileCode className="w-7 h-7" />,
+    title: "Word & Character Counter",
+    description: "Analyze word count, character count, sentence structure, reading time, and keyword frequency.",
+    badge: "New",
     category: "utility",
-    color: "from-amber-500 to-amber-600" 
+    color: "from-amber-500 to-amber-600"
   },
-  { 
-    href: "/tools/password-generator", 
-    icon: <Lock className="w-7 h-7" />, 
-    title: "Strong Password Generator", 
-    description: "Generate cryptographically secure passwords & API tokens with length & strength controls.", 
-    badge: "New", 
+  {
+    href: "/tools/password-generator",
+    icon: <Lock className="w-7 h-7" />,
+    title: "Strong Password Generator",
+    description: "Generate cryptographically secure passwords & API tokens with length & strength controls.",
+    badge: "New",
     category: "utility",
-    color: "from-rose-500 to-rose-600" 
+    color: "from-rose-500 to-rose-600"
   },
 ];
 
@@ -195,11 +195,10 @@ export default function ToolsHubPage() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-2xl font-bold text-[11px] sm:text-sm flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${
-                  activeCategory === cat.id
+                className={`px-2.5 sm:px-4 py-1.5 sm:py-2.5 rounded-lg sm:rounded-2xl font-bold text-[11px] sm:text-sm flex items-center gap-1.5 sm:gap-2 transition-all cursor-pointer ${activeCategory === cat.id
                     ? "bg-[#7C3AED] text-white shadow-md shadow-purple-500/20 scale-102"
                     : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200 shadow-xs"
-                }`}
+                  }`}
               >
                 <CatIcon size={14} className={activeCategory === cat.id ? "text-white" : "text-[#7C3AED]"} />
                 <span>{cat.label}</span>

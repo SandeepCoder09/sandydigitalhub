@@ -84,11 +84,10 @@ export default function PartnerPlansPage() {
           {PLANS.map((plan) => (
             <div
               key={plan.id}
-              className={`rounded-2xl sm:rounded-3xl p-4.5 sm:p-6 lg:p-8 flex flex-col justify-between transition-all ${
-                plan.popular
-                  ? 'bg-slate-900 text-white border-2 border-purple-500 shadow-xl shadow-purple-950/40 relative'
-                  : 'bg-white text-slate-900 border border-gray-200 shadow-xs hover:shadow-md'
-              }`}
+              className={`rounded-2xl sm:rounded-3xl p-4.5 sm:p-6 lg:p-8 flex flex-col justify-between transition-all ${plan.popular
+                ? 'bg-slate-900 text-white border-2 border-purple-500 shadow-xl shadow-purple-950/40 relative'
+                : 'bg-white text-slate-900 border border-gray-200 shadow-xs hover:shadow-md'
+                }`}
             >
               {plan.popular && (
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#7C3AED] text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
@@ -126,11 +125,10 @@ export default function PartnerPlansPage() {
               <div className="pt-6 mt-6 border-t border-gray-100 dark:border-slate-800">
                 <Link href="/partners/apply">
                   <Button
-                    className={`w-full text-xs font-bold rounded-xl h-11 cursor-pointer ${
-                      plan.popular
-                        ? 'bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-purple-900'
-                        : 'bg-slate-900 hover:bg-slate-800 text-white'
-                    }`}
+                    className={`w-full text-xs font-bold rounded-xl h-11 cursor-pointer ${plan.popular
+                      ? 'bg-[#7C3AED] hover:bg-[#6D28D9] text-white shadow-md shadow-purple-900'
+                      : 'bg-slate-900 hover:bg-slate-800 text-white'
+                      }`}
                   >
                     {plan.ctaText} →
                   </Button>

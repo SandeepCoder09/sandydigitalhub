@@ -32,7 +32,7 @@ interface AccountDashboardClientProps {
 export function AccountDashboardClient({ user, stats }: AccountDashboardClientProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<'overview' | 'services' | 'security' | 'preferences' | 'help'>('overview');
-  
+
   // Password change state
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -107,11 +107,10 @@ export function AccountDashboardClient({ user, stats }: AccountDashboardClientPr
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-lg sm:text-2xl font-black text-slate-900 truncate">{user.name}</h1>
-                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                  isAdmin
-                    ? 'bg-purple-100 text-[#7C3AED] border border-purple-200'
-                    : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                }`}>
+                <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isAdmin
+                  ? 'bg-purple-100 text-[#7C3AED] border border-purple-200'
+                  : 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                  }`}>
                   {isAdmin ? 'Super Admin' : 'Verified Customer'}
                 </span>
               </div>
@@ -205,18 +204,16 @@ export function AccountDashboardClient({ user, stats }: AccountDashboardClientPr
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
-                isSelected
-                  ? 'bg-[#7C3AED] text-white shadow-xs'
-                  : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
-              }`}
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${isSelected
+                ? 'bg-[#7C3AED] text-white shadow-xs'
+                : 'bg-white text-slate-600 hover:text-slate-900 border border-slate-200 hover:bg-slate-50'
+                }`}
             >
               <Icon size={14} />
               <span>{tab.label}</span>
               {tab.badge && (
-                <span className={`text-[10px] font-black px-1.5 py-0.2 rounded-md ${
-                  isSelected ? 'bg-white/20 text-white' : 'bg-purple-100 text-[#7C3AED]'
-                }`}>
+                <span className={`text-[10px] font-black px-1.5 py-0.2 rounded-md ${isSelected ? 'bg-white/20 text-white' : 'bg-purple-100 text-[#7C3AED]'
+                  }`}>
                   {tab.badge}
                 </span>
               )}

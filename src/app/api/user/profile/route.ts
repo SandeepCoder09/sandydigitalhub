@@ -1,17 +1,17 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/authOptions';
-import { connectDB } from '@/lib/db';
-import { User } from '@/models/User';
-import { profileUpdateSchema } from '@/lib/validation/schemas';
-import { handleApiError, AppError } from '@/lib/errors';
-import { sanitizeMongoQuery, sanitizeText } from '@/lib/validation/sanitize';
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/authOptions";
+import { connectDB } from "@/lib/db";
+import { User } from "@/models/User";
+import { profileUpdateSchema } from "@/lib/validation/schemas";
+import { handleApiError, AppError } from "@/lib/errors";
+import { sanitizeMongoQuery, sanitizeText } from "@/lib/validation/sanitize";
 
 export async function PUT(req: NextRequest) {
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) {
-      throw AppError.unauthorized('Authentication required to update profile.');
+      throw AppError.unauthorized("Authentication required to update profile.");
     }
 
     const body = await req.json();
@@ -23,7 +23,8 @@ export async function PUT(req: NextRequest) {
     }
 
     const updatePayload: { name?: string; mobile?: string } = {};
-    if (parsed.data.name) updatePayload.name = sanitizeText(parsed.data.name, 100);
+    if (parsed.data.name)
+      updatePayload.name = sanitizeText(parsed.data.name, 100);
     const phoneVal = parsed.data.mobile || parsed.data.phone;
     if (phoneVal) updatePayload.mobile = sanitizeText(phoneVal, 20);
 
@@ -32,11 +33,11 @@ export async function PUT(req: NextRequest) {
     const updatedUser = await User.findByIdAndUpdate(
       session.user.id,
       { $set: updatePayload },
-      { new: true, runValidators: true }
+      { new: true, runValidators: true },
     );
 
     if (!updatedUser) {
-      throw AppError.notFound('User account not found.');
+      throw AppError.notFound("User account not found.");
     }
 
     return NextResponse.json({
@@ -51,6 +52,6 @@ export async function PUT(req: NextRequest) {
       },
     });
   } catch (error: any) {
-    return handleApiError(error, 'PUT /api/user/profile');
+    return handleApiError(error, "PUT /api/user/profile");
   }
 }

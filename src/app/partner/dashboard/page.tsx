@@ -237,16 +237,14 @@ export default function PartnerDashboardPage() {
             {onboarding.map((step: any) => (
               <div
                 key={step.step}
-                className={`p-3 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${
-                  step.completed
-                    ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
-                    : 'bg-[#181B21] border-[#2B3038] text-slate-400'
-                }`}
+                className={`p-3 rounded-2xl border text-xs font-bold flex items-center gap-2.5 ${step.completed
+                  ? 'bg-emerald-950/20 border-emerald-500/30 text-emerald-300'
+                  : 'bg-[#181B21] border-[#2B3038] text-slate-400'
+                  }`}
               >
                 <div
-                  className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${
-                    step.completed ? 'bg-emerald-500 text-white' : 'bg-[#20242B] text-slate-500'
-                  }`}
+                  className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${step.completed ? 'bg-emerald-500 text-white' : 'bg-[#20242B] text-slate-500'
+                    }`}
                 >
                   {step.completed ? '✓' : '○'}
                 </div>

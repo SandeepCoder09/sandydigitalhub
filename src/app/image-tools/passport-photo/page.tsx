@@ -8,22 +8,22 @@ import { ToolHero } from "@/components/image-tools/ToolHero";
 
 // Standard passport sizes in mm -> pixels at 300 DPI
 const SIZES = {
-  "India (35×45mm)":    { w: 413, h: 531 },
-  "US (2×2 inch)":      { w: 600, h: 600 },
-  "UK (35×45mm)":       { w: 413, h: 531 },
-  "EU (35×45mm)":       { w: 413, h: 531 },
-  "Canada (50×70mm)":   { w: 590, h: 826 },
-  "Australia (35×45mm)":{ w: 413, h: 531 },
+  "India (35×45mm)": { w: 413, h: 531 },
+  "US (2×2 inch)": { w: 600, h: 600 },
+  "UK (35×45mm)": { w: 413, h: 531 },
+  "EU (35×45mm)": { w: 413, h: 531 },
+  "Canada (50×70mm)": { w: 590, h: 826 },
+  "Australia (35×45mm)": { w: 413, h: 531 },
 };
 
 const LAYOUTS = {
   "Sheet of 8 (A4)": { cols: 4, rows: 2 },
-  "Sheet of 4":      { cols: 2, rows: 2 },
-  "Single":          { cols: 1, rows: 1 },
+  "Sheet of 4": { cols: 2, rows: 2 },
+  "Single": { cols: 1, rows: 1 },
 };
 
 const BACKGROUNDS = [
-  { label: "White",   value: "#ffffff" },
+  { label: "White", value: "#ffffff" },
   { label: "Off-White", value: "#f0eeea" },
   { label: "Light Blue", value: "#a8c8f0" },
   { label: "None (keep)", value: "keep" },

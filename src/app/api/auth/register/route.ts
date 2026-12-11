@@ -1,18 +1,23 @@
-import { NextResponse, NextRequest } from 'next/server';
-import { connectDB } from '@/lib/db';
-import { User } from '@/models/User';
-import bcrypt from 'bcryptjs';
-import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
-import { registerSchema } from '@/lib/validation/schemas';
-import { handleApiError, AppError } from '@/lib/errors';
-import { sanitizeMongoQuery } from '@/lib/validation/sanitize';
+import { NextResponse, NextRequest } from "next/server";
+import { connectDB } from "@/lib/db";
+import { User } from "@/models/User";
+import bcrypt from "bcryptjs";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { registerSchema } from "@/lib/validation/schemas";
+import { handleApiError, AppError } from "@/lib/errors";
+import { sanitizeMongoQuery } from "@/lib/validation/sanitize";
 
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);
-    const rateCheck = checkRateLimit(`register:${ip}`, { limit: 10, windowSeconds: 3600 });
+    const rateCheck = checkRateLimit(`register:${ip}`, {
+      limit: 10,
+      windowSeconds: 3600,
+    });
     if (!rateCheck.success) {
-      throw AppError.rateLimited('Registration rate limit exceeded. Please try again later.');
+      throw AppError.rateLimited(
+        "Registration rate limit exceeded. Please try again later.",
+      );
     }
 
     const body = await req.json();
@@ -24,10 +29,10 @@ export async function POST(req: NextRequest) {
     }
 
     const { name, email, mobile, phone, password } = parsed.data;
-    const mobileNumber = (mobile || phone || '').trim();
+    const mobileNumber = (mobile || phone || "").trim();
 
     if (!mobileNumber) {
-      throw AppError.badRequest('Mobile phone number is required.');
+      throw AppError.badRequest("Mobile phone number is required.");
     }
 
     await connectDB();
@@ -37,7 +42,9 @@ export async function POST(req: NextRequest) {
     });
 
     if (existingUser) {
-      throw AppError.conflict('An account with this email address or mobile number already exists.');
+      throw AppError.conflict(
+        "An account with this email address or mobile number already exists.",
+      );
     }
 
     // Hash password with bcrypt (12 rounds)
@@ -48,19 +55,19 @@ export async function POST(req: NextRequest) {
       email: email.toLowerCase().trim(),
       mobile: mobileNumber,
       password: hashedPassword,
-      role: 'CUSTOMER',
-      status: 'ACTIVE',
+      role: "CUSTOMER",
+      status: "ACTIVE",
     });
 
     return NextResponse.json(
       {
         success: true,
-        message: 'Account registered successfully.',
+        message: "Account registered successfully.",
         userId: user._id.toString(),
       },
-      { status: 201 }
+      { status: 201 },
     );
   } catch (error: any) {
-    return handleApiError(error, 'POST /api/auth/register');
+    return handleApiError(error, "POST /api/auth/register");
   }
 }

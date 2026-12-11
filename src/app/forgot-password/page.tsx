@@ -46,7 +46,7 @@ export default function ForgotPasswordPage() {
         body: JSON.stringify(values),
       });
       const data = await res.json();
-      
+
       if (!res.ok) {
         throw new Error(data.error || "Failed to process password reset request.");
       }
@@ -63,15 +63,15 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex flex-col md:flex-row bg-background">
       {/* Left Side - Image/Branding */}
       <div className="hidden md:flex md:w-1/2 lg:w-[55%] relative flex-col justify-between p-12 overflow-hidden bg-black">
-        <Image 
-          src="/auth-bg.png" 
-          alt="Digital Background" 
-          fill 
+        <Image
+          src="/auth-bg.png"
+          alt="Digital Background"
+          fill
           className="object-cover opacity-60"
           priority
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-        
+
         <div className="relative z-10">
           <Link href="/">
             <Image src="/logo-footer.png" alt="Sandy Digital Hub" width={200} height={60} className="w-auto h-16 object-contain" />
@@ -91,7 +91,7 @@ export default function ForgotPasswordPage() {
       {/* Right Side - Form */}
       <div className="flex-1 flex items-center justify-center p-6 sm:p-12 md:p-16 relative">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent pointer-events-none" />
-        
+
         <div className="w-full max-w-md relative z-10">
           <div className="md:hidden flex justify-center mb-10">
             <Link href="/">
@@ -126,7 +126,7 @@ export default function ForgotPasswordPage() {
                       {message}
                     </div>
                   )}
-                  
+
                   <FormField
                     control={form.control}
                     name="email"
@@ -140,7 +140,7 @@ export default function ForgotPasswordPage() {
                       </FormItem>
                     )}
                   />
-                  
+
                   <Button type="submit" className="w-full h-12 text-base mt-8 shadow-lg shadow-primary/25" disabled={status === "loading"}>
                     {status === "loading" ? (
                       <>
@@ -154,7 +154,7 @@ export default function ForgotPasswordPage() {
                 </form>
               </Form>
             )}
-            
+
             <div className="mt-8 text-center text-sm text-muted-foreground">
               Remember your password?{" "}
               <Link href="/login" className="font-medium text-primary hover:text-primary/80 transition-colors">

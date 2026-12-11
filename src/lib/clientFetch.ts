@@ -1,4 +1,4 @@
-import { buildApiUrl } from '@/lib/apiClient';
+import { buildApiUrl } from "@/lib/apiClient";
 
 interface ClientCacheEntry<T> {
   data: T;
@@ -10,7 +10,7 @@ const inFlightRequests = new Map<string, Promise<any>>();
 
 export interface ClientFetchOptions extends RequestInit {
   cacheTtlMs?: number; // Duration to cache in browser memory (default: 10000ms for GET)
-  dedupe?: boolean;    // Coalesce in-flight requests (default: true)
+  dedupe?: boolean; // Coalesce in-flight requests (default: true)
 }
 
 /**
@@ -18,15 +18,15 @@ export interface ClientFetchOptions extends RequestInit {
  */
 export async function clientFetch<T = any>(
   endpointOrUrl: string,
-  options: ClientFetchOptions = {}
+  options: ClientFetchOptions = {},
 ): Promise<T> {
-  const method = (options.method || 'GET').toUpperCase();
-  const cacheTtlMs = options.cacheTtlMs ?? (method === 'GET' ? 10000 : 0);
+  const method = (options.method || "GET").toUpperCase();
+  const cacheTtlMs = options.cacheTtlMs ?? (method === "GET" ? 10000 : 0);
   const dedupe = options.dedupe ?? true;
   const fullUrl = buildApiUrl(endpointOrUrl);
 
   // Only GET requests are cached and deduplicated
-  if (method === 'GET') {
+  if (method === "GET") {
     const cached = clientCache.get(fullUrl);
     if (cached && Date.now() < cached.expiry) {
       return cached.data as T;
@@ -40,7 +40,7 @@ export async function clientFetch<T = any>(
   const promise = (async () => {
     try {
       const fetchOptions: RequestInit = {
-        credentials: 'include',
+        credentials: "include",
         ...options,
       };
       const res = await fetch(fullUrl, fetchOptions);
@@ -49,7 +49,7 @@ export async function clientFetch<T = any>(
       }
       const data = await res.json();
 
-      if (method === 'GET' && cacheTtlMs > 0) {
+      if (method === "GET" && cacheTtlMs > 0) {
         clientCache.set(fullUrl, {
           data,
           expiry: Date.now() + cacheTtlMs,
@@ -58,13 +58,13 @@ export async function clientFetch<T = any>(
 
       return data as T;
     } finally {
-      if (method === 'GET') {
+      if (method === "GET") {
         inFlightRequests.delete(fullUrl);
       }
     }
   })();
 
-  if (method === 'GET' && dedupe) {
+  if (method === "GET" && dedupe) {
     inFlightRequests.set(fullUrl, promise);
   }
 

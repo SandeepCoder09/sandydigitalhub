@@ -19,7 +19,7 @@ export default async function ServicesPage() {
     await connectDB();
     await ensureServicesSeeded();
     const services = await Service.find({ status: 'ACTIVE' }).sort({ category: 1, title: 1 }).lean();
-    
+
     // Deduplicate by title to ensure no service appears twice
     const uniqueMap = new Map();
     for (const item of services) {

@@ -45,8 +45,8 @@ export function useSidebar() {
   if (!context) {
     return {
       isCollapsed: false,
-      setIsCollapsed: () => {},
-      toggleCollapse: () => {},
+      setIsCollapsed: () => { },
+      toggleCollapse: () => { },
     };
   }
   return context;

@@ -183,7 +183,7 @@ export function LiveChatWidget() {
       {/* Live Chat Room Box */}
       {isOpen && (
         <div className="bg-[#111111] border border-white/10 rounded-2xl w-[92vw] sm:w-96 max-h-[600px] h-[82vh] flex flex-col shadow-2xl overflow-hidden text-white animate-in slide-in-from-bottom-5 duration-300">
-          
+
           {/* Header */}
           <div className="p-3.5 bg-[#181818] border-b border-white/10 flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -258,13 +258,12 @@ export function LiveChatWidget() {
                       <span>{m.senderName}</span>
                     </div>
                     <div
-                      className={`max-w-[85%] p-3 rounded-2xl leading-relaxed whitespace-pre-wrap ${
-                        isUser
+                      className={`max-w-[85%] p-3 rounded-2xl leading-relaxed whitespace-pre-wrap ${isUser
                           ? 'bg-[#7C3AED] text-white rounded-br-none shadow-md'
                           : isAdmin
-                          ? 'bg-purple-950/80 text-purple-100 border border-purple-500/40 rounded-bl-none shadow-lg'
-                          : 'bg-white/10 text-white border border-white/10 rounded-bl-none'
-                      }`}
+                            ? 'bg-purple-950/80 text-purple-100 border border-purple-500/40 rounded-bl-none shadow-lg'
+                            : 'bg-white/10 text-white border border-white/10 rounded-bl-none'
+                        }`}
                     >
                       {m.message}
                     </div>
@@ -287,11 +286,10 @@ export function LiveChatWidget() {
               <button
                 key={i}
                 onClick={() => handleSend(chip)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap transition-colors border ${
-                  chip.includes('Real Agent')
+                className={`px-2.5 py-1 rounded-full text-[10px] font-semibold whitespace-nowrap transition-colors border ${chip.includes('Real Agent')
                     ? 'bg-[#7C3AED]/20 text-[#7C3AED] border-[#7C3AED]/40 font-bold hover:bg-[#7C3AED] hover:text-white'
                     : 'bg-white/5 hover:bg-white/10 border-white/10 text-white/70'
-                }`}
+                  }`}
               >
                 {chip}
               </button>

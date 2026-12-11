@@ -104,28 +104,27 @@ export default function PublicAnnouncementsPage() {
 
       {/* Main Content Area */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        
+
         {/* Type Filter Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
           {['ALL', 'NEW_SERVICE', 'NEW_FEATURE', 'MAINTENANCE', 'SECURITY_NOTICE'].map((type) => (
             <button
               key={type}
               onClick={() => setTypeFilter(type)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
-                typeFilter === type
-                  ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-sm'
-                  : 'bg-white text-slate-600 border-gray-200 hover:border-gray-300'
-              }`}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${typeFilter === type
+                ? 'bg-[#7C3AED] text-white border-[#7C3AED] shadow-sm'
+                : 'bg-white text-slate-600 border-gray-200 hover:border-gray-300'
+                }`}
             >
               {type === 'ALL'
                 ? 'All Updates'
                 : type === 'NEW_SERVICE'
-                ? 'New Services'
-                : type === 'NEW_FEATURE'
-                ? 'Features'
-                : type === 'MAINTENANCE'
-                ? 'Maintenance'
-                : 'Security'}
+                  ? 'New Services'
+                  : type === 'NEW_FEATURE'
+                    ? 'Features'
+                    : type === 'MAINTENANCE'
+                      ? 'Maintenance'
+                      : 'Security'}
             </button>
           ))}
         </div>

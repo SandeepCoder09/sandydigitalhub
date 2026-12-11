@@ -76,17 +76,15 @@ export default function StatusPage() {
           {/* Overall Health Card */}
           <div className="pt-4 max-w-xl mx-auto">
             <div
-              className={`p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-4 ${
-                overallStatus === 'OPERATIONAL'
-                  ? 'bg-emerald-950/80 border-emerald-800/80 text-emerald-200'
-                  : 'bg-amber-950/80 border-amber-800/80 text-amber-200'
-              }`}
+              className={`p-4 sm:p-5 rounded-2xl border flex items-center justify-between gap-4 ${overallStatus === 'OPERATIONAL'
+                ? 'bg-emerald-950/80 border-emerald-800/80 text-emerald-200'
+                : 'bg-amber-950/80 border-amber-800/80 text-amber-200'
+                }`}
             >
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-3.5 h-3.5 rounded-full animate-pulse ${
-                    overallStatus === 'OPERATIONAL' ? 'bg-emerald-400' : 'bg-amber-400'
-                  }`}
+                  className={`w-3.5 h-3.5 rounded-full animate-pulse ${overallStatus === 'OPERATIONAL' ? 'bg-emerald-400' : 'bg-amber-400'
+                    }`}
                 />
                 <span className="text-sm sm:text-base font-black">
                   {overallStatus === 'OPERATIONAL'
@@ -111,7 +109,7 @@ export default function StatusPage() {
 
       {/* Subsystem Components Grid */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-        
+
         {/* Component Health List */}
         <div className="bg-white rounded-3xl border border-gray-200 shadow-xs overflow-hidden">
           <div className="p-5 border-b border-gray-100 bg-slate-50/60 flex items-center justify-between">
@@ -162,9 +160,8 @@ export default function StatusPage() {
                 <div key={inc._id} className="bg-white rounded-3xl border border-gray-200 p-6 shadow-xs space-y-3">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${
-                        inc.status === 'RESOLVED' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
-                      }`}>
+                      <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md ${inc.status === 'RESOLVED' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'
+                        }`}>
                         {inc.status}
                       </span>
                       <h3 className="text-sm sm:text-base font-bold text-gray-900 mt-1">{inc.title}</h3>

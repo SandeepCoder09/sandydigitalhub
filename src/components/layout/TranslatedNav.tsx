@@ -14,20 +14,20 @@ type NavRoute = {
 
 // Primary routes on desktop (Services, Tools & Track Order are side-by-side next to each other!)
 const primaryRoutes: NavRoute[] = [
-  { key: 'Home',        path: '/',                         icon: Home },
-  { key: 'Services',   path: '/services',                  icon: Zap, highlight: 'blue' },
-  { key: 'Tools',      path: '/tools',                     icon: Wrench, highlight: 'indigo' },
-  { key: 'Track Order',path: '/track-order',               icon: PackageCheck, highlight: 'green' },
+  { key: 'Home', path: '/', icon: Home },
+  { key: 'Services', path: '/services', icon: Zap, highlight: 'blue' },
+  { key: 'Tools', path: '/tools', icon: Wrench, highlight: 'indigo' },
+  { key: 'Track Order', path: '/track-order', icon: PackageCheck, highlight: 'green' },
 ];
 
 // More dropdown routes (Checklist, Calculator, Portfolio, Reviews, Pricing, Contact)
 const moreRoutes: NavRoute[] = [
-  { key: 'Checklist',  path: '/document-checklist',        icon: FileCheck },
-  { key: 'Calculator', path: '/calculator',                icon: Calculator },
-  { key: 'Portfolio',  path: '/portfolio',                  icon: Briefcase },
-  { key: 'Reviews',    path: '/reviews',                    icon: Star },
-  { key: 'Pricing',    path: '/pricing',                   icon: Tag },
-  { key: 'Contact',    path: '/contact',                   icon: PhoneCall },
+  { key: 'Checklist', path: '/document-checklist', icon: FileCheck },
+  { key: 'Calculator', path: '/calculator', icon: Calculator },
+  { key: 'Portfolio', path: '/portfolio', icon: Briefcase },
+  { key: 'Reviews', path: '/reviews', icon: Star },
+  { key: 'Pricing', path: '/pricing', icon: Tag },
+  { key: 'Contact', path: '/contact', icon: PhoneCall },
 ];
 
 const allRoutes: NavRoute[] = [...primaryRoutes, ...moreRoutes];

@@ -75,11 +75,10 @@ export function OrderReviewModal({ order, isOpen, onClose, onSuccess }: OrderRev
                 >
                   <Star
                     size={28}
-                    className={`${
-                      (hoverRating || rating) >= star
-                        ? 'fill-yellow-400 text-yellow-400'
-                        : 'text-gray-300'
-                    }`}
+                    className={`${(hoverRating || rating) >= star
+                      ? 'fill-yellow-400 text-yellow-400'
+                      : 'text-gray-300'
+                      }`}
                   />
                 </button>
               ))}

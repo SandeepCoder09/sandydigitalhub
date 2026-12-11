@@ -94,7 +94,7 @@ export default function BgRemovePage() {
 
       // Determine replacement color
       let repR = 0, repG = 0, repB = 0, repA = 0;
-      if (outputMode === "white")  { repR = 255; repG = 255; repB = 255; repA = 255; }
+      if (outputMode === "white") { repR = 255; repG = 255; repB = 255; repA = 255; }
       else if (outputMode === "black") { repA = 255; }
       else if (outputMode === "custom") {
         const { r, g, b } = hexToRgb(customColor);

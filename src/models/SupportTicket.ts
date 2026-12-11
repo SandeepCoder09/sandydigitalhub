@@ -1,34 +1,39 @@
-import mongoose, { Document, Model, Schema } from 'mongoose';
+import mongoose, { Document, Model, Schema } from "mongoose";
 
 export type TicketStatus =
-  | 'OPEN'
-  | 'IN_PROGRESS'
-  | 'WAITING_ON_CUSTOMER'
-  | 'WAITING_FOR_USER'
-  | 'RESOLVED'
-  | 'CLOSED';
+  | "OPEN"
+  | "IN_PROGRESS"
+  | "WAITING_ON_CUSTOMER"
+  | "WAITING_FOR_USER"
+  | "RESOLVED"
+  | "CLOSED";
 
-export type TicketPriority = 'LOW' | 'MEDIUM' | 'NORMAL' | 'HIGH' | 'URGENT';
+export type TicketPriority = "LOW" | "MEDIUM" | "NORMAL" | "HIGH" | "URGENT";
 
 export type TicketCategory =
-  | 'SERVICE_REQUEST'
-  | 'PAYMENT_REFUND'
-  | 'PAYMENT_BILLING'
-  | 'STUDIO_DEVELOPMENT'
-  | 'STUDIO_PROJECT'
-  | 'PARTNER_PORTAL'
-  | 'PARTNER_SUPPORT'
-  | 'ACCOUNT_SECURITY'
-  | 'ACCOUNT_LOGIN'
-  | 'FREE_TOOLS'
-  | 'GENERAL'
-  | 'OTHER';
+  | "SERVICE_REQUEST"
+  | "PAYMENT_REFUND"
+  | "PAYMENT_BILLING"
+  | "STUDIO_DEVELOPMENT"
+  | "STUDIO_PROJECT"
+  | "PARTNER_PORTAL"
+  | "PARTNER_SUPPORT"
+  | "ACCOUNT_SECURITY"
+  | "ACCOUNT_LOGIN"
+  | "FREE_TOOLS"
+  | "GENERAL"
+  | "OTHER";
 
 export interface ITicketMessage {
   _id?: mongoose.Types.ObjectId;
   senderId: mongoose.Types.ObjectId;
   senderName: string;
-  senderRole: 'CUSTOMER' | 'PARTNER_STAFF' | 'PARTNER_ADMIN' | 'ADMIN' | 'SUPER_ADMIN';
+  senderRole:
+    | "CUSTOMER"
+    | "PARTNER_STAFF"
+    | "PARTNER_ADMIN"
+    | "ADMIN"
+    | "SUPER_ADMIN";
   content?: string;
   message?: string;
   isInternalNote: boolean; // Only visible to ADMIN / SUPER_ADMIN and authorized partner staff
@@ -61,11 +66,17 @@ export interface ISupportTicket extends Document {
 
 const ticketMessageSchema = new Schema<ITicketMessage>(
   {
-    senderId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    senderId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     senderName: { type: String, required: true },
     senderRole: {
       type: String,
-      enum: ['CUSTOMER', 'PARTNER_STAFF', 'PARTNER_ADMIN', 'ADMIN', 'SUPER_ADMIN'],
+      enum: [
+        "CUSTOMER",
+        "PARTNER_STAFF",
+        "PARTNER_ADMIN",
+        "ADMIN",
+        "SUPER_ADMIN",
+      ],
       required: true,
     },
     content: { type: String },
@@ -80,34 +91,41 @@ const ticketMessageSchema = new Schema<ITicketMessage>(
     ],
     createdAt: { type: Date, default: Date.now },
   },
-  { _id: true }
+  { _id: true },
 );
 
 const supportTicketSchema = new Schema<ISupportTicket>(
   {
     ticketNumber: { type: String, required: true, unique: true },
-    customerId: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+    customerId: { type: Schema.Types.ObjectId, ref: "User", required: true },
     customerName: { type: String, required: true },
     customerEmail: { type: String, required: true },
     customerPhone: { type: String },
     partnerId: { type: Schema.Types.Mixed },
-    relatedRequestId: { type: Schema.Types.ObjectId, ref: 'Order' },
+    relatedRequestId: { type: Schema.Types.ObjectId, ref: "Order" },
     relatedRequestNumber: { type: String },
     category: {
       type: String,
       required: true,
-      default: 'GENERAL',
+      default: "GENERAL",
     },
     priority: {
       type: String,
-      enum: ['LOW', 'MEDIUM', 'NORMAL', 'HIGH', 'URGENT'],
-      default: 'NORMAL',
+      enum: ["LOW", "MEDIUM", "NORMAL", "HIGH", "URGENT"],
+      default: "NORMAL",
     },
     subject: { type: String, required: true },
     status: {
       type: String,
-      enum: ['OPEN', 'IN_PROGRESS', 'WAITING_ON_CUSTOMER', 'WAITING_FOR_USER', 'RESOLVED', 'CLOSED'],
-      default: 'OPEN',
+      enum: [
+        "OPEN",
+        "IN_PROGRESS",
+        "WAITING_ON_CUSTOMER",
+        "WAITING_FOR_USER",
+        "RESOLVED",
+        "CLOSED",
+      ],
+      default: "OPEN",
     },
     assignedTo: { type: String },
     messages: [ticketMessageSchema],
@@ -115,7 +133,7 @@ const supportTicketSchema = new Schema<ISupportTicket>(
     resolvedAt: { type: Date },
     closedAt: { type: Date },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
 supportTicketSchema.index({ ticketNumber: 1 });
@@ -125,6 +143,6 @@ supportTicketSchema.index({ status: 1, lastActivityAt: -1 });
 
 export const SupportTicket: Model<ISupportTicket> =
   mongoose.models.SupportTicket ||
-  mongoose.model<ISupportTicket>('SupportTicket', supportTicketSchema);
+  mongoose.model<ISupportTicket>("SupportTicket", supportTicketSchema);
 
 export default SupportTicket;

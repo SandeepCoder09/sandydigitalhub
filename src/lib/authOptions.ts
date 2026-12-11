@@ -1,32 +1,44 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import type { NextAuthOptions } from 'next-auth';
-import CredentialsProvider from 'next-auth/providers/credentials';
-import bcrypt from 'bcryptjs';
-import { connectDB } from '@/lib/db';
-import { User } from '@/models/User';
-import { checkLoginAttempts, recordFailedLogin, resetLoginAttempts } from '@/lib/rateLimit';
+import type { NextAuthOptions } from "next-auth";
+import CredentialsProvider from "next-auth/providers/credentials";
+import bcrypt from "bcryptjs";
+import { connectDB } from "@/lib/db";
+import { User } from "@/models/User";
+import {
+  checkLoginAttempts,
+  recordFailedLogin,
+  resetLoginAttempts,
+} from "@/lib/rateLimit";
 
 export const authOptions: NextAuthOptions = {
   providers: [
     CredentialsProvider({
-      name: 'Credentials',
+      name: "Credentials",
       credentials: {
-        email: { label: 'Email', type: 'text' },
-        password: { label: 'Password', type: 'password' },
+        email: { label: "Email", type: "text" },
+        password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const rawEmail = credentials?.email ? String(credentials.email).trim().toLowerCase() : '';
-        const rawPassword = credentials?.password ? String(credentials.password) : '';
+        const rawEmail = credentials?.email
+          ? String(credentials.email).trim().toLowerCase()
+          : "";
+        const rawPassword = credentials?.password
+          ? String(credentials.password)
+          : "";
 
         if (!rawEmail || !rawPassword) {
-          throw new Error('Please enter an email and password');
+          throw new Error("Please enter an email and password");
         }
 
         // 1. Rate Limit & Brute-Force Check
         const attemptCheck = checkLoginAttempts(rawEmail);
         if (!attemptCheck.allowed) {
-          const minutes = Math.ceil((attemptCheck.lockedUntilSeconds || 300) / 60);
-          throw new Error(`Too many failed login attempts. Please wait ${minutes} minute(s) before trying again.`);
+          const minutes = Math.ceil(
+            (attemptCheck.lockedUntilSeconds || 300) / 60,
+          );
+          throw new Error(
+            `Too many failed login attempts. Please wait ${minutes} minute(s) before trying again.`,
+          );
         }
 
         await connectDB();
@@ -36,23 +48,30 @@ export const authOptions: NextAuthOptions = {
         if (!user || !user.password) {
           recordFailedLogin(rawEmail);
           // Generic error message to prevent user enumeration
-          throw new Error('Invalid email or password.');
+          throw new Error("Invalid email or password.");
         }
 
         // 3. Status Check
-        if (user.status === 'SUSPENDED') {
-          throw new Error('Your account has been suspended. Please contact support.');
+        if (user.status === "SUSPENDED") {
+          throw new Error(
+            "Your account has been suspended. Please contact support.",
+          );
         }
 
         // 4. Secure Password Comparison
-        const isPasswordMatch = await bcrypt.compare(rawPassword, user.password);
+        const isPasswordMatch = await bcrypt.compare(
+          rawPassword,
+          user.password,
+        );
         if (!isPasswordMatch) {
           const lockResult = recordFailedLogin(rawEmail);
           if (lockResult.locked) {
             const minutes = Math.ceil((lockResult.lockTimeSeconds || 300) / 60);
-            throw new Error(`Too many failed attempts. Account locked for ${minutes} minute(s).`);
+            throw new Error(
+              `Too many failed attempts. Account locked for ${minutes} minute(s).`,
+            );
           }
-          throw new Error('Invalid email or password.');
+          throw new Error("Invalid email or password.");
         }
 
         // 5. Successful login: reset failed counters
@@ -84,29 +103,35 @@ export const authOptions: NextAuthOptions = {
         (session.user as any).id = token.id as string;
         (session.user as any).role = token.role as string;
         (session.user as any).partnerId = token.partnerId as string | null;
-        (session.user as any).permissions = (token.permissions as string[]) || [];
+        (session.user as any).permissions =
+          (token.permissions as string[]) || [];
       }
       return session;
     },
   },
   session: {
-    strategy: 'jwt',
+    strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days
   },
   cookies: {
     sessionToken: {
-      name: process.env.NODE_ENV === 'production' ? '__Secure-next-auth.session-token' : 'next-auth.session-token',
+      name:
+        process.env.NODE_ENV === "production"
+          ? "__Secure-next-auth.session-token"
+          : "next-auth.session-token",
       options: {
         httpOnly: true,
-        sameSite: 'lax',
-        path: '/',
-        secure: process.env.NODE_ENV === 'production',
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
       },
     },
   },
-  secret: process.env.NEXTAUTH_SECRET || 'sandy_digital_hub_super_secret_jwt_key_2026_999888',
+  secret:
+    process.env.NEXTAUTH_SECRET ||
+    "sandy_digital_hub_super_secret_jwt_key_2026_999888",
   pages: {
-    signIn: '/login',
+    signIn: "/login",
   },
 };
 

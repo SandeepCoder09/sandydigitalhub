@@ -103,10 +103,10 @@ export function PortfolioPreview() {
               className="group rounded-2xl overflow-hidden bg-card border border-border hover:border-primary/50 transition-colors shadow-sm hover:shadow-lg"
             >
               <div className="relative aspect-video overflow-hidden bg-muted">
-                <Image 
-                  src={project.image} 
-                  alt={project.title} 
-                  fill 
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
                   unoptimized
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
@@ -132,7 +132,7 @@ export function PortfolioPreview() {
             </motion.div>
           ))}
         </div>
-        
+
         <div className="mt-10 text-center md:hidden">
           <Link href="https://sandycoder.vercel.app/portfolio#projects" target="_blank" rel="noopener noreferrer">
             <Button variant="outline" className="group w-full sm:w-auto">

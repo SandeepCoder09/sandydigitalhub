@@ -46,7 +46,7 @@ export function AdminServicesManager({ initialServices }: Props) {
   const confirmDelete = async () => {
     if (!serviceToDelete) return;
     const id = serviceToDelete;
-    
+
     setIsDeleting(id);
     try {
       const res = await fetch(`/api/services/${id}`, {
@@ -86,7 +86,7 @@ export function AdminServicesManager({ initialServices }: Props) {
           </p>
         </div>
         <div className="flex items-center gap-2.5">
-          <button 
+          <button
             onClick={fetchServices}
             className="inline-flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-violet-50 hover:text-violet-700 transition-colors border border-gray-200 cursor-pointer"
             title="Refresh & sync services list"
@@ -94,7 +94,7 @@ export function AdminServicesManager({ initialServices }: Props) {
             <RefreshCw size={14} />
             <span className="hidden sm:inline">Sync Services</span>
           </button>
-          <button 
+          <button
             onClick={handleAdd}
             className="inline-flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md cursor-pointer"
           >
@@ -122,9 +122,8 @@ export function AdminServicesManager({ initialServices }: Props) {
                       <span>{service.category}</span>
                     </div>
                   </div>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                    service.status === 'ACTIVE' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'
-                  }`}>
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${service.status === 'ACTIVE' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'
+                    }`}>
                     {service.status}
                   </span>
                 </div>
@@ -134,14 +133,14 @@ export function AdminServicesManager({ initialServices }: Props) {
                     ₹{service.price}
                   </div>
                   <div className="flex items-center gap-2">
-                    <button 
+                    <button
                       onClick={() => handleEdit(service)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-purple-50 text-purple-600 border border-purple-200 text-xs font-semibold hover:bg-purple-100 transition-colors"
                     >
                       <Edit size={12} />
                       Edit
                     </button>
-                    <button 
+                    <button
                       onClick={() => handleDeleteClick(service._id)}
                       disabled={isDeleting === service._id}
                       className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-50 text-red-600 border border-red-200 text-xs font-semibold hover:bg-red-100 transition-colors disabled:opacity-50"
@@ -175,20 +174,19 @@ export function AdminServicesManager({ initialServices }: Props) {
                       <td className="p-4 text-gray-600">{service.category}</td>
                       <td className="p-4 font-black text-violet-700">₹{service.price}</td>
                       <td className="p-4">
-                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${
-                          service.status === 'ACTIVE' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'
-                        }`}>
+                        <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${service.status === 'ACTIVE' ? 'bg-green-100 text-green-700 border border-green-200' : 'bg-red-100 text-red-700 border border-red-200'
+                          }`}>
                           {service.status}
                         </span>
                       </td>
                       <td className="p-4 flex gap-3">
-                        <button 
+                        <button
                           onClick={() => handleEdit(service)}
                           className="text-purple-600 hover:underline transition-colors font-semibold"
                         >
                           Edit
                         </button>
-                        <button 
+                        <button
                           onClick={() => handleDeleteClick(service._id)}
                           disabled={isDeleting === service._id}
                           className="text-red-600 hover:underline transition-colors disabled:opacity-50 font-semibold"
@@ -205,7 +203,7 @@ export function AdminServicesManager({ initialServices }: Props) {
         </>
       )}
 
-      <ServiceFormModal 
+      <ServiceFormModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         initialData={editingService}

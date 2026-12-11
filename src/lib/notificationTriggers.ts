@@ -11,22 +11,22 @@
  *   await notifyOrderStatusChange(order._id.toString(), order.userId, 'COMPLETED');
  */
 
-import { connectDB } from '@/lib/db';
-import { UserNotification } from '@/models/UserNotification';
-import { Announcement } from '@/models/Announcement';
-import { formatOrderId } from '@/lib/utils';
+import { connectDB } from "@/lib/db";
+import { UserNotification } from "@/models/UserNotification";
+import { Announcement } from "@/models/Announcement";
+import { formatOrderId } from "@/lib/utils";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
 function getOrderStatusLabel(status: string): string {
   const map: Record<string, string> = {
-    PENDING: 'Pending Review',
-    PROCESSING: 'In Progress',
-    COMPLETED: 'Completed ✅',
-    CANCELLED: 'Cancelled',
-    AWAITING_CUSTOMER_VISIT: 'Ready — Awaiting Your Visit',
-    REFUND_REQUESTED: 'Refund Requested',
-    REFUNDED: 'Refunded',
+    PENDING: "Pending Review",
+    PROCESSING: "In Progress",
+    COMPLETED: "Completed ✅",
+    CANCELLED: "Cancelled",
+    AWAITING_CUSTOMER_VISIT: "Ready — Awaiting Your Visit",
+    REFUND_REQUESTED: "Refund Requested",
+    REFUNDED: "Refunded",
   };
   return map[status] || status;
 }
@@ -40,7 +40,7 @@ export async function notifyOrderStatusChange(
   orderId: string,
   userId: string | null | undefined,
   newStatus: string,
-  orderCreatedAt?: Date
+  orderCreatedAt?: Date,
 ): Promise<void> {
   if (!userId) return;
   try {
@@ -48,19 +48,19 @@ export async function notifyOrderStatusChange(
     const brandedId = formatOrderId(orderId, orderCreatedAt || new Date());
     const label = getOrderStatusLabel(newStatus);
 
-    const isCompleted = newStatus === 'COMPLETED';
-    const isCancelled = newStatus === 'CANCELLED';
+    const isCompleted = newStatus === "COMPLETED";
+    const isCancelled = newStatus === "CANCELLED";
     const notifType = isCompleted
-      ? 'ORDER_COMPLETED'
+      ? "ORDER_COMPLETED"
       : isCancelled
-      ? 'ORDER_CANCELLED'
-      : 'ORDER_STATUS_CHANGED';
+        ? "ORDER_CANCELLED"
+        : "ORDER_STATUS_CHANGED";
 
     const notifTitle = isCompleted
       ? `Your order ${brandedId} is complete!`
       : isCancelled
-      ? `Order ${brandedId} was cancelled`
-      : `Order ${brandedId} update`;
+        ? `Order ${brandedId} was cancelled`
+        : `Order ${brandedId} update`;
 
     const notifBody = `Status is now: ${label}. Visit your requests page for details.`;
 
@@ -81,11 +81,11 @@ export async function notifyOrderStatusChange(
       title: notifTitle,
       body: notifBody,
       relatedId: orderId,
-      relatedType: 'ORDER',
-      link: '/requests',
+      relatedType: "ORDER",
+      link: "/requests",
     });
   } catch (err) {
-    console.error('[notifyOrderStatusChange] Failed:', err);
+    console.error("[notifyOrderStatusChange] Failed:", err);
   }
 }
 
@@ -97,7 +97,7 @@ export async function notifyOrderPlaced(
   userId: string,
   serviceNames: string[],
   total: number,
-  orderCreatedAt?: Date
+  orderCreatedAt?: Date,
 ): Promise<void> {
   try {
     await connectDB();
@@ -109,15 +109,15 @@ export async function notifyOrderPlaced(
 
     await UserNotification.create({
       userId,
-      type: 'ORDER_PLACED',
+      type: "ORDER_PLACED",
       title: `Order ${brandedId} confirmed!`,
       body: `Your booking for ${serviceSummary} (₹${total}) has been received. We'll update you soon.`,
       relatedId: orderId,
-      relatedType: 'ORDER',
-      link: '/requests',
+      relatedType: "ORDER",
+      link: "/requests",
     });
   } catch (err) {
-    console.error('[notifyOrderPlaced] Failed:', err);
+    console.error("[notifyOrderPlaced] Failed:", err);
   }
 }
 
@@ -128,20 +128,20 @@ export async function notifyOrderPlaced(
  */
 export async function notifyPartnerApproved(
   partnerName: string,
-  partnerAdminUserId: string
+  partnerAdminUserId: string,
 ): Promise<void> {
   try {
     await connectDB();
     await UserNotification.create({
       userId: partnerAdminUserId,
-      type: 'PARTNER_APPROVED',
+      type: "PARTNER_APPROVED",
       title: `${partnerName} is now approved!`,
       body: `Your partner center "${partnerName}" has been approved by the SARA Super Admin. You can now access the Partner Portal.`,
-      relatedType: 'PARTNER',
-      link: '/partner',
+      relatedType: "PARTNER",
+      link: "/partner",
     });
   } catch (err) {
-    console.error('[notifyPartnerApproved] Failed:', err);
+    console.error("[notifyPartnerApproved] Failed:", err);
   }
 }
 
@@ -151,22 +151,22 @@ export async function notifyPartnerApproved(
 export async function notifyPartnerSuspended(
   partnerName: string,
   partnerAdminUserId: string,
-  reason?: string
+  reason?: string,
 ): Promise<void> {
   try {
     await connectDB();
     await UserNotification.create({
       userId: partnerAdminUserId,
-      type: 'PARTNER_SUSPENDED',
+      type: "PARTNER_SUSPENDED",
       title: `${partnerName} has been suspended`,
       body: reason
         ? `Your partner center has been suspended. Reason: ${reason}. Please contact SARA support.`
         : `Your partner center "${partnerName}" has been suspended. Please contact SARA support.`,
-      relatedType: 'PARTNER',
-      link: '/partner',
+      relatedType: "PARTNER",
+      link: "/partner",
     });
   } catch (err) {
-    console.error('[notifyPartnerSuspended] Failed:', err);
+    console.error("[notifyPartnerSuspended] Failed:", err);
   }
 }
 
@@ -181,8 +181,8 @@ export async function publishPlatformAnnouncement({
   title,
   body,
   type,
-  audience = 'ALL',
-  priority = 'NORMAL',
+  audience = "ALL",
+  priority = "NORMAL",
   pinned = false,
   expiresAt,
 }: {
@@ -190,8 +190,8 @@ export async function publishPlatformAnnouncement({
   title: string;
   body: string;
   type: IAnnouncement_Type;
-  audience?: 'ALL' | 'CUSTOMER' | 'PARTNER' | 'ADMIN';
-  priority?: 'NORMAL' | 'HIGH' | 'URGENT';
+  audience?: "ALL" | "CUSTOMER" | "PARTNER" | "ADMIN";
+  priority?: "NORMAL" | "HIGH" | "URGENT";
   pinned?: boolean;
   expiresAt?: Date;
 }): Promise<void> {
@@ -203,7 +203,7 @@ export async function publishPlatformAnnouncement({
       type,
       targetAudience: audience,
       priority,
-      status: 'PUBLISHED',
+      status: "PUBLISHED",
       publishedAt: new Date(),
       expiresAt: expiresAt || null,
       createdBy,
@@ -211,11 +211,19 @@ export async function publishPlatformAnnouncement({
       readBy: [],
     });
   } catch (err) {
-    console.error('[publishPlatformAnnouncement] Failed:', err);
+    console.error("[publishPlatformAnnouncement] Failed:", err);
   }
 }
 
 type IAnnouncement_Type =
-  | 'NEW_SERVICE' | 'NEW_FEATURE' | 'PARTNER_APPROVED' | 'PARTNER_SUSPENDED'
-  | 'REQUEST_STATUS_CHANGED' | 'ACTION_REQUIRED' | 'PLAN_UPDATE'
-  | 'MAINTENANCE' | 'SECURITY_NOTICE' | 'PLATFORM_UPDATE' | 'GENERAL';
+  | "NEW_SERVICE"
+  | "NEW_FEATURE"
+  | "PARTNER_APPROVED"
+  | "PARTNER_SUSPENDED"
+  | "REQUEST_STATUS_CHANGED"
+  | "ACTION_REQUIRED"
+  | "PLAN_UPDATE"
+  | "MAINTENANCE"
+  | "SECURITY_NOTICE"
+  | "PLATFORM_UPDATE"
+  | "GENERAL";

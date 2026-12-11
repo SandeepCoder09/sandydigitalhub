@@ -1,7 +1,7 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
-import { StatusIncident } from '@/models/StatusIncident';
-import { ECOSYSTEM_CONFIG } from '@/config/ecosystem';
+import { NextRequest, NextResponse } from "next/server";
+import { connectDB } from "@/lib/db";
+import { StatusIncident } from "@/models/StatusIncident";
+import { ECOSYSTEM_CONFIG } from "@/config/ecosystem";
 
 // GET /api/status — Returns live component status and incident timeline
 export async function GET(req: NextRequest) {
@@ -9,14 +9,14 @@ export async function GET(req: NextRequest) {
     await connectDB();
 
     const activeIncidents = await StatusIncident.find({
-      status: { $ne: 'RESOLVED' },
+      status: { $ne: "RESOLVED" },
       isPublic: true,
     })
       .sort({ createdAt: -1 })
       .lean();
 
     const resolvedIncidents = await StatusIncident.find({
-      status: 'RESOLVED',
+      status: "RESOLVED",
       isPublic: true,
     })
       .sort({ createdAt: -1 })
@@ -26,13 +26,13 @@ export async function GET(req: NextRequest) {
     // Map component statuses
     const components = ECOSYSTEM_CONFIG.platformComponents.map((c) => {
       const isAffected = activeIncidents.some((inc) =>
-        inc.affectedComponents?.includes(c.id)
+        inc.affectedComponents?.includes(c.id),
       );
       return {
         id: c.id,
         name: c.name,
         group: c.group,
-        status: isAffected ? 'DEGRADED' : 'OPERATIONAL',
+        status: isAffected ? "DEGRADED" : "OPERATIONAL",
       };
     });
 
@@ -40,22 +40,22 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      overallStatus: isAllOperational ? 'OPERATIONAL' : 'DEGRADED',
+      overallStatus: isAllOperational ? "OPERATIONAL" : "DEGRADED",
       components,
       activeIncidents,
       resolvedIncidents,
       lastCheckedAt: new Date(),
     });
   } catch (error: any) {
-    console.error('[GET /api/status]', error);
+    console.error("[GET /api/status]", error);
     return NextResponse.json({
       success: true,
-      overallStatus: 'OPERATIONAL',
+      overallStatus: "OPERATIONAL",
       components: ECOSYSTEM_CONFIG.platformComponents.map((c) => ({
         id: c.id,
         name: c.name,
         group: c.group,
-        status: 'OPERATIONAL',
+        status: "OPERATIONAL",
       })),
       activeIncidents: [],
       resolvedIncidents: [],

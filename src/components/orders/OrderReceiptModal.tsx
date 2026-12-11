@@ -53,7 +53,7 @@ export function OrderReceiptModal({ order, onClose }: OrderReceiptModalProps) {
 
         {/* Printable Receipt Body */}
         <div ref={receiptRef} className="p-6 sm:p-8 overflow-y-auto space-y-6 bg-white text-gray-900">
-          
+
           {/* Receipt Header / Letterhead */}
           <div className="flex items-center justify-between border-b pb-4 border-gray-200">
             <div>

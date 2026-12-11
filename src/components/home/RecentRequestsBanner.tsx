@@ -50,8 +50,8 @@ export function RecentRequestsBanner() {
             )}
           </div>
         </div>
-        <Link 
-          href="/requests" 
+        <Link
+          href="/requests"
           className="flex items-center text-primary font-medium hover:underline text-xs sm:text-sm whitespace-nowrap"
         >
           View Requested Services

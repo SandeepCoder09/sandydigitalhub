@@ -216,13 +216,12 @@ export function AdminOrderInspectorModal({ order, isOpen, onClose, onOrderUpdate
                   disabled={loading}
                   value={activeOrder.paymentStatus}
                   onChange={(e) => handleStatusChange('payment', e.target.value)}
-                  className={`w-full text-xs font-extrabold rounded-xl px-3.5 py-2.5 outline-none cursor-pointer border shadow-sm ${
-                    activeOrder.paymentStatus === 'PAID'
-                      ? 'bg-emerald-100 text-emerald-900 border-emerald-300 font-extrabold'
-                      : activeOrder.paymentStatus === 'FAILED'
+                  className={`w-full text-xs font-extrabold rounded-xl px-3.5 py-2.5 outline-none cursor-pointer border shadow-sm ${activeOrder.paymentStatus === 'PAID'
+                    ? 'bg-emerald-100 text-emerald-900 border-emerald-300 font-extrabold'
+                    : activeOrder.paymentStatus === 'FAILED'
                       ? 'bg-red-100 text-red-900 border-red-300 font-extrabold'
                       : 'bg-amber-100 text-amber-900 border-amber-300 font-extrabold'
-                  }`}
+                    }`}
                 >
                   <option value="PENDING" className="text-amber-900 font-bold bg-white">PENDING</option>
                   <option value="PAID" className="text-emerald-900 font-bold bg-white">PAID</option>
