@@ -7,6 +7,7 @@ import { authOptions } from "@/lib/authOptions";
 import { LanguageNavToggle } from "@/components/layout/LanguageNavToggle";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
+import { ThemeSwitcher } from "@/components/layout/ThemeSwitcher";
 
 export async function Navbar() {
   let session = null;
@@ -22,7 +23,7 @@ export async function Navbar() {
       <AppSidebar initialSession={session} />
 
       {/* 2. Mobile Top Header Bar (< lg) */}
-      <header className="lg:hidden sticky top-0 z-40 w-full border-b border-[#8B5CF6]/20 bg-[#090D18]/95 backdrop-blur-xl text-slate-100">
+      <header className="lg:hidden sticky top-0 z-40 w-full border-b border-[var(--sdh-border)] bg-[var(--sdh-header)] text-[var(--sdh-text)] backdrop-blur-2xl">
         <div className="container mx-auto px-3 sm:px-6">
           <div className="flex h-14 items-center justify-between gap-2.5">
             <Link href="/" className="flex items-center gap-2.5 min-w-0 shrink-0 group">
@@ -37,7 +38,7 @@ export async function Navbar() {
                 />
               </div>
               <div className="flex flex-col min-w-0">
-                <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-white leading-none truncate">
+                <span className="font-display text-xs sm:text-sm font-bold tracking-tight text-[var(--sdh-text)] leading-none truncate">
                   SANDY DIGITAL HUB
                 </span>
                 <span className="text-[9px] font-mono-tech uppercase tracking-[0.14em] text-[#22D3EE] leading-tight mt-0.5">
@@ -47,6 +48,7 @@ export async function Navbar() {
             </Link>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              <ThemeSwitcher compact />
               <LanguageNavToggle theme="dark" compact />
               <NotificationBell theme="dark" />
               <CartDrawer theme="dark" />

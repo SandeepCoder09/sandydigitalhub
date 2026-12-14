@@ -36,7 +36,7 @@ export function MobileBottomNav({ session }: MobileBottomNavProps) {
   return (
     <>
       <nav
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#090D18]/95 backdrop-blur-xl border-t border-[#8B5CF6]/25 shadow-[0_-8px_28px_rgba(9,13,24,0.7)] px-2 py-1.5"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--sdh-border)] bg-[var(--sdh-header)] px-2 pb-[max(.45rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-12px_38px_-18px_rgba(20,12,45,.48)] backdrop-blur-2xl"
         aria-label="Mobile Navigation"
       >
         <div className="grid grid-cols-5 gap-1.5 max-w-md mx-auto">
@@ -52,19 +52,19 @@ export function MobileBottomNav({ session }: MobileBottomNavProps) {
                 key={item.path}
                 href={item.path}
                 aria-current={isActive ? 'page' : undefined}
-                className={`min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-xl transition-all duration-200 ${
+                className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 transition-all duration-200 ${
                   isActive
-                    ? 'bg-[#17152B] border border-[#8B5CF6]/55 text-[#22D3EE] shadow-xs'
-                    : 'bg-transparent border border-transparent text-slate-400 hover:text-slate-100 hover:bg-white/5'
+                    ? 'border border-[var(--sdh-primary)] bg-[color-mix(in_srgb,var(--sdh-primary)_16%,var(--sdh-surface))] text-[var(--sdh-primary)] shadow-[0_8px_20px_-14px_var(--sdh-primary)]'
+                    : 'border border-transparent text-[var(--sdh-text-muted)] hover:border-[var(--sdh-border-subtle)] hover:bg-[var(--sdh-surface)] hover:text-[var(--sdh-text)]'
                 }`}
               >
                 <Icon
-                  size={17}
-                  className={isActive ? 'stroke-[2.3] text-[#22D3EE]' : 'stroke-[1.9] text-slate-300'}
+                  size={18}
+                  className={isActive ? 'stroke-[2.4] text-[var(--sdh-primary)]' : 'stroke-[1.9] text-[var(--sdh-text-muted)]'}
                 />
                 <span
-                  className={`text-[10px] tracking-tight mt-0.5 leading-none ${
-                    isActive ? 'font-bold text-white' : 'font-medium text-slate-300'
+                  className={`text-[10.5px] tracking-tight leading-none ${
+                    isActive ? 'font-bold text-[var(--sdh-text)]' : 'font-semibold text-[var(--sdh-text-secondary)]'
                   }`}
                 >
                   {item.label}
@@ -76,11 +76,11 @@ export function MobileBottomNav({ session }: MobileBottomNavProps) {
           <button
             type="button"
             onClick={() => setIsDrawerOpen(true)}
-            className="min-h-[44px] flex flex-col items-center justify-center py-1 px-1 rounded-xl bg-transparent border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition-all cursor-pointer"
+            className="min-h-[48px] flex flex-col items-center justify-center gap-0.5 rounded-xl border border-transparent px-1 py-1.5 text-[var(--sdh-text-secondary)] transition-all duration-200 hover:border-[var(--sdh-border-subtle)] hover:bg-[var(--sdh-surface)] hover:text-[var(--sdh-text)] cursor-pointer"
             aria-label="Open Full Menu"
           >
-            <Menu size={17} className="stroke-[2] text-slate-200" />
-            <span className="text-[10px] font-medium text-slate-300 tracking-tight mt-0.5 leading-none">
+            <Menu size={18} className="stroke-[2]" />
+            <span className="text-[10.5px] font-semibold tracking-tight leading-none">
               Menu
             </span>
           </button>

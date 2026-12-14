@@ -31,6 +31,7 @@ import { useSidebar } from '@/context/SidebarContext';
 import { LanguageNavToggle } from '@/components/layout/LanguageNavToggle';
 import { UserNavMenu } from '@/components/layout/UserNavMenu';
 import { Button } from '@/components/ui/button';
+import { ThemeSwitcher } from '@/components/layout/ThemeSwitcher';
 
 interface NavItem {
   key: string;
@@ -137,8 +138,8 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
                 title={translatedLabel}
                 className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative ${
                   isActive
-                    ? 'bg-[#8B5CF6]/20 text-[#22D3EE] border border-[#8B5CF6]/45 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-100 hover:bg-[#17152B]'
+                    ? 'bg-[var(--sdh-primary)] text-white border border-[var(--sdh-primary)] shadow-sm'
+                    : 'text-[var(--sdh-text-muted)] hover:text-[var(--sdh-text)] hover:bg-[var(--sdh-surface)]'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -157,8 +158,8 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
               href={item.path}
               className={`group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-all ${
                 isActive
-                  ? 'bg-[#17152B] text-white font-semibold border border-[#8B5CF6]/40 shadow-sm'
-                  : 'text-slate-300 hover:text-white hover:bg-[#17152B]/70 font-medium border border-transparent'
+                  ? 'bg-[var(--sdh-primary)] text-white border border-[var(--sdh-primary)] shadow-sm'
+                  : 'text-[var(--sdh-text-muted)] hover:text-[var(--sdh-text)] hover:bg-[var(--sdh-surface)]'
               }`}
               aria-current={isActive ? 'page' : undefined}
             >
@@ -168,7 +169,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
                   className={`shrink-0 transition-colors ${
                     isActive
                       ? 'text-[#22D3EE] stroke-[2.2]'
-                      : 'text-slate-400 group-hover:text-[#8B5CF6] stroke-[1.8]'
+                      : 'text-[var(--sdh-text-muted)] group-hover:text-[var(--sdh-primary)] stroke-[1.8]'
                   }`}
                 />
                 <span className="truncate">{translatedLabel}</span>
@@ -199,13 +200,13 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
       aria-label="Primary Navigation"
       className={`hidden lg:flex fixed top-0 left-0 bottom-0 ${
         isCollapsed ? 'w-[72px]' : 'w-[272px]'
-      } bg-[#090D18] text-slate-200 border-r border-[#8B5CF6]/20 z-40 flex-col justify-between overflow-visible transition-all duration-300 ease-in-out`}
+      } bg-[var(--sdh-sidebar)] text-[var(--sdh-text-secondary)] border-r border-[var(--sdh-border)] z-40 flex-col justify-between overflow-visible transition-all duration-300 ease-in-out`}
     >
       {/* Top Brand Header & Collapse Control */}
       <div
         className={`${
           isCollapsed ? 'py-3.5 px-2 flex-col gap-2.5 min-h-[88px]' : 'h-[72px] px-3.5 justify-between'
-        } border-b border-white/10 bg-[#090D18] flex items-center shrink-0 transition-all`}
+        } border-b border-[var(--sdh-border-subtle)] bg-[var(--sdh-sidebar)] flex items-center shrink-0 transition-all`}
       >
         {isCollapsed ? (
           <>
@@ -256,7 +257,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
       {/* Scrollable Navigation Body */}
       <div className="flex-1 overflow-y-auto px-3 py-3 space-y-5 no-scrollbar">
         {!isCollapsed && (
-          <div className="p-2.5 rounded-xl bg-[#17152B]/80 border border-[#8B5CF6]/25 text-left">
+          <div className="p-2.5 rounded-xl bg-[var(--sdh-surface)] border border-[var(--sdh-border)] text-left">
             <div className="text-[9px] font-mono-tech uppercase tracking-widest text-[#22D3EE]">
               FLAGSHIP EXPERIENCE
             </div>
@@ -269,7 +270,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
                 PLAY
               </span>
             </Link>
-            <p className="text-[11px] text-slate-400 truncate mt-0.5">
+            <p className="text-[11px] text-[var(--sdh-text-muted)] truncate mt-0.5">
               6 Interactive Mental Skill Games
             </p>
           </div>
@@ -277,7 +278,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
 
         <div>
           {!isCollapsed && (
-            <div className="text-[10px] font-mono-tech font-semibold uppercase tracking-widest text-slate-400 px-3 mb-1.5">
+            <div className="text-[10px] font-mono-tech font-bold uppercase tracking-widest text-[var(--sdh-text-muted)] px-3 mb-1.5">
               {isStudio ? 'Studio Workspace' : 'Platform Core'}
             </div>
           )}
@@ -298,18 +299,22 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
 
       {/* Bottom Utility Actions & User Profile */}
       <div
-        className={`p-3 border-t border-white/10 bg-[#090D18] shrink-0 ${
+        className={`p-3 border-t border-[var(--sdh-border-subtle)] bg-[var(--sdh-sidebar)] shrink-0 ${
           isCollapsed ? 'flex flex-col items-center gap-2.5' : 'space-y-2'
         }`}
       >
         {!isCollapsed ? (
-          <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[#17152B]/80 border border-white/10">
-            <span className="text-[11px] font-medium text-slate-400">Language</span>
-            <LanguageNavToggle placement="up" theme="dark" />
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between px-2.5 py-1.5 rounded-xl bg-[var(--sdh-surface)] border border-[var(--sdh-border-subtle)] flex-1">
+              <span className="text-[11px] font-medium text-[var(--sdh-text-muted)]">Language</span>
+              <LanguageNavToggle placement="up" theme="dark" />
+            </div>
+            <ThemeSwitcher />
           </div>
         ) : (
-          <div className="flex flex-col items-center py-1">
+          <div className="flex flex-col items-center gap-2 py-1">
             <LanguageNavToggle placement="up" compact={true} theme="dark" />
+            <ThemeSwitcher compact />
           </div>
         )}
 

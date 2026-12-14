@@ -6,7 +6,7 @@ import { PlatformIntroSection } from '@/components/platform/PlatformIntroSection
 
 export default function Home() {
   return (
-    <div className="bg-[#090D18] text-slate-50">
+    <div className="sdh-platform min-h-screen">
       <PlatformHero />
       <MindArenaShowcase />
       <PlatformWorldsSection />
