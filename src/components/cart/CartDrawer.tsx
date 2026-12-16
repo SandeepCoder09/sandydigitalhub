@@ -175,7 +175,7 @@ export function CartDrawer({ theme = 'auto', className }: CartDrawerProps = {}) 
     <>
       <button
         onClick={() => setIsOpen(true)}
-        className={className || `relative p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${theme === 'dark'
+        className={className || `relative min-h-11 min-w-11 p-2 rounded-xl transition-all flex items-center justify-center cursor-pointer group ${theme === 'dark'
           ? 'bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white shadow-inner'
           : 'hover:bg-slate-100 text-slate-600 hover:text-slate-900'
           }`}

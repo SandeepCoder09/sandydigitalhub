@@ -13,9 +13,9 @@ import { GlassPanel, SectionHeader } from '@/components/platform/DesignPrimitive
 const ARCHITECTURE_PILLARS = [
   {
     icon: Cpu,
-    title: 'Modular Cognitive Engine',
+    title: 'Purpose-Built Brain Games',
     description:
-      'Every Mind Arena title is designed with strict separation between game mechanics and rendering so performance stays crisp on desktop and mobile.',
+      'Mind Arena challenges are designed to feel quick, clear, and enjoyable on phones, tablets, and desktop screens.',
   },
   {
     icon: ShieldCheck,
@@ -25,9 +25,9 @@ const ARCHITECTURE_PILLARS = [
   },
   {
     icon: Lock,
-    title: 'Server-Verified Architecture',
+    title: 'Fair & Secure Play',
     description:
-      'Roles, entitlements, and future verified leaderboard scores are resolved strictly on the server rather than trusting browser-submitted payloads.',
+      'Verified competitive rankings are being prepared carefully, while practice play remains open to everyone.',
   },
   {
     icon: Globe,
@@ -42,10 +42,10 @@ export function PlatformIntroSection() {
     <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0D1121]">
       <div className="container mx-auto max-w-7xl space-y-10">
         <SectionHeader
-          eyebrow="Platform Architecture"
+          eyebrow="Our Platform"
           eyebrowTone="purple"
           title="Built for Precision, Fairness & Everyday Utility"
-          description="SANDY DIGITAL HUB combines playful cognitive challenges with real production tooling—guided by accessible contrast, responsive layouts, and transparent data boundaries."
+          description="SANDY DIGITAL HUB brings together playful cognitive challenges, useful digital services, and thoughtful software experiences."
         />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">

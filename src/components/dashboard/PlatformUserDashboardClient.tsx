@@ -280,13 +280,13 @@ export function PlatformUserDashboardClient({
               <GlassPanel className="p-5 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono-tech uppercase text-slate-400">
-                    Mind Arena Telemetry
+                    Mind Arena Practice
                   </span>
                   <LayoutDashboard size={16} className="text-[#22D3EE]" />
                 </div>
                 <div className="font-display text-lg font-bold text-white">Practice Mode Active</div>
                 <p className="text-xs text-slate-400">
-                  All 6 games playable locally. Cloud match history connects in backend Phase 4.
+                  All six games are ready to play. Personal match history is coming soon.
                 </p>
               </GlassPanel>
             </div>

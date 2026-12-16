@@ -192,3 +192,15 @@ export function getDailyFeaturedGame(date: Date = new Date()): {
     recommendedDifficulty,
   };
 }
+
+export function formatDailySpotlightDate(dateKey: string): string {
+  const date = new Date(`${dateKey}T00:00:00.000Z`);
+  if (Number.isNaN(date.getTime())) return dateKey;
+
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}

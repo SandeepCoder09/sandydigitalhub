@@ -27,6 +27,8 @@ import {
   Layers,
 } from 'lucide-react';
 import { NavLogoutButton } from './NavLogoutButton';
+import { LanguageNavToggle } from './LanguageNavToggle';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 interface SessionLike {
   user?: {
@@ -58,6 +60,9 @@ export function MobileNavDrawer({
   );
   const pathname = usePathname();
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   const isControlled = controlledOpen !== undefined;
   const isOpen = isControlled ? controlledOpen : internalOpen;
@@ -68,6 +73,7 @@ export function MobileNavDrawer({
     } else {
       setInternalOpen(false);
     }
+    requestAnimationFrame(() => returnFocusRef.current?.focus());
   };
 
   // Close drawer on browser history navigation
@@ -79,23 +85,49 @@ export function MobileNavDrawer({
   }, []);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
+    if (!isOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    returnFocusRef.current = (document.activeElement as HTMLElement | null) ?? triggerRef.current;
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => searchInputRef.current?.focus());
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
         handleClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !drawerRef.current) return;
+      const focusable = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetParent !== null);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        drawerRef.current.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
-
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
+    // handleClose is intentionally read from the active render when opening.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
@@ -142,7 +174,7 @@ export function MobileNavDrawer({
   ];
 
   const drawerContent = (
-    <div className="fixed inset-0 z-[999999] overflow-hidden" role="dialog" aria-modal="true" aria-label="Site Navigation">
+    <div ref={drawerRef} tabIndex={-1} className="fixed inset-0 z-[999999] overflow-hidden outline-none" role="dialog" aria-modal="true" aria-labelledby="mobile-navigation-title">
       <div
         onClick={handleClose}
         className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
@@ -157,7 +189,7 @@ export function MobileNavDrawer({
               <Image src="/icon.svg" alt="SDH" width={32} height={32} className="w-full h-full object-contain" priority />
             </div>
             <div className="min-w-0">
-              <div className="font-display text-sm font-bold text-white truncate">SANDY DIGITAL HUB</div>
+              <div id="mobile-navigation-title" className="font-display text-sm font-bold text-white truncate">SANDY DIGITAL HUB</div>
               <div className="text-[10px] font-mono-tech text-[#22D3EE] truncate">Explore Beyond Ordinary.</div>
             </div>
           </Link>
@@ -165,7 +197,7 @@ export function MobileNavDrawer({
           <button
             type="button"
             onClick={handleClose}
-            className="w-10 h-10 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-300 hover:text-white transition-colors flex items-center justify-center cursor-pointer border border-white/10"
+            className="min-h-11 min-w-11 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-300 hover:text-white transition-colors flex items-center justify-center cursor-pointer border border-white/10 active:scale-95"
             aria-label="Close navigation"
           >
             <X className="w-5 h-5" />
@@ -183,13 +215,13 @@ export function MobileNavDrawer({
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Jump to game, world, or tool..."
               aria-label="Search navigation menu"
-              className="w-full bg-[#17152B] border border-[#8B5CF6]/25 focus:border-[#22D3EE] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-white placeholder:text-slate-400 outline-none transition-colors"
+              className="w-full min-h-11 bg-[#17152B] border border-[#8B5CF6]/25 focus:border-[#22D3EE] rounded-xl pl-10 pr-9 py-2.5 text-xs font-medium text-white placeholder:text-slate-400 outline-none transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300 hover:text-white bg-white/10 rounded-full w-5 h-5 flex items-center justify-center cursor-pointer"
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] font-bold text-slate-300 hover:text-white bg-white/10 rounded-full min-h-11 min-w-11 flex items-center justify-center cursor-pointer"
                 aria-label="Clear search"
               >
                 ✕
@@ -248,7 +280,7 @@ export function MobileNavDrawer({
                         key={item.path}
                         href={item.path}
                         onClick={handleClose}
-                        className={`flex items-center justify-between p-3 rounded-xl text-xs transition-all group border ${
+                        className={`flex min-h-11 items-center justify-between p-3 rounded-xl text-xs transition-all group border active:scale-[0.99] ${
                           isActive
                             ? 'bg-[#17152B] border-[#8B5CF6]/55 text-white font-semibold'
                             : 'bg-[#17152B]/45 hover:bg-[#17152B] text-slate-300 hover:text-white border-white/5 hover:border-[#8B5CF6]/30'
@@ -290,6 +322,11 @@ export function MobileNavDrawer({
 
         {/* Footer Auth Block */}
         <div className="p-4 border-t border-white/10 bg-[#090D18] shrink-0 space-y-2">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#17152B] px-3 py-2">
+            <span className="text-xs font-medium text-slate-300">Language</span>
+            <LanguageNavToggle theme="dark" />
+            <ThemeSwitcher compact />
+          </div>
           {session ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between p-2.5 rounded-xl bg-[#17152B] border border-white/10">
@@ -344,8 +381,9 @@ export function MobileNavDrawer({
       {!hideTrigger && (
         <button
           type="button"
+          ref={triggerRef}
           onClick={() => setInternalOpen(true)}
-          className="p-2 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-100 transition-all cursor-pointer border border-white/10 flex items-center justify-center"
+          className="min-h-11 min-w-11 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 text-slate-100 transition-all cursor-pointer border border-white/10 flex items-center justify-center active:scale-95"
           aria-label="Open Navigation Drawer"
         >
           <Menu className="w-5 h-5" />

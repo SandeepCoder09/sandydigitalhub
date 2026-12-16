@@ -335,11 +335,12 @@
   --sdh-surface-elevated: #1e1b38;
   --sdh-text: #f8fafc;
   --sdh-text-secondary: #cbd5e1;
-  --sdh-text-muted: #94a3b8;
+  --sdh-text-muted: #b8c2d2;
   --sdh-border: rgba(139, 92, 246, 0.22);
   --sdh-border-subtle: rgba(255, 255, 255, 0.1);
-  --sdh-primary: #8b5cf6;
+  --sdh-primary: #c4b5fd;
   --sdh-primary-hover: #7c3aed;
+  --sdh-button: #6d28d9;
   --sdh-accent: #22d3ee;
   --sdh-sidebar: #090d18;
   --sdh-header: rgba(9, 13, 24, 0.94);
@@ -352,12 +353,13 @@
   --sdh-surface-elevated: #ffffff;
   --sdh-text: #17132b;
   --sdh-text-secondary: #4a465c;
-  --sdh-text-muted: #716d80;
-  --sdh-border: rgba(124, 58, 237, 0.18);
-  --sdh-border-subtle: rgba(30, 20, 54, 0.09);
-  --sdh-primary: #7c3aed;
-  --sdh-primary-hover: #6d28d9;
-  --sdh-accent: #6d28d9;
+  --sdh-text-muted: #625d70;
+  --sdh-border: #b9a9d8;
+  --sdh-border-subtle: #ded8e8;
+  --sdh-primary: #6d28d9;
+  --sdh-primary-hover: #5b21b6;
+  --sdh-button: #6d28d9;
+  --sdh-accent: #0e7490;
   --sdh-sidebar: #ffffff;
   --sdh-header: rgba(251, 250, 255, 0.94);
 }
@@ -372,8 +374,9 @@
   --sdh-text-muted: #9a9aa3;
   --sdh-border: rgba(255, 255, 255, 0.12);
   --sdh-border-subtle: rgba(255, 255, 255, 0.08);
-  --sdh-primary: #a78bfa;
+  --sdh-primary: #c4b5fd;
   --sdh-primary-hover: #8b5cf6;
+  --sdh-button: #6d28d9;
   --sdh-accent: #c4b5fd;
   --sdh-sidebar: #050505;
   --sdh-header: rgba(0, 0, 0, 0.94);
@@ -422,7 +425,8 @@
 }
 
 .theme-toggle {
-  height: 38px;
+  min-height: 44px;
+  min-width: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -448,7 +452,7 @@
 }
 
 .theme-toggle-compact {
-  width: 38px;
+  width: 44px;
   padding: 0;
 }
 
@@ -477,7 +481,7 @@
 
 .theme-option {
   width: 100%;
-  height: 38px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   gap: 9px;
@@ -511,11 +515,80 @@
 :root[data-theme='light'] .sdh-platform [class*="bg-[#090D18]"],
 :root[data-theme='light'] .sdh-platform [class*="bg-[#0D1121]"],
 :root[data-theme='light'] .sdh-platform [class*="bg-[#17152B]"],
+:root[data-theme='light'] .sdh-platform [class*="bg-[#8B5CF6]"],
 :root[data-theme='light'] footer [class*="bg-[#090D18]"],
 :root[data-theme='light'] aside [class*="bg-[#090D18]"],
 :root[data-theme='light'] aside [class*="bg-[#17152B]"],
 :root[data-theme='light'] header {
   background-color: var(--sdh-surface) !important;
+}
+
+:root[data-theme='light'] footer [class*="bg-[#8B5CF6]"] {
+  background-color: var(--sdh-button) !important;
+  color: #ffffff !important;
+}
+
+.sdh-platform [class*="bg-[#8B5CF6]"] {
+  background-color: var(--sdh-button) !important;
+}
+
+:root[data-theme='light'] .sdh-platform [class*="text-[#22D3EE]"],
+:root[data-theme='light'] .sdh-platform [class*="text-[#67E8F9]"],
+:root[data-theme='light'] .sdh-platform [class*="text-cyan-300"],
+:root[data-theme='light'] .sdh-platform [class*="text-cyan-400"] {
+  color: var(--sdh-accent) !important;
+}
+
+:root[data-theme='light'] .sdh-platform [class*="text-[#C4B5FD]"],
+:root[data-theme='light'] .sdh-platform [class*="text-purple-300"],
+:root[data-theme='light'] .sdh-platform [class*="text-violet-300"] {
+  color: #5b21b6 !important;
+}
+
+:root[data-theme='light'] .sdh-platform [class*="text-emerald-300"] {
+  color: #047857 !important;
+}
+
+:root[data-theme='light'] .sdh-platform [class*="text-amber-300"] {
+  color: #92400e !important;
+}
+
+.sdh-game-view button,
+.sdh-game-view a {
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.sdh-game-view button:active,
+.sdh-game-view a:active {
+  transform: scale(0.97);
+  filter: brightness(1.08);
+}
+
+@media (max-width: 1023px) {
+  body:has(.sdh-game-view[data-game-active='true']) .sdh-mobile-header,
+  body:has(.sdh-game-view[data-game-active='true']) nav[aria-label='Mobile Navigation'] {
+    display: none !important;
+  }
+
+  html:has(.sdh-game-view[data-game-active='true']),
+  body:has(.sdh-game-view[data-game-active='true']) {
+    overflow: hidden !important;
+  }
+
+  .sdh-game-view[data-game-active='true'] {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+.sdh-platform [class*="bg-[#8B5CF6]"][class*="text-white"] {
+  color: #ffffff !important;
 }
 
 :root[data-theme='light'] .sdh-platform [class*="text-white"],

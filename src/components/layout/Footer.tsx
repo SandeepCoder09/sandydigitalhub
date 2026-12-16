@@ -44,6 +44,9 @@ export function Footer() {
             <p className="text-slate-400 text-xs sm:text-sm leading-relaxed">
               An interactive digital experience platform featuring Mind Arena cognitive games alongside verified citizen services, free browser utilities, and Sandy Digital Studio engineering.
             </p>
+            <p className="text-xs text-slate-400">
+              SARA Digital Services Hub — A Sandy Digital Hub Initiative.
+            </p>
           </div>
 
           <div className="flex flex-wrap gap-2.5">
@@ -129,7 +132,7 @@ export function Footer() {
           <p className="flex items-start gap-2 max-w-4xl">
             <ShieldCheck size={14} className="text-[#22D3EE] shrink-0 mt-0.5" />
             <span>
-              Mind Arena core experiences are free to play for everyone on the internet. Future modules marked Coming Soon are architectural previews under active planning.
+              Mind Arena core experiences are free to play for everyone. Future modules marked Coming Soon are still being prepared.
             </span>
           </p>
           <p className="flex items-start gap-2 max-w-4xl">
@@ -143,11 +146,9 @@ export function Footer() {
           <div>
             © {year} <strong className="text-slate-200 font-display">SANDY DIGITAL HUB</strong> (sandydigitalhub.org). All rights reserved.
           </div>
-          <div className="flex items-center gap-3 text-[11px] font-mono-tech text-slate-400">
-            <span>Architecture: Modular Monolith</span>
-            <span>·</span>
-            <span>Core Model: Free + Non-Pay-to-Win</span>
-          </div>
+          <p className="max-w-md text-center text-[11px] leading-relaxed text-slate-400 sm:text-right">
+            Explore beyond ordinary—play, learn, and access helpful digital services in one connected hub.
+          </p>
         </div>
       </div>
     </footer>

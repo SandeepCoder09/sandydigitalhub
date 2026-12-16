@@ -149,10 +149,10 @@ export function GameArenaShell({
   const isRunningOrPaused = status === 'countdown' || status === 'playing' || status === 'paused';
 
   return (
-    <div className="min-h-screen bg-[#090D18] text-slate-50 py-6 sm:py-10 px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto max-w-5xl space-y-6">
+    <div data-game-active={isRunningOrPaused ? 'true' : undefined} className={`sdh-game-view ${isRunningOrPaused ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'} bg-[#090D18] text-slate-50 px-4 sm:px-6 lg:px-8 ${isRunningOrPaused ? 'py-2 sm:py-4' : 'py-6 sm:py-10'}`}>
+      <div className={`container mx-auto max-w-5xl ${isRunningOrPaused ? 'space-y-3' : 'space-y-6'}`}>
         {/* Top Breadcrumb & Controls Row */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isRunningOrPaused ? 'hidden' : ''}`}>
           <div className="flex items-center gap-3">
             <Link
               href="/mind-arena"
@@ -177,7 +177,7 @@ export function GameArenaShell({
         </div>
 
         {/* Game Title & Practice Disclosure */}
-        <div className="space-y-2">
+        <div className={isRunningOrPaused ? 'sr-only' : 'space-y-2'}>
           <div className="text-[11px] font-mono-tech uppercase tracking-widest text-[#22D3EE]">
             {game.tagline} · Practice Arena Module
           </div>
@@ -203,7 +203,7 @@ export function GameArenaShell({
         )}
 
         {/* Live Telemetry HUD */}
-        <GlassPanel className="p-4 flex flex-wrap items-center justify-between gap-4 border-[#8B5CF6]/30">
+        <GlassPanel className={`${isRunningOrPaused ? 'p-2 sm:p-3' : 'p-4'} flex flex-wrap items-center justify-between gap-3 border-[#8B5CF6]/30`}>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <div>
               <div className="text-[10px] font-mono-tech uppercase text-slate-400">Elapsed</div>
@@ -258,7 +258,7 @@ export function GameArenaShell({
         </GlassPanel>
 
         {/* Main Interactive Stage */}
-        <GlassPanel elevated className="p-5 sm:p-8 min-h-[380px] flex flex-col justify-center relative">
+        <GlassPanel elevated className={`${isRunningOrPaused ? 'p-2 sm:p-5 min-h-[calc(100dvh-13rem)]' : 'p-5 sm:p-8 min-h-[380px]'} flex flex-col justify-center relative`}>
           {/* IDLE: Instructions & Difficulty Selector */}
           {status === 'idle' && (
             <div className="max-w-xl mx-auto w-full space-y-6 text-center">
@@ -432,7 +432,7 @@ export function GameArenaShell({
               <div className="rounded-xl bg-[#17152B]/90 border border-white/10 p-3.5 text-left flex items-start gap-2.5 text-xs text-slate-300">
                 <ShieldCheck size={16} className="text-[#22D3EE] shrink-0 mt-0.5" />
                 <span>
-                  <strong className="text-white">Local Practice Summary:</strong> This score was calculated in your browser for practice. Authoritative server leaderboard submission connects in backend Phase 4.
+                  <strong className="text-white">Local Practice Summary:</strong> This score was calculated in your browser for practice. Practice scores stay on this device for now; verified competitive rankings are coming soon.
                 </span>
               </div>
 

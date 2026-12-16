@@ -22,7 +22,7 @@ export function PlatformHero() {
             Built for curious minds
           </div>
 
-          <h1 className="font-display text-[clamp(2.6rem,7vw,5.6rem)] font-bold leading-[0.98] tracking-[-0.055em] text-[var(--sdh-text)]">
+          <h1 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] font-bold leading-[0.98] tracking-[-0.045em] text-[var(--sdh-text)]">
             Find your next
             <br />
             <span className="text-[var(--sdh-primary)]">digital edge.</span>
@@ -90,10 +90,10 @@ export function PlatformHero() {
               ].map(([value, label]) => (
                 <div
                   key={label}
-                  className="rounded-2xl border border-[var(--sdh-border-subtle)] bg-[var(--sdh-bg-soft)] p-4 transition-transform duration-200 hover:-translate-y-1"
+                  className="min-w-0 rounded-2xl border border-[var(--sdh-border-subtle)] bg-[var(--sdh-bg-soft)] p-3 sm:p-4 transition-transform duration-200 hover:-translate-y-1"
                 >
-                  <div className="font-display text-2xl font-bold text-[var(--sdh-text)]">{value}</div>
-                  <div className="mt-1 text-xs text-[var(--sdh-text-muted)]">{label}</div>
+                  <div className="break-normal font-display text-[clamp(1.35rem,5vw,1.5rem)] font-bold text-[var(--sdh-text)]">{value}</div>
+                  <div className="mt-1 break-normal text-xs text-[var(--sdh-text-muted)]">{label}</div>
                 </div>
               ))}
             </div>

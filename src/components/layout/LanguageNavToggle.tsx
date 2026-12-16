@@ -41,7 +41,7 @@ export function LanguageNavToggle({ placement = 'auto', compact = false, theme =
       {compact ? (
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer group ${isDark
+          className={`min-h-11 min-w-11 p-2 rounded-xl transition-colors flex items-center justify-center cursor-pointer group ${isDark
             ? isOpen
               ? 'bg-[#8B5CF6]/20 text-[#22D3EE]'
               : 'text-slate-300 hover:text-white hover:bg-white/10'
@@ -68,7 +68,7 @@ export function LanguageNavToggle({ placement = 'auto', compact = false, theme =
       ) : (
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer group ${isDark
+          className={`min-h-11 flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer group ${isDark
             ? 'hover:bg-white/10 text-slate-200 hover:text-white'
             : 'hover:bg-slate-200/60 text-slate-700 hover:text-slate-900'
             }`}

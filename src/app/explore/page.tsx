@@ -140,7 +140,7 @@ export default function ExplorePage() {
               <span>Upcoming Horizon Modules ({FUTURE_EXPERIENCE_MODULES.length})</span>
             </div>
             <span className="text-xs text-slate-400">
-              Architectural previews only — inactive until implemented
+              Upcoming experiences are being prepared for a future release
             </span>
           </div>
 
@@ -165,7 +165,7 @@ export default function ExplorePage() {
                     </p>
                   </div>
                   <div className="pt-3 border-t border-white/10 text-[11px] font-mono-tech text-slate-500">
-                    Status: Planned Architecture
+                    Status: Coming Soon
                   </div>
                 </GlassPanel>
               );

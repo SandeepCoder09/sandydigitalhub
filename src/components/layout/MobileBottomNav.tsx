@@ -2,9 +2,12 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Home, BrainCircuit, Compass, Sparkles, Menu } from 'lucide-react';
 import { MobileNavDrawer } from '@/components/layout/MobileNavDrawer';
+import { NotificationBell } from '@/components/layout/NotificationBell';
+import { CartDrawer } from '@/components/cart/CartDrawer';
 
 interface SessionLike {
   user?: {
@@ -35,6 +38,39 @@ export function MobileBottomNav({ session }: MobileBottomNavProps) {
 
   return (
     <>
+      <header className="sdh-mobile-header lg:hidden sticky top-0 z-40 w-full border-b border-[var(--sdh-border)] bg-[var(--sdh-header)] text-[var(--sdh-text)] backdrop-blur-2xl">
+        <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-6">
+          <button
+            type="button"
+            onClick={() => setIsDrawerOpen(true)}
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--sdh-border)] bg-[var(--sdh-surface)] text-[var(--sdh-text)] transition-colors hover:bg-[var(--sdh-bg-soft)] active:scale-95"
+            aria-label="Open navigation menu"
+            aria-haspopup="dialog"
+            aria-expanded={isDrawerOpen}
+          >
+            <Menu size={20} aria-hidden="true" />
+          </button>
+          <Link href="/" className="flex min-w-0 flex-1 items-center gap-2 group">
+            <span className="h-8 w-8 shrink-0 overflow-hidden rounded-xl ring-1 ring-[var(--sdh-border)]">
+              <Image src="/icon.svg" alt="" width={32} height={32} className="h-full w-full object-contain" priority />
+            </span>
+            <span className="min-w-0 truncate font-display text-xs font-bold tracking-tight sm:text-sm">
+              SANDY DIGITAL HUB
+            </span>
+          </Link>
+          <div className="flex shrink-0 items-center gap-1">
+            <NotificationBell
+              theme="dark"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sdh-border)] bg-[var(--sdh-surface)]"
+            />
+            <CartDrawer
+              theme="dark"
+              className="relative inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--sdh-border)] bg-[var(--sdh-surface)]"
+            />
+          </div>
+        </div>
+      </header>
+
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--sdh-border)] bg-[var(--sdh-header)] px-2 pb-[max(.45rem,env(safe-area-inset-bottom))] pt-1.5 shadow-[0_-12px_38px_-18px_rgba(20,12,45,.48)] backdrop-blur-2xl"
         aria-label="Mobile Navigation"

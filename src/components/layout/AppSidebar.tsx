@@ -42,6 +42,7 @@ interface NavItem {
     text: string;
     variant: 'purple' | 'cyan' | 'green';
   };
+  target?: '_blank' | '_self' | '_parent' | '_top';
 }
 
 const platformCoreItems: NavItem[] = [
@@ -71,6 +72,7 @@ const ecosystemNavItems: NavItem[] = [
   { key: 'Tools', label: 'Free Tools', path: '/tools', icon: Wrench },
   { key: 'Studio', label: 'Digital Studio', path: '/studio', icon: Briefcase },
   { key: 'Support', label: 'Support & Help', path: '/support', icon: PhoneCall },
+  { key: 'Portfolio', label: 'Portfolio', path: 'https://sandycoder.vercel.app', target: '_blank', icon: Layers },
 ];
 
 const studioMainNavItems: NavItem[] = [
@@ -135,10 +137,12 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
             <li key={item.path} className="flex justify-center">
               <Link
                 href={item.path}
+                target={item.target}
+                rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
                 title={translatedLabel}
-                className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors relative ${
+                className={`min-h-11 min-w-11 rounded-xl flex items-center justify-center transition-colors relative ${
                   isActive
-                    ? 'bg-[var(--sdh-primary)] text-white border border-[var(--sdh-primary)] shadow-sm'
+                    ? 'bg-[var(--sdh-button)] text-white border border-[var(--sdh-button)] shadow-sm'
                     : 'text-[var(--sdh-text-muted)] hover:text-[var(--sdh-text)] hover:bg-[var(--sdh-surface)]'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
@@ -156,9 +160,11 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
           <li key={item.path}>
             <Link
               href={item.path}
-              className={`group flex items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-all ${
+              target={item.target}
+              rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+              className={`group flex min-h-11 items-center justify-between px-3 py-2 rounded-xl text-[13px] transition-all ${
                 isActive
-                  ? 'bg-[var(--sdh-primary)] text-white border border-[var(--sdh-primary)] shadow-sm'
+                  ? 'bg-[var(--sdh-button)] text-white border border-[var(--sdh-button)] shadow-sm'
                   : 'text-[var(--sdh-text-muted)] hover:text-[var(--sdh-text)] hover:bg-[var(--sdh-surface)]'
               }`}
               aria-current={isActive ? 'page' : undefined}
@@ -255,7 +261,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
       </div>
 
       {/* Scrollable Navigation Body */}
-      <div className="flex-1 overflow-y-auto px-3 py-3 space-y-5 no-scrollbar">
+      <div className="relative min-h-0 flex-1 overflow-y-auto scroll-smooth px-3 py-3 pb-8 space-y-5 no-scrollbar after:sticky after:bottom-0 after:block after:h-6 after:-mt-6 after:bg-gradient-to-t after:from-[var(--sdh-sidebar)] after:to-transparent after:pointer-events-none">
         {!isCollapsed && (
           <div className="p-2.5 rounded-xl bg-[var(--sdh-surface)] border border-[var(--sdh-border)] text-left">
             <div className="text-[9px] font-mono-tech uppercase tracking-widest text-[#22D3EE]">
@@ -263,7 +269,7 @@ export function AppSidebar({ initialSession }: AppSidebarProps = {}) {
             </div>
             <Link
               href="/mind-arena"
-              className="mt-0.5 flex items-center justify-between text-[13px] font-display font-bold text-white hover:text-[#22D3EE] transition-colors"
+              className="mt-0.5 flex min-h-11 items-center justify-between text-[13px] font-display font-bold text-white hover:text-[#22D3EE] transition-colors"
             >
               <span>MIND ARENA</span>
               <span className="text-[10px] font-mono-tech px-1.5 py-0.5 rounded bg-[#8B5CF6]/25 text-[#C4B5FD]">

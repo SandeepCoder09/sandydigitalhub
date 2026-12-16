@@ -284,9 +284,9 @@ export function MindArenaCatalogClient() {
         {/* Honest Leaderboard Availability State */}
         <EmptyTelemetryCard
           icon={<Trophy size={22} />}
-          badgeText="Server Leaderboard Status"
-          title="Verified Global Rankings Connect in Backend Phase 4"
-          description="Every game card above launches cleanly right now in local practice mode. Server-verified leaderboards, anti-cheat seed validation, and persistent personal records will populate automatically once backend scoring endpoints are active."
+          badgeText="Global Leaderboards"
+          title="Verified Rankings Coming Soon"
+          description="Every game above is open for practice now. Verified rankings will go live once competitive season calibration is complete."
         />
       </div>
     </div>

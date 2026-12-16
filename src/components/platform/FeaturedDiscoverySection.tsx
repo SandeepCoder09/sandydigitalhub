@@ -4,6 +4,7 @@ import {
   DIFFICULTY_META,
   GAME_CATEGORY_LABELS,
   getDailyFeaturedGame,
+  formatDailySpotlightDate,
   getGameRoute,
 } from '@/lib/mind-arena/catalog';
 import {
@@ -24,7 +25,7 @@ export function FeaturedDiscoverySection() {
           eyebrow="Daily Discovery"
           eyebrowTone="cyan"
           title="Today’s Featured Experience & Leaderboard Status"
-          description="Daily spotlight rotates deterministically across live Mind Arena games. Community leaderboard cards stay strictly honest until server score verification is active."
+          description="Find a fresh Mind Arena challenge each day. Verified community rankings are being prepared, and practice play is open now."
           action={
             <Link
               href="/discover"
@@ -42,7 +43,7 @@ export function FeaturedDiscoverySection() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <PlatformBadge tone="cyan">
-                  <Calendar size={12} /> UTC Spotlight · {dateKey}
+                  <Calendar size={12} /> UTC Spotlight · {formatDailySpotlightDate(dateKey)}
                 </PlatformBadge>
                 <span
                   className={`text-[11px] font-mono-tech uppercase px-2.5 py-1 rounded-full border ${difficultyInfo.badgeClass}`}
@@ -99,8 +100,8 @@ export function FeaturedDiscoverySection() {
               className="w-full flex flex-col justify-center"
               icon={<Trophy size={24} />}
               badgeText="No Fabricated Rankings"
-              title="Server Leaderboards Not Yet Active"
-              description="Per platform integrity standards, verified rankings are only shown after server-authoritative score validation APIs (/api/mind-arena/scores and /api/mind-arena/leaderboards) are deployed and persisted in MongoDB."
+              title="Global Leaderboards Coming Soon"
+              description="Verified rankings will go live once competitive season calibration is complete. Practice runs are open now."
               action={
                 <Link
                   href="/discover"

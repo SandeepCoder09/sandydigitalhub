@@ -41,7 +41,7 @@ const LIVE_WORLDS = [
   {
     slug: 'citizen-services',
     title: 'Citizen & Form Facilitation',
-    subtitle: 'SARA Digital Services Hub',
+    subtitle: 'SARA Digital Services Hub — A Sandy Digital Hub Initiative',
     description:
       'Independent guided assistance for document applications, request tracking, partner center lookups, and verification checklists.',
     href: '/services',
@@ -64,13 +64,13 @@ const LIVE_WORLDS = [
 
 export function PlatformWorldsSection() {
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-[#090D18] via-[#0D1121] to-[#090D18] border-b border-white/10">
+    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[var(--sdh-bg)] border-b border-[var(--sdh-border-subtle)]">
       <div className="container mx-auto max-w-7xl space-y-12">
         <SectionHeader
           eyebrow="Platform Ecosystem"
           eyebrowTone="cyan"
           title="One Connected Digital Universe"
-          description="Access active live divisions immediately, or preview upcoming architectural worlds currently in planning."
+          description="Explore active divisions today and take a first look at experiences coming soon."
           action={
             <Link
               href="/explore"
@@ -124,7 +124,7 @@ export function PlatformWorldsSection() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
             <div className="space-y-1">
               <div className="text-[11px] font-mono-tech uppercase tracking-wider text-amber-300">
-                Architectural Horizon · Preview Only
+                On the Horizon
               </div>
               <h3 className="font-display text-lg sm:text-xl font-bold text-white">
                 Future SANDY DIGITAL HUB Modules
@@ -135,12 +135,12 @@ export function PlatformWorldsSection() {
             </PlatformBadge>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div className="-mx-5 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-2 md:px-0 md:pb-0 lg:grid-cols-4">
             {FUTURE_EXPERIENCE_MODULES.map((mod) => (
               <Link
                 key={mod.slug}
                 href={mod.href}
-                className="rounded-xl bg-[#090D18]/80 border border-white/10 hover:border-[#8B5CF6]/40 p-4 space-y-2 transition-colors group"
+                className="w-[min(84vw,20rem)] shrink-0 snap-start rounded-xl bg-[var(--sdh-bg-soft)] border border-[var(--sdh-border-subtle)] hover:border-[var(--sdh-primary)] p-4 space-y-2 transition-colors group md:w-auto md:shrink"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-semibold text-slate-100 group-hover:text-[#C4B5FD] transition-colors">
