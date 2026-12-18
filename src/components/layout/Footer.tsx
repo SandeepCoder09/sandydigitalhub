@@ -17,13 +17,13 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#090D18] text-slate-300 border-t border-[#8B5CF6]/20 selection:bg-[#8B5CF6] selection:text-white">
+    <footer className="sdh-footer bg-[#090D18] text-slate-300 border-t border-[#8B5CF6]/20 selection:bg-[#8B5CF6] selection:text-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 max-w-7xl">
         {/* Top Platform Header */}
-        <div className="pb-10 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="sdh-footer-top pb-10 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="space-y-3 max-w-xl">
             <Link href="/" className="inline-flex items-center gap-3 group">
-              <div className="w-10 h-10 rounded-xl overflow-hidden ring-1 ring-[#8B5CF6]/40 shrink-0 transition-transform group-hover:scale-105">
+              <div className="sdh-footer-mark w-10 h-10 rounded-xl overflow-hidden ring-1 ring-[#8B5CF6]/40 shrink-0 transition-transform group-hover:scale-105">
                 <Image
                   src="/icon.svg"
                   alt="SANDY DIGITAL HUB"
@@ -142,7 +142,7 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div className="sdh-footer-bottom pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
             © {year} <strong className="text-slate-200 font-display">SANDY DIGITAL HUB</strong> (sandydigitalhub.org). All rights reserved.
           </div>

@@ -34,7 +34,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
       <motion.div
         whileHover={{ y: -4 }}
         transition={{ duration: 0.2 }}
-        className="bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-purple-500/10 flex flex-col h-full hover:border-purple-300 transition-all group select-none"
+        className="sdh-service-card bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl hover:shadow-purple-500/10 flex flex-col h-full hover:border-purple-300 transition-all group select-none"
       >
         {/* ── Image ── */}
         <div className="relative h-28 sm:h-48 w-full bg-slate-900 overflow-hidden shrink-0">

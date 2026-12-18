@@ -83,6 +83,17 @@ export function PageGuard({ children, navbar, footer, liveChat = null }: PageGua
   };
 
   const isAdminRoute = pathname?.startsWith('/admin');
+  const isUniverseExperienceRoute = pathname === '/' || [
+    '/portfolio',
+    '/projects',
+    '/games',
+    '/tools',
+    '/learning',
+    '/articles',
+    '/experiments',
+    '/login',
+    '/signup',
+  ].some((route) => pathname === route) || ['/projects/', '/articles/'].some((prefix) => pathname?.startsWith(prefix));
   const isPlatformDarkRoute =
     pathname === '/' ||
     pathname?.startsWith('/mind-arena') ||
@@ -103,13 +114,22 @@ export function PageGuard({ children, navbar, footer, liveChat = null }: PageGua
       );
     }
 
+    if (isUniverseExperienceRoute) {
+      return (
+        <>
+          {content}
+          {liveChat}
+        </>
+      );
+    }
+
     return (
       <div
-        className={`min-h-screen flex flex-col pb-20 lg:pb-0 ${isPlatformDarkRoute ? 'bg-[#090D18] text-slate-50 sdh-platform' : 'bg-white text-slate-900'
+        className={`sdh-app-shell min-h-screen flex flex-col pb-20 lg:pb-0 ${isPlatformDarkRoute ? 'bg-[#090D18] text-slate-50 sdh-platform' : 'bg-white text-slate-900'
           }`}
       >
         {navbar}
-        <div className={`flex-1 flex flex-col ${isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-[272px]'} min-w-0 transition-all duration-300 ease-in-out`}>
+        <div className={`sdh-content-shell flex-1 flex flex-col ${isCollapsed ? 'lg:pl-[72px]' : 'lg:pl-[272px]'} min-w-0 transition-all duration-300 ease-in-out`}>
           <BrandSwitcherBanner />
           <main className="flex-1">
             {content}

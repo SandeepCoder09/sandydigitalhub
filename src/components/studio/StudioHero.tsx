@@ -6,7 +6,7 @@ import { ArrowRight, Code2, Sparkles, Monitor, Smartphone, Layers, CheckCircle2,
 
 export function StudioHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-8 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-slate-800">
+    <section className="sdh-studio-hero relative overflow-hidden bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 text-white pt-8 pb-12 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-28 border-b border-slate-800">
       {/* Dynamic Background Glows */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-violet-600/20 via-indigo-600/15 to-purple-600/10 blur-[140px] rounded-full pointer-events-none -z-0" />
 
@@ -28,7 +28,7 @@ export function StudioHero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight"
+            className="sdh-studio-title text-2xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight"
           >
             We Build Digital Experiences That{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-purple-300 to-indigo-300">
@@ -55,7 +55,7 @@ export function StudioHero() {
           >
             <a
               href="#quote"
-              className="inline-flex items-center justify-center w-full sm:w-auto h-11 sm:h-14 px-6 sm:px-8 rounded-xl sm:rounded-2xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-violet-900/40 hover:scale-105 transition-all cursor-pointer text-center"
+              className="sdh-button-primary inline-flex items-center justify-center w-full sm:w-auto h-11 sm:h-14 px-6 sm:px-8 rounded-xl sm:rounded-2xl text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-violet-900/40 hover:scale-105 transition-all cursor-pointer text-center"
             >
               <span>Start Your Project</span>
               <ArrowRight size={14} className="ml-2 sm:w-4 sm:h-4" />

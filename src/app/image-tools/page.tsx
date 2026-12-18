@@ -1,4 +1,4 @@
-import ToolsHubPage from "@/app/tools/page";
+import { ToolsDirectory } from "@/components/universe/ToolsDirectory";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function ImageToolsPageRedirect() {
-  return <ToolsHubPage />;
+  return <ToolsDirectory />;
 }

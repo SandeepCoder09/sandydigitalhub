@@ -6,7 +6,7 @@ import { ArrowRight, BrainCircuit, Compass, Globe2, ShieldCheck, Sparkles } from
 
 export function PlatformHero() {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--sdh-border-subtle)] px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24">
+    <section className="sdh-hero relative overflow-hidden border-b border-[var(--sdh-border-subtle)] px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8 lg:pb-24">
       <div className="pointer-events-none absolute inset-0 sdh-grid-backdrop opacity-40" />
       <div className="pointer-events-none absolute -right-32 top-[-180px] h-[420px] w-[420px] rounded-full bg-[var(--sdh-primary)] opacity-[0.10] blur-[120px]" />
 
@@ -15,7 +15,7 @@ export function PlatformHero() {
           initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mx-auto max-w-3xl text-center lg:mx-0 lg:text-left"
+          className="sdh-hero-content mx-auto max-w-3xl text-center lg:mx-0 lg:text-left"
         >
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--sdh-border)] bg-[var(--sdh-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--sdh-text-secondary)]">
             <Sparkles size={14} className="text-[var(--sdh-primary)]" />
@@ -36,7 +36,7 @@ export function PlatformHero() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
             <Link
               href="/mind-arena"
-              className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl bg-[var(--sdh-primary)] px-6 text-sm font-bold text-white shadow-[0_16px_35px_-18px_var(--sdh-primary)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--sdh-primary-hover)]"
+              className="sdh-button-primary group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-2xl px-6 text-sm font-bold shadow-[0_16px_35px_-18px_var(--sdh-primary)] transition-all duration-200"
             >
               <BrainCircuit size={18} />
               Play Mind Arena
@@ -68,7 +68,7 @@ export function PlatformHero() {
           className="relative mx-auto w-full max-w-xl"
         >
           <div className="absolute -inset-5 rounded-[2rem] bg-[var(--sdh-primary)] opacity-[0.06] blur-2xl" />
-          <div className="relative rounded-[28px] border border-[var(--sdh-border)] bg-[var(--sdh-surface)] p-4 shadow-[0_30px_80px_-50px_rgba(76,29,149,.45)] sm:p-6">
+          <div className="sdh-hero-panel relative rounded-[28px] border border-[var(--sdh-border)] bg-[var(--sdh-surface)] p-4 shadow-[0_30px_80px_-50px_rgba(76,29,149,.45)] sm:p-6">
             <div className="flex items-center justify-between border-b border-[var(--sdh-border-subtle)] pb-4">
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--sdh-text-muted)]">

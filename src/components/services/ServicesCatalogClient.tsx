@@ -49,11 +49,11 @@ export function ServicesCatalogClient({ initialServices }: ServicesCatalogClient
   }, [filteredServices]);
 
   return (
-    <div className="space-y-10">
+    <div className="sdh-service-catalog space-y-10">
       {/* ─────────────────────────────────────────────────────────────
           1. SEARCH & CATEGORY FILTER BAR (Ultra-Compact Single-Row Strip)
       ───────────────────────────────────────────────────────────── */}
-      <div className="bg-white rounded-2xl sm:rounded-3xl p-2.5 sm:p-4 border border-slate-200/90 shadow-2xs space-y-2 sm:space-y-3">
+      <div className="sdh-service-filters bg-white rounded-2xl sm:rounded-3xl p-3 sm:p-5 border border-slate-200/90 shadow-2xs space-y-3 sm:space-y-4">
         {/* Search Input */}
         <div className="relative w-full max-w-xl mx-auto">
           <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7C3AED] pointer-events-none sm:w-[17px] sm:h-[17px]" />

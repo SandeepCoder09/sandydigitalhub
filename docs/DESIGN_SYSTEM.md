@@ -1,19 +1,28 @@
 # Design System — SANDY DIGITAL HUB & MIND ARENA
 
 ## Brand Aesthetic
-Futuristic, calm, high-contrast dark technology interface inspired by precision telemetry instruments — original, disciplined, and legible on every viewport (never cluttered neon noise).
+Purple-first, polished digital hub: deep plum platform surfaces, soft lavender service canvases, crisp typography, restrained gradients, and readable controls at every viewport. Use violet as the primary brand signal; cyan is reserved for Mind Arena telemetry.
 
 ## Color Palette Tokens
 | Token | Hex | Usage |
 |-------|-----|-------|
-| Deep Navy (`--sdh-bg`) | `#090D18` | Primary dark canvas background |
+| Deep Plum (`--sdh-bg`) | `#090D18` | Purple-theme platform canvas |
 | Midnight Purple (`--sdh-surface`) | `#17152B` | Elevated panels, game cards, navigation rails |
-| Electric Purple (`--sdh-primary`) | `#8B5CF6` | Primary actions, active rings, brand focal accent |
+| Violet Accent (`--sdh-primary`) | `#C4B5FD` (purple theme) / `#6D28D9` (light theme) | Brand highlights and active states |
+| Accessible Purple Action (`--sdh-button`) | `#6D28D9` | Primary action surfaces with white text |
 | Cyan (`--sdh-accent`) | `#22D3EE` | Precision highlights, timers, telemetry metrics |
 | Crisp Ink (`--sdh-text`) | `#F8FAFC` | Primary text (WCAG AAA on `#090D18`) |
-| Muted Slate (`--sdh-text-muted`) | `#94A3B8` | Secondary labels & metadata (WCAG AA compliant) |
+| Muted Text (`--sdh-text-muted`) | `#B8C2D2` (purple) / `#625D70` (light) | Secondary labels and metadata |
+| Lavender Canvas (`--sdh-page-bg`) | `#F7F5FC` (light) | Public service and conversion pages |
 
-> **Preservation Note:** Existing light-mode citizen service pages use `src/app/globals.css` CSS variables cleanly; futuristic Mind Arena & platform routes (`/`, `/mind-arena/**`, `/explore`, `/discover`, `/dashboard`) apply `.sdh-platform` (`#090D18` canvas) via `PageGuard.tsx` so legacy checkout/service/admin pages keep high contrast.
+> **Theme Note:** Purple mode is the default dark plum platform theme. Light mode uses a soft lavender canvas for service and conversion flows. The theme switcher preserves purple, light, and black preferences.
+
+## Layout & Surface Language
+- Shared app shell: `.sdh-app-shell`; platform routes add `.sdh-platform`; shared content column uses `.sdh-content-shell`.
+- Use `.sdh-glass` and `.sdh-glass-elevated` for translucent layered panels; keep glows subtle and rely on surface contrast first.
+- The homepage and Studio use distinct editorial hero treatments, but share the same violet gradient, heading scale, and primary CTA style.
+- Public service catalogs use calm lavender canvases with white cards; keep their task-oriented density and searchable/filterable interactions intact.
+- Use `.sdh-button-primary` or `--sdh-button` for primary actions instead of bright violet fills with white text.
 
 ## Shared Primitives (`src/components/platform/DesignPrimitives.tsx`)
 - `PlatformMotionProvider` — Wraps root app with Framer Motion `<MotionConfig reducedMotion="user">`.

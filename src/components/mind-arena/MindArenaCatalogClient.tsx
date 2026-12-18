@@ -86,7 +86,7 @@ export function MindArenaCatalogClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090D18] text-slate-50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div className="sdh-arena-catalog min-h-screen bg-[#090D18] text-slate-50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-7xl space-y-10">
         {/* Arena Hero Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -107,7 +107,7 @@ export function MindArenaCatalogClient() {
                 Train Focus, Reflexes &amp; Logic.
               </h1>
               <p className="text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-                Launch any of our six browser-based mental skill challenges immediately with keyboard and touch support. Practice sessions run cleanly locally while verified account leaderboards prepare for Phase 4 rollout.
+                Launch any of our six browser-based mental skill challenges immediately with keyboard and touch support. Practice sessions are open now while verified account leaderboards are being prepared.
               </p>
             </div>
 

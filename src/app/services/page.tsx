@@ -43,10 +43,10 @@ export default async function ServicesPage() {
   }
 
   return (
-    <div className="min-h-screen pt-6 sm:pt-10 pb-20 px-4 sm:px-6 lg:px-8 bg-slate-50/50">
+    <div className="sdh-service-page min-h-screen pt-8 sm:pt-14 pb-20 px-4 sm:px-6 lg:px-8 bg-slate-50/50">
       <div className="max-w-7xl mx-auto space-y-8 sm:space-y-10">
         {/* ── Page Hero Header ── */}
-        <div className="text-center space-y-4 max-w-3xl mx-auto">
+        <div className="sdh-service-intro text-center space-y-4 max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100/80 border border-purple-200 text-[#7C3AED] text-xs font-black uppercase tracking-wider shadow-2xs">
             <Zap size={14} className="fill-[#7C3AED]" /> Official Service Portal
           </div>

@@ -18,7 +18,7 @@ export interface PlatformBadgeProps {
 }
 
 const BADGE_STYLES: Record<NonNullable<PlatformBadgeProps['tone']>, string> = {
-  purple: 'bg-[#8B5CF6]/15 text-[#C4B5FD] border-[#8B5CF6]/35',
+  purple: 'bg-[color-mix(in_srgb,var(--sdh-primary)_14%,var(--sdh-surface))] text-[var(--sdh-primary)] border-[color-mix(in_srgb,var(--sdh-primary)_38%,transparent)]',
   cyan: 'bg-[#22D3EE]/12 text-[#67E8F9] border-[#22D3EE]/35',
   emerald: 'bg-emerald-500/12 text-emerald-300 border-emerald-400/30',
   amber: 'bg-amber-500/12 text-amber-300 border-amber-400/30',
@@ -33,7 +33,7 @@ export function PlatformBadge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]',
+        'inline-flex min-h-8 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em]',
         BADGE_STYLES[tone],
         className,
       )}
@@ -57,7 +57,7 @@ export function GlassPanel({
   return (
     <div
       className={cn(
-        'rounded-2xl transition-colors',
+        'rounded-2xl transition-all duration-300',
         elevated ? 'sdh-glass-elevated' : 'sdh-glass',
         className,
       )}
@@ -99,7 +99,7 @@ export function SectionHeader({
     >
       <div className={cn('space-y-3', isCentered ? 'max-w-2xl' : 'max-w-2xl')}>
         {eyebrow && <PlatformBadge tone={eyebrowTone}>{eyebrow}</PlatformBadge>}
-        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-50 leading-tight">
+        <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[var(--sdh-text)] leading-tight">
           {title}
         </h2>
         {description && (

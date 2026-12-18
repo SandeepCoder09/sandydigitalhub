@@ -19,7 +19,7 @@ export function FeaturedDiscoverySection() {
   const difficultyInfo = DIFFICULTY_META[recommendedDifficulty];
 
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#090D18] border-b border-white/10">
+    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[var(--sdh-border-subtle)]">
       <div className="container mx-auto max-w-7xl space-y-10">
         <SectionHeader
           eyebrow="Daily Discovery"

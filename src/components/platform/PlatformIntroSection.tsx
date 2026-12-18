@@ -39,7 +39,7 @@ const ARCHITECTURE_PILLARS = [
 
 export function PlatformIntroSection() {
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0D1121]">
+    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="container mx-auto max-w-7xl space-y-10">
         <SectionHeader
           eyebrow="Our Platform"

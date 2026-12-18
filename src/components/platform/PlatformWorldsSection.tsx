@@ -64,7 +64,7 @@ const LIVE_WORLDS = [
 
 export function PlatformWorldsSection() {
   return (
-    <section className="py-14 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[var(--sdh-bg)] border-b border-[var(--sdh-border-subtle)]">
+    <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-transparent border-b border-[var(--sdh-border-subtle)]">
       <div className="container mx-auto max-w-7xl space-y-12">
         <SectionHeader
           eyebrow="Platform Ecosystem"
@@ -91,7 +91,7 @@ export function PlatformWorldsSection() {
               <Link
                 key={world.slug}
                 href={world.href}
-                className="group rounded-2xl p-5 sdh-glass hover:border-[#22D3EE]/45 transition-all flex flex-col justify-between space-y-5"
+                className="group rounded-3xl p-6 sdh-glass hover:border-[var(--sdh-primary)] transition-all duration-300 flex flex-col justify-between space-y-5 hover:-translate-y-1"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">
@@ -140,7 +140,7 @@ export function PlatformWorldsSection() {
               <Link
                 key={mod.slug}
                 href={mod.href}
-                className="w-[min(84vw,20rem)] shrink-0 snap-start rounded-xl bg-[var(--sdh-bg-soft)] border border-[var(--sdh-border-subtle)] hover:border-[var(--sdh-primary)] p-4 space-y-2 transition-colors group md:w-auto md:shrink"
+                className="w-[min(84vw,20rem)] shrink-0 snap-start rounded-2xl bg-[var(--sdh-surface)] border border-[var(--sdh-border-subtle)] hover:border-[var(--sdh-primary)] p-5 space-y-2 transition-all duration-300 group hover:-translate-y-0.5 md:w-auto md:shrink"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-display text-sm font-semibold text-slate-100 group-hover:text-[#C4B5FD] transition-colors">

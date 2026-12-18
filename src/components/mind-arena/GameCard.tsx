@@ -38,7 +38,7 @@ export function GameCard({ game, featured = false }: GameCardProps) {
   return (
     <Link
       href={getGameRoute(game.slug)}
-      className={`group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${featured
+      className={`sdh-game-card group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${featured
         ? 'sdh-glass-elevated border-[#8B5CF6]/40 hover:border-[#22D3EE]/55'
         : 'sdh-glass border-white/10 hover:border-[#8B5CF6]/55 hover:bg-[#17152B]/90'
         }`}
