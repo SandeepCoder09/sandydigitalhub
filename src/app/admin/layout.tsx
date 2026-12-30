@@ -8,7 +8,7 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#F6F7F9] flex flex-col lg:flex-row text-[#171A21] selection:bg-violet-500 selection:text-white">
+    <div className="sdh-admin-shell min-h-screen flex flex-col lg:flex-row selection:bg-violet-500 selection:text-white">
       <AdminSidebar />
       <div className="flex-1 flex flex-col min-w-0">
         <AdminHeader />

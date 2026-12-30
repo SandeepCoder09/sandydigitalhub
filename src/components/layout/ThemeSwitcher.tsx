@@ -9,19 +9,19 @@ export type SiteTheme = "light" | "black" | "purple";
 const themes: Array<{ id: SiteTheme; label: string; swatch: string }> = [
   {
     id: "light",
-    label: "Ivory",
-    swatch: "linear-gradient(135deg,#ffffff 50%,#7c3aed 50%)",
+    label: "Soft Porcelain",
+    swatch: "linear-gradient(135deg,#eee8f5 50%,#7c3aed 50%)",
   },
-  { id: "black", label: "Black", swatch: "#09090b" },
+  { id: "black", label: "Graphite", swatch: "#17141f" },
   {
     id: "purple",
-    label: "Purple",
-    swatch: "linear-gradient(135deg,#170e24,#8b5cf6)",
+    label: "Violet Night",
+    swatch: "linear-gradient(135deg,#21182f,#8b5cf6)",
   },
 ];
 
 export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
-  const [theme, setTheme] = useState<SiteTheme>("purple");
+  const [theme, setTheme] = useState<SiteTheme>("light");
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -29,7 +29,7 @@ export function ThemeSwitcher({ compact = false }: { compact?: boolean }) {
     const initial =
       saved === "light" || saved === "black" || saved === "purple"
         ? saved
-        : "purple";
+        : "light";
     setTheme(initial);
     document.documentElement.dataset.theme = initial;
   }, []);

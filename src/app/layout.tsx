@@ -42,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning data-theme="purple">
+    <html lang="en" suppressHydrationWarning data-theme="light">
       <body
         className="font-sans min-h-screen flex flex-col antialiased"
       >
