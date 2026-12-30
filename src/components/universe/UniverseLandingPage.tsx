@@ -56,6 +56,12 @@ function DestinationsSection() {
             </Link>
             );
           })}
+          <Link href="/binary-language-hub" className="universe-destination-row" data-tone="violet">
+            <span className="universe-destination-glyph" aria-hidden="true"><Binary size={18} strokeWidth={1.6} /></span>
+            <span className="universe-destination-name">Binary Language Hub</span>
+            <span className="universe-destination-description">Decode binary, explore lessons, and test what you know.</span>
+            <ArrowUpRight size={18} className="universe-destination-arrow" aria-hidden="true" />
+          </Link>
         </nav>
         <p className="universe-destination-footnote">Pick whatever sounds interesting. There’s no wrong place to start.</p>
       </div>
