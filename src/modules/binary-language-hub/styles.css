@@ -7,7 +7,7 @@
 @import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Inter:wght@400;500;600;700&display=swap");
 
 /* ─── CSS Custom Properties ──────────────────────────────────────────────── */
-:root {
+.blh-root {
   /* Colours */
   --bg:          #17141f;
   --bg-2:        #1d1926;
