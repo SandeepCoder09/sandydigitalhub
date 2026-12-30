@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 
 const links = [
-  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/portfolio', label: 'Sandy Coder Portfolio' },
+  { href: '/binary-language-hub', label: 'Binary Language Hub' },
   { href: '/projects', label: 'Projects' },
   { href: '/games', label: 'Games' },
   { href: '/tools', label: 'Tools' },

@@ -7,7 +7,8 @@ import { useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const navigation = [
-  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/portfolio', label: 'Sandy Coder' },
+  { href: '/binary-language-hub', label: 'Binary Hub' },
   { href: '/projects', label: 'Projects' },
   { href: '/games', label: 'Games' },
   { href: '/tools', label: 'Tools' },

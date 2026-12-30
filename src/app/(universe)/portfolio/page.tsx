@@ -1,11 +1,4 @@
 import type { Metadata } from 'next';
-import { UniversePortfolioPage } from '@/components/universe/UniversePortfolioPage';
-
-export const metadata: Metadata = {
-  title: 'Portfolio',
-  description: 'Meet Sandeep, the developer behind Sandy Digital Hub, and explore selected software projects and technology interests.',
-};
-
-export default function PortfolioPage() {
-  return <UniversePortfolioPage />;
-}
+import { PortfolioExperience } from '@/modules/sandy-coder-portfolio/PortfolioExperience';
+export const metadata: Metadata = { title: 'SANDY CODER Portfolio', description: 'Sandeep’s developer portfolio, featured projects, frontend skills, and creative technology work.' };
+export default function PortfolioPage(){ return <PortfolioExperience/>; }
