@@ -200,21 +200,25 @@ export function AnnouncementManager() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="flex items-start justify-between gap-4 flex-wrap">
+      <div className="adm-card flex flex-wrap items-center justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:p-6">
         <div>
-          <h1 className="text-2xl font-black text-gray-900 flex items-center gap-2.5">
-            <span className="p-2 rounded-2xl bg-violet-100 text-violet-700">
-              <Megaphone size={22} />
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            People &amp; Comms
+          </p>
+          <h1 className="mt-1 flex items-center gap-2.5 sdh-display text-xl font-extrabold text-white sm:text-2xl">
+            <span className="rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/20 p-2 text-[#C4B5FD]">
+              <Megaphone size={18} />
             </span>
-            Announcements & Notifications
+            Announcements &amp; Notices
           </h1>
-          <p className="text-sm text-gray-500 mt-1 font-medium">
+          <p className="mt-1 text-xs font-medium text-[#9B93AC] sm:text-sm">
             Create, schedule, target and publish platform-wide announcements. Total: {total}
           </p>
         </div>
         <button
+          type="button"
           onClick={openCreate}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-violet-600 text-white text-sm font-bold hover:bg-violet-700 transition-colors shadow-sm cursor-pointer"
+          className="flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C3AED] px-4 py-2.5 text-xs font-bold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.85)] transition-colors hover:bg-[#8B5CF6]"
         >
           <Plus size={16} />
           New Announcement

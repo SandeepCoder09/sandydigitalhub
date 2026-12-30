@@ -177,21 +177,21 @@ export function AdminNotificationCenter() {
     <div className="fixed inset-0 z-[9999] flex justify-end">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-black/70 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
         onClick={() => setIsOpen(false)}
       />
 
       {/* Slide-out Drawer Panel */}
-      <div className="relative w-full sm:w-[420px] h-full bg-white flex flex-col shadow-2xl z-10 animate-in slide-in-from-right duration-250">
+      <div className="relative z-10 flex h-full w-full sm:w-[420px] flex-col border-l border-[#8B5CF6]/30 bg-[#111019] text-[#F8F7FC] shadow-2xl animate-in slide-in-from-right duration-250">
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div className="flex shrink-0 items-center justify-between border-b border-white/10 bg-[#0b0a12] p-4 text-white sm:p-5">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-violet-600/30 border border-violet-500/40 flex items-center justify-center text-violet-400">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 text-[#C4B5FD]">
               <Bell size={18} />
             </div>
             <div>
-              <h2 className="text-sm font-black tracking-tight">Admin Notifications</h2>
-              <p className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">
+              <h2 className="sdh-display text-sm font-bold tracking-tight text-white">Admin Notifications</h2>
+              <p className="sdh-mono text-[10px] font-bold uppercase tracking-wider text-[#A78BFA]">
                 {unreadCount} Unread Events
               </p>
             </div>
@@ -199,15 +199,17 @@ export function AdminNotificationCenter() {
 
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={fetchNotifications}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-1.5 text-[#9B93AC] transition-colors hover:bg-white/10 hover:text-white"
               title="Refresh"
             >
               <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             </button>
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+              className="cursor-pointer rounded-lg p-1.5 text-[#9B93AC] transition-colors hover:bg-white/10 hover:text-white"
               title="Close"
             >
               <X size={18} />
@@ -216,15 +218,16 @@ export function AdminNotificationCenter() {
         </div>
 
         {/* Action Controls & Single-Row Horizontal Filter Chips */}
-        <div className="p-3 bg-slate-50 border-b border-gray-200 shrink-0 space-y-2.5">
+        <div className="shrink-0 space-y-2.5 border-b border-white/10 bg-[#161422] p-3">
           <div className="flex items-center justify-between text-xs">
-            <span className="text-gray-500 font-bold text-[11px]">
+            <span className="text-[11px] font-semibold text-[#9B93AC]">
               {filteredNotifications.length} of {notifications.length} notifications
             </span>
             {unreadCount > 0 && (
               <button
+                type="button"
                 onClick={markAllRead}
-                className="text-[11px] font-extrabold text-violet-600 hover:text-violet-800 flex items-center gap-1 hover:underline cursor-pointer"
+                className="flex cursor-pointer items-center gap-1 text-[11px] font-bold text-[#C4B5FD] hover:text-white hover:underline"
               >
                 <CheckCheck size={14} />
                 <span>Mark all read</span>
@@ -232,14 +235,15 @@ export function AdminNotificationCenter() {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 text-[11px] font-bold flex-nowrap">
+          <div className="no-scrollbar flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 text-[11px] font-bold">
             {(['ALL', 'UNREAD', 'PAYMENT', 'ORDER', 'ANNOUNCEMENT'] as const).map((f) => (
               <button
                 key={f}
+                type="button"
                 onClick={() => setFilter(f)}
-                className={`px-3 py-1 rounded-xl transition-all whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1 shadow-2xs ${filter === f
-                  ? 'bg-violet-600 text-white font-extrabold scale-[1.02]'
-                  : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200/80'
+                className={`flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-xl px-3 py-1 transition-all ${filter === f
+                  ? 'bg-[#7C3AED] text-white font-extrabold'
+                  : 'border border-white/12 bg-[#0e0d16] text-[#B8B2C4] hover:border-[#8B5CF6]/50 hover:text-white'
                   }`}
               >
                 {f === 'ANNOUNCEMENT' && <Megaphone size={11} />}
@@ -250,19 +254,19 @@ export function AdminNotificationCenter() {
         </div>
 
         {/* Notifications Feed List */}
-        <div className="flex-1 overflow-y-auto divide-y divide-gray-100 custom-scrollbar bg-gray-50/30">
+        <div className="flex-1 divide-y divide-white/8 overflow-y-auto bg-[#0e0d16]">
           {loading && notifications.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-8 text-center text-gray-400">
-              <RefreshCw size={28} className="text-violet-500 mb-2 animate-spin" />
-              <p className="text-xs font-bold text-gray-600">Loading live updates...</p>
+            <div className="flex h-full flex-col items-center justify-center p-8 text-center text-[#9B93AC]">
+              <RefreshCw size={28} className="mb-2 animate-spin text-[#A78BFA]" />
+              <p className="text-xs font-bold text-[#D8D3E4]">Loading live updates...</p>
             </div>
           ) : filteredNotifications.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center p-8 text-center text-gray-400">
-              <div className="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-400 mb-2">
+            <div className="flex h-full flex-col items-center justify-center p-8 text-center text-[#9B93AC]">
+              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1a1728] text-[#A78BFA]">
                 <Bell size={22} />
               </div>
-              <p className="text-xs font-bold text-gray-700">No notifications found</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">You are all caught up!</p>
+              <p className="text-xs font-bold text-white">No notifications found</p>
+              <p className="mt-0.5 text-[11px] text-[#9B93AC]">You are all caught up!</p>
             </div>
           ) : (
             filteredNotifications.map((n) => (
@@ -273,34 +277,35 @@ export function AdminNotificationCenter() {
                   markItemRead(n.id);
                   setIsOpen(false);
                 }}
-                className={`p-3.5 flex items-start justify-between gap-3 hover:bg-violet-50/50 transition-colors block text-left group ${!n.read ? 'bg-violet-50/40 font-semibold' : 'bg-white'
+                className={`group flex items-start justify-between gap-3 p-3.5 text-left transition-colors hover:bg-[#8B5CF6]/12 ${!n.read ? 'bg-[#8B5CF6]/10' : 'bg-[#111019]'
                   }`}
               >
-                <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                  <div className="p-2 rounded-xl bg-gray-100 group-hover:bg-white transition-colors shrink-0 mt-0.5 border border-gray-200/50">
+                <div className="flex min-w-0 flex-1 items-start gap-2.5">
+                  <div className="mt-0.5 shrink-0 rounded-xl border border-white/10 bg-[#181624] p-2">
                     {getCategoryIcon(n.category)}
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-1">
-                      <span className="text-xs font-extrabold text-gray-900 truncate group-hover:text-violet-700 transition-colors">
+                      <span className="truncate text-xs font-bold text-white group-hover:text-[#C4B5FD]">
                         {n.title}
                       </span>
                       {!n.read && (
-                        <span className="w-2 h-2 rounded-full bg-violet-600 shrink-0" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-[#A78BFA]" />
                       )}
                     </div>
-                    <p className="text-[11px] text-gray-600 leading-relaxed line-clamp-2 mt-0.5">
+                    <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#B8B2C4]">
                       {n.desc}
                     </p>
-                    <span className="text-[10px] text-gray-400 font-bold mt-1 block">
+                    <span className="mt-1 block sdh-mono text-[10px] text-[#7f7791]">
                       {n.time}
                     </span>
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={(e) => deleteNotification(e, n.id)}
-                  className="text-gray-300 hover:text-red-600 p-1 cursor-pointer shrink-0 transition-colors"
+                  className="shrink-0 cursor-pointer p-1 text-[#7f7791] transition-colors hover:text-rose-400"
                   title="Dismiss notification"
                 >
                   <Trash2 size={13} />
@@ -311,11 +316,11 @@ export function AdminNotificationCenter() {
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 bg-white border-t border-gray-200 shrink-0">
+        <div className="shrink-0 border-t border-white/10 bg-[#111019] p-3.5">
           <Link
             href="/admin/notifications"
             onClick={() => setIsOpen(false)}
-            className="w-full py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-extrabold rounded-xl flex items-center justify-center gap-2 shadow-md shadow-violet-600/20 transition-all text-xs cursor-pointer"
+            className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#7C3AED] py-2.5 text-xs font-bold text-white shadow-[0_12px_28px_-12px_rgba(124,58,237,0.85)] transition-all hover:bg-[#8B5CF6]"
           >
             <span>Open Full Notification Hub</span>
             <ArrowRight size={14} />
@@ -328,14 +333,15 @@ export function AdminNotificationCenter() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setIsOpen(true)}
-        className="relative p-2 rounded-xl bg-[#181B21] hover:bg-slate-800 border border-[#2B3038] text-gray-300 hover:text-white transition-all cursor-pointer"
+        className="relative cursor-pointer rounded-xl border border-white/12 bg-[#161422] p-2 text-[#D8D3E4] transition-all hover:border-[#8B5CF6] hover:text-white"
         title="Admin Notifications Center"
         aria-label="Admin Notifications"
       >
         <Bell size={16} />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 w-4.5 h-4.5 rounded-full bg-red-600 text-white font-extrabold text-[10px] flex items-center justify-center shadow-xs animate-pulse">
+          <span className="absolute -right-1 -top-1 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-rose-500 text-[10px] font-extrabold text-white shadow-xs">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}

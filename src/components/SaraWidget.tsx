@@ -97,55 +97,58 @@ export function SaraWidget() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-[99999]">
+    <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[90]">
       {/* Floating SARA Ai Button */}
       {!isOpen && (
         <button
+          type="button"
           onClick={() => setIsOpen(true)}
-          className="relative group bg-gray-900 hover:bg-black text-white p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center border-2 border-purple-500/50 cursor-pointer"
+          className="group relative flex cursor-pointer items-center justify-center rounded-full border border-[#8B5CF6]/55 bg-[#161422] px-4 py-3 text-white shadow-[0_18px_40px_-14px_rgba(124,58,237,0.75)] transition-all duration-300 hover:scale-105 hover:border-[#A78BFA] hover:bg-[#1e1b2d]"
           title="SARA Ai Admin Copilot"
         >
-          <span className="absolute -inset-1 rounded-full bg-[#7C3AED] opacity-40 group-hover:opacity-75 animate-ping"></span>
-          <div className="relative z-10 flex items-center gap-2">
-            <Bot size={24} className="text-[#7C3AED]" />
-            <span className="text-xs font-black text-white hidden sm:inline-block pr-1">SARA Ai</span>
-          </div>
-          <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full z-20"></span>
+          <span className="relative z-10 flex items-center gap-2">
+            <Bot size={20} className="text-[#C4B5FD]" />
+            <span className="hidden pr-0.5 sdh-display text-xs font-bold text-white sm:inline-block">SARA Ai</span>
+          </span>
+          <span className="absolute -right-0.5 -top-0.5 z-20 h-3 w-3 rounded-full border-2 border-[#0b0a12] bg-emerald-400" />
         </button>
       )}
 
       {/* SARA Ai Assistant Chat Drawer */}
       {isOpen && (
-        <div className="bg-white border border-gray-200 rounded-3xl shadow-2xl w-[360px] sm:w-[420px] h-[580px] max-h-[85vh] flex flex-col overflow-hidden transition-all duration-300 animate-in fade-in slide-in-from-bottom-5">
+        <div className="flex h-[580px] max-h-[82vh] w-[calc(100vw-2.5rem)] max-w-[400px] flex-col overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] text-[#F8F7FC] shadow-2xl animate-in fade-in slide-in-from-bottom-5">
           {/* Drawer Header */}
-          <div className="bg-gray-900 text-white p-4 flex items-center justify-between border-b border-gray-800">
+          <div className="flex items-center justify-between border-b border-white/10 bg-[#0b0a12] p-4 text-white">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-purple-500/20 border border-[#7C3AED]/40 flex items-center justify-center text-[#7C3AED] relative">
-                <Bot size={22} />
-                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border border-gray-900 rounded-full"></span>
+              <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl border border-[#8B5CF6]/45 bg-[#8B5CF6]/20 text-[#C4B5FD]">
+                <Bot size={21} />
+                <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border border-[#0b0a12] bg-emerald-400" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="font-black text-sm text-white">SARA Ai</h3>
-                  <span className="px-2 py-0.5 rounded-md bg-[#7C3AED]/20 text-[#7C3AED] text-[9px] font-black uppercase border border-[#7C3AED]/30">
+                  <h3 className="sdh-display text-sm font-bold text-white">SARA Ai</h3>
+                  <span className="rounded-md border border-[#8B5CF6]/40 bg-[#8B5CF6]/20 px-2 py-0.5 sdh-mono text-[9px] font-bold uppercase text-[#C4B5FD]">
                     Copilot
                   </span>
                 </div>
-                <p className="text-[10px] text-gray-400 font-medium">Virtual Admin Assistant • Online</p>
+                <p className="text-[10px] font-medium text-[#9B93AC]">Virtual Admin Assistant · Online</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={() => setMessages(messages.slice(0, 1))}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-xl transition-colors"
+                className="cursor-pointer rounded-xl p-2 text-[#9B93AC] transition-colors hover:bg-white/10 hover:text-white"
                 title="Clear Chat History"
               >
                 <Trash2 size={16} />
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
-                className="p-2 text-gray-400 hover:text-white hover:bg-gray-800 rounded-xl transition-colors"
+                className="cursor-pointer rounded-xl p-2 text-[#9B93AC] transition-colors hover:bg-white/10 hover:text-white"
+                aria-label="Close SARA Ai"
               >
                 <X size={18} />
               </button>
@@ -153,51 +156,54 @@ export function SaraWidget() {
           </div>
 
           {/* Quick Command Bar */}
-          <div className="bg-gray-50 px-3 py-2 border-b border-gray-100 flex items-center gap-1.5 overflow-x-auto text-[11px]">
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-white/10 bg-[#161422] px-3 py-2 text-[11px]">
             <button
+              type="button"
               onClick={() => handleSend('Show today sales & order summary')}
-              className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 font-bold hover:border-purple-300 hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1"
+              className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-white/12 bg-[#0e0d16] px-2.5 py-1 font-semibold text-[#D8D3E4] transition-colors hover:border-[#8B5CF6] hover:text-white"
             >
-              <ShoppingBag size={12} className="text-[#7C3AED]" /> Sales
+              <ShoppingBag size={12} className="text-[#A78BFA]" /> Sales
             </button>
             <button
+              type="button"
               onClick={() => handleSend('Check security firewall status')}
-              className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 font-bold hover:border-purple-300 hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1"
+              className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-white/12 bg-[#0e0d16] px-2.5 py-1 font-semibold text-[#D8D3E4] transition-colors hover:border-[#8B5CF6] hover:text-white"
             >
-              <ShieldAlert size={12} className="text-red-500" /> Firewall
+              <ShieldAlert size={12} className="text-rose-400" /> Firewall
             </button>
             <button
+              type="button"
               onClick={() => handleSend('What are top visited pages?')}
-              className="px-2.5 py-1 rounded-lg bg-white border border-gray-200 text-gray-700 font-bold hover:border-purple-300 hover:text-[#7C3AED] transition-colors whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1"
+              className="flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap rounded-lg border border-white/12 bg-[#0e0d16] px-2.5 py-1 font-semibold text-[#D8D3E4] transition-colors hover:border-[#8B5CF6] hover:text-white"
             >
-              <BarChart3 size={12} className="text-emerald-500" /> Analytics
+              <BarChart3 size={12} className="text-emerald-400" /> Analytics
             </button>
           </div>
 
           {/* Chat Messages Body */}
-          <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-gray-50/50">
+          <div className="flex-1 space-y-4 overflow-y-auto bg-[#0b0a12] p-4">
             {messages.map((msg) => (
               <div
                 key={msg.id}
                 className={`flex flex-col ${msg.sender === 'admin' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[88%] p-3.5 rounded-2xl text-xs leading-relaxed space-y-2 ${msg.sender === 'admin'
-                    ? 'bg-[#7C3AED] text-white font-semibold rounded-br-none shadow-sm'
-                    : 'bg-white border border-gray-200 text-gray-900 rounded-bl-none shadow-sm font-medium'
+                  className={`max-w-[88%] space-y-2 rounded-2xl p-3.5 text-xs leading-relaxed ${msg.sender === 'admin'
+                    ? 'rounded-br-none bg-[#7C3AED] font-semibold text-white'
+                    : 'rounded-bl-none border border-white/10 bg-[#161422] font-medium text-[#E4DEF2]'
                     }`}
                 >
                   <p className="whitespace-pre-wrap">{msg.text}</p>
 
-                  {/* Quick Action Suggestion Chips */}
                   {msg.quickActions && msg.quickActions.length > 0 && (
-                    <div className="pt-2 flex flex-col gap-1.5 border-t border-gray-100 mt-2">
-                      <span className="text-[10px] text-gray-400 font-extrabold uppercase">Suggested Follow-ups:</span>
+                    <div className="mt-2 flex flex-col gap-1.5 border-t border-white/10 pt-2">
+                      <span className="sdh-mono text-[10px] font-bold uppercase text-[#9B93AC]">Suggested Follow-ups:</span>
                       {msg.quickActions.map((action, idx) => (
                         <button
                           key={idx}
+                          type="button"
                           onClick={() => handleSend(action)}
-                          className="text-left text-[11px] font-bold text-[#7C3AED] bg-purple-50 hover:bg-purple-100 p-2 rounded-xl border border-purple-200 transition-colors cursor-pointer"
+                          className="cursor-pointer rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/15 p-2 text-left text-[11px] font-semibold text-[#EDE7FF] transition-colors hover:bg-[#7C3AED]/40"
                         >
                           ⚡ {action}
                         </button>
@@ -205,14 +211,14 @@ export function SaraWidget() {
                     </div>
                   )}
                 </div>
-                <span className="text-[9px] text-gray-400 px-1 mt-1 font-semibold">{msg.timestamp}</span>
+                <span className="mt-1 px-1 sdh-mono text-[9px] text-[#7f7791]">{msg.timestamp}</span>
               </div>
             ))}
 
             {loading && (
-              <div className="flex items-center gap-2 text-gray-500 text-xs font-semibold bg-white p-3 rounded-2xl border border-gray-200 w-fit">
-                <Loader2 size={15} className="animate-spin text-[#7C3AED]" />
-                <span>SARA Ai is analyzing store data...</span>
+              <div className="flex w-fit items-center gap-2 rounded-2xl border border-white/10 bg-[#161422] p-3 text-xs font-semibold text-[#D8D3E4]">
+                <Loader2 size={15} className="animate-spin text-[#A78BFA]" />
+                <span>SARA Ai is analyzing platform data...</span>
               </div>
             )}
 
@@ -220,7 +226,7 @@ export function SaraWidget() {
           </div>
 
           {/* Chat Input Bar */}
-          <div className="p-3 bg-white border-t border-gray-200">
+          <div className="border-t border-white/10 bg-[#111019] p-3">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -233,12 +239,12 @@ export function SaraWidget() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask SARA Ai about sales, users, firewall..."
-                className="flex-1 bg-gray-50 text-gray-900 text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-gray-200 focus:border-[#7C3AED] outline-none placeholder:text-gray-400"
+                className="adm-input flex-1 px-3.5 py-2.5 text-xs font-medium text-white placeholder:text-[#7f7791]"
               />
               <button
                 type="submit"
                 disabled={!input.trim() || loading}
-                className="p-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#7C3AED]/90 text-white transition-all disabled:opacity-50 cursor-pointer shrink-0 shadow-sm"
+                className="shrink-0 cursor-pointer rounded-xl bg-[#7C3AED] p-2.5 text-white transition-all hover:bg-[#8B5CF6] disabled:opacity-50"
               >
                 <Send size={15} />
               </button>

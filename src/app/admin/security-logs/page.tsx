@@ -65,30 +65,35 @@ export default function AdminSecurityLogsPage() {
   return (
     <div className="space-y-6">
       {/* Header Banner */}
-      <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="adm-card flex flex-col justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-            <AlertOctagon className="text-violet-600" size={24} />
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            System · Security
+          </p>
+          <h1 className="mt-1 flex items-center gap-2 sdh-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            <AlertOctagon className="text-[#A78BFA]" size={22} />
             Security Audit Logs
           </h1>
-          <p className="text-xs text-gray-500 font-medium mt-0.5">
-            Real-time automated security firewall logs & unauthorized access attempts ({logs.length} logged events)
+          <p className="mt-0.5 text-xs font-medium text-[#9B93AC]">
+            Real-time automated security firewall logs &amp; unauthorized access attempts ({logs.length} logged events)
           </p>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           <button
+            type="button"
             onClick={() => fetchLogs(true)}
             disabled={refreshing}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-violet-50 text-gray-700 hover:text-violet-700 font-bold text-xs transition-colors cursor-pointer border border-gray-200"
+            className="flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-[#1e1b2d] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
           >
             <RefreshCw size={14} className={refreshing ? 'animate-spin' : ''} />
             <span>Refresh</span>
           </button>
           <button
+            type="button"
             onClick={() => setShowClearModal(true)}
             disabled={logs.length === 0}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-bold text-xs transition-colors cursor-pointer border border-red-200 disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/15 px-3.5 py-2 text-xs font-bold text-rose-300 transition-colors hover:bg-rose-500/25 disabled:opacity-50"
           >
             <Trash2 size={14} />
             <span>Purge Audit Logs</span>

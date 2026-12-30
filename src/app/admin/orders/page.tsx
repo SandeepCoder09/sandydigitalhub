@@ -23,10 +23,15 @@ export default async function AdminOrders() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="adm-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6 border-[#8B5CF6]/25">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">All Customer Orders</h1>
-          <p className="text-xs text-gray-500 font-medium mt-0.5">
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            Operations · Orders
+          </p>
+          <h1 className="mt-1 sdh-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">
+            All Customer Orders
+          </h1>
+          <p className="text-xs text-[#9B93AC] font-medium mt-0.5">
             Manage live status, document attachments, and customer details ({orders.length} total)
           </p>
         </div>

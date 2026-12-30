@@ -15,22 +15,28 @@ export function AdminQuickTrackerBar() {
   };
 
   return (
-    <div className="bg-gradient-to-r from-purple-50/80 via-white to-purple-50/80 p-4 sm:p-5 rounded-3xl border border-purple-200 shadow-2xs space-y-2.5">
-      <div className="flex items-center gap-2 text-xs font-black text-[#7C3AED] uppercase tracking-wider">
-        <Search size={15} />
-        <span>Instant Order Tracking & WhatsApp Request Lookup</span>
+    <div className="adm-card relative overflow-hidden p-4 sm:p-5 space-y-3 border-[#8B5CF6]/30 bg-gradient-to-r from-[#1c1338] via-[#161422] to-[#131020]">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.28)_0%,transparent_70%)] blur-2xl"
+      />
+      <div className="relative flex items-center gap-2 sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#C4B5FD]">
+        <Search size={14} className="text-[#A78BFA]" />
+        <span>Instant Order &amp; Request Lookup</span>
       </div>
-      <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2">
+      <form onSubmit={handleSearch} className="relative flex flex-col sm:flex-row gap-2.5">
         <input
+          id="admin-quick-order-lookup"
+          name="orderQuery"
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Paste WhatsApp Order ID (e.g. SDH-20260711-E9AB1A or E9AB1A)..."
-          className="flex-1 bg-white border-2 border-slate-200 hover:border-purple-200 focus:border-[#7C3AED] rounded-2xl px-4 py-3 text-xs sm:text-sm text-slate-800 placeholder:text-slate-400 outline-none focus:ring-4 focus:ring-purple-500/10 transition-all font-mono shadow-2xs"
+          placeholder="Search Order ID (e.g. SDH-20260711-E9AB1A or E9AB1A)..."
+          className="adm-input flex-1 px-4 py-3 text-xs sm:text-sm font-mono text-white placeholder:text-[#7f7791]"
         />
         <button
           type="submit"
-          className="px-6 py-3 rounded-2xl bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-md shadow-purple-500/20 hover:scale-105 shrink-0 cursor-pointer"
+          className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#7C3AED] px-6 py-3 text-xs sm:text-sm font-bold text-white shadow-[0_12px_28px_-12px_rgba(124,58,237,0.85)] transition-all hover:bg-[#8B5CF6]"
         >
           <span>Track Order</span>
           <ArrowRight size={15} />

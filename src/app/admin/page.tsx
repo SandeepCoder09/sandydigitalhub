@@ -21,7 +21,6 @@ import {
   CheckCircle2,
   Code2,
   DollarSign,
-  Download,
   Plus,
   ShieldCheck,
   ShoppingBag,
@@ -164,8 +163,12 @@ export default async function AdminDashboard() {
   return (
     <div className="space-y-6">
       {/* Command Header */}
-      <div className="adm-card flex flex-col justify-between gap-4 p-5 sm:p-6 lg:flex-row lg:items-center">
-        <div>
+      <div className="adm-card relative overflow-hidden flex flex-col justify-between gap-4 p-5 sm:p-6 lg:flex-row lg:items-center border-[#8B5CF6]/25">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.22)_0%,transparent_70%)] blur-3xl"
+        />
+        <div className="relative">
           <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
             SANDY DIGITAL HUB · CONTROL CENTER
           </p>
@@ -177,16 +180,16 @@ export default async function AdminDashboard() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="relative flex flex-wrap items-center gap-2 shrink-0">
           <Link
             href="/admin/orders"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#1e1b2d] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#8B5CF6]"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#1e1b2d] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
           >
-            <Download size={13} /> Orders
+            <ShoppingBag size={13} /> View Orders
           </Link>
           <Link
             href="/admin/services"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-4 py-2 text-xs font-semibold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.85)]"
           >
             <Plus size={13} /> Add Service
           </Link>
@@ -206,7 +209,7 @@ export default async function AdminDashboard() {
         ].map((kpi) => {
           const Icon = kpi.icon;
           return (
-            <div key={kpi.label} className="adm-card space-y-3 p-4 sm:p-5">
+            <div key={kpi.label} className="adm-card space-y-3 p-4 sm:p-5 transition-colors hover:border-[#8B5CF6]/55">
               <div className="flex items-center justify-between">
                 <span className="sdh-mono text-[10px] font-bold uppercase tracking-wider text-[#9B93AC]">
                   {kpi.label}

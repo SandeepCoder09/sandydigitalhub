@@ -207,17 +207,17 @@ export default function AdminPartnersPage() {
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#111318] p-6 rounded-3xl border border-[#2B3038] shadow-xl text-white">
+      <div className="adm-card flex flex-col justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:flex-row sm:items-center sm:p-6 text-white">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-600/20 border border-violet-500/30 text-violet-300 text-xs font-black uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/18 px-3 py-1 sdh-mono text-[10px] font-bold uppercase tracking-wider text-[#C4B5FD]">
             <Building2 size={13} />
             <span>Multi-Tenant Infrastructure</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            SARA Partner Network
+          <h1 className="sdh-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            Partner Network
           </h1>
-          <p className="text-xs sm:text-sm text-slate-400 font-medium">
-            Centrally provision and manage independent white-label digital service centers and branches.
+          <p className="text-xs font-medium text-[#9B93AC] sm:text-sm">
+            Provision and manage independent digital service centers and branches.
           </p>
         </div>
 

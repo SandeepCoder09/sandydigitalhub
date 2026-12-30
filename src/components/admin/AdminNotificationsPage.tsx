@@ -231,15 +231,18 @@ export function AdminNotificationsPage() {
   return (
     <div className="space-y-6 min-h-screen">
       {/* ── Page Header ── */}
-      <div className="flex items-start justify-between gap-4 flex-wrap">
+      <div className="adm-card flex flex-wrap items-center justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:p-6">
         <div>
-          <h1 className="text-2xl font-black text-gray-900 flex items-center gap-2.5">
-            <span className="p-2 rounded-2xl bg-violet-100 text-violet-700">
-              <Bell size={22} />
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            People &amp; Comms
+          </p>
+          <h1 className="mt-1 flex items-center gap-2.5 sdh-display text-xl font-extrabold text-white sm:text-2xl">
+            <span className="rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/20 p-2 text-[#C4B5FD]">
+              <Bell size={18} />
             </span>
             Notification Center
           </h1>
-          <p className="text-sm text-gray-500 mt-1 font-medium">
+          <p className="mt-1 text-xs font-medium text-[#9B93AC] sm:text-sm">
             All platform activity, order events, customer registrations and announcements in one place.
           </p>
         </div>
@@ -424,7 +427,7 @@ export function AdminNotificationsPage() {
           ) : (
             <div className="flex-1 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden flex flex-col">
               {/* Detail Header */}
-              <div className="p-6 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
+              <div className="border-b border-white/10 bg-[#1a1728] p-6">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-3 min-w-0 flex-1">
                     {(() => {

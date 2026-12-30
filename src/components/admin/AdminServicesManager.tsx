@@ -78,25 +78,32 @@ export function AdminServicesManager({ initialServices }: Props) {
 
   return (
     <>
-      <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div className="adm-card mb-6 flex flex-col justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight">Manage Services Catalog</h1>
-          <p className="text-xs text-gray-500 font-medium mt-0.5">
-            Create, edit prices, update status, and manage Jan Seva & Tech services ({services.length} services)
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            Operations · Catalog
+          </p>
+          <h1 className="mt-1 sdh-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            Manage Services Catalog
+          </h1>
+          <p className="mt-0.5 text-xs font-medium text-[#9B93AC]">
+            Create, edit prices, update status, and manage platform services ({services.length} services)
           </p>
         </div>
         <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={fetchServices}
-            className="inline-flex items-center gap-1.5 bg-gray-100 text-gray-700 px-3.5 py-2 rounded-xl text-xs font-bold hover:bg-violet-50 hover:text-violet-700 transition-colors border border-gray-200 cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-[#1e1b2d] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
             title="Refresh & sync services list"
           >
             <RefreshCw size={14} />
             <span className="hidden sm:inline">Sync Services</span>
           </button>
           <button
+            type="button"
             onClick={handleAdd}
-            className="inline-flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-md cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#7C3AED] px-4 py-2 text-xs font-bold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.85)] transition-all hover:bg-[#8B5CF6]"
           >
             <Plus size={16} />
             <span>Add New Service</span>

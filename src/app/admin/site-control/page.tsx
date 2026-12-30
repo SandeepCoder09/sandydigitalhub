@@ -129,21 +129,25 @@ export default function AdminSiteControlPage() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="adm-card flex flex-col justify-between gap-4 border-[#8B5CF6]/25 p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
-            <ShieldAlert className="text-violet-600" size={24} />
-            Site & Firewall Control Center
+          <p className="sdh-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+            System · Access Control
+          </p>
+          <h1 className="mt-1 flex items-center gap-2 sdh-display text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+            <ShieldAlert className="text-[#A78BFA]" size={22} />
+            Site &amp; Firewall Control Center
           </h1>
-          <p className="text-xs text-gray-500 font-medium mt-0.5">
+          <p className="mt-0.5 text-xs font-medium text-[#9B93AC]">
             Configure system lockdown, page access restrictions, file upload firewall, and IP blacklists
           </p>
         </div>
 
         <button
+          type="button"
           onClick={handleSaveSettings}
           disabled={saving || loading}
-          className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-xs shadow-md transition-all cursor-pointer shrink-0"
+          className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl bg-[#7C3AED] px-5 py-2.5 text-xs font-bold text-white shadow-[0_12px_24px_-12px_rgba(124,58,237,0.85)] transition-all hover:bg-[#8B5CF6]"
         >
           {saving ? <RefreshCw size={14} className="animate-spin" /> : <Save size={14} />}
           <span>{saving ? 'Saving...' : 'Save Configuration'}</span>
