@@ -36,7 +36,7 @@ export function UniverseFooter() {
             {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
           </nav>
           <nav aria-label="Social and legal links">
-            <a href="https://github.com/SandeepCoder09" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12} /></a>
+            <a href="https://www.instagram.com/sandycoder01/" target="_blank" rel="noreferrer">Instagram <ArrowUpRight size={12} /></a>
             <Link href="/contact">Contact</Link>
             <Link href="/login">Log in</Link>
             <Link href="/signup">Sign up</Link>

@@ -6,6 +6,8 @@ import { COOKIE_KEYS } from "@/lib/cookies";
 const DEFAULT_ALLOWED_ORIGINS = [
   "http://localhost:3000",
   "http://localhost:3001",
+  "https://sandydigitalhub.org",
+  "https://www.sandydigitalhub.org",
   "https://sandydigitalhub.vercel.app",
   "https://sandycoder.vercel.app",
 ];

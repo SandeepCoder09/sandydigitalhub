@@ -1,6 +1,6 @@
 'use client';
 
-import { MapPin, PhoneCall, MessageCircle, ShieldCheck, Clock } from 'lucide-react';
+import { MapPin, Mail, MessageCircle, ShieldCheck } from 'lucide-react';
 
 export function LocalTrustStrip() {
   return (
@@ -12,17 +12,17 @@ export function LocalTrustStrip() {
           </div>
           <div>
             <div className="font-extrabold text-slate-900 leading-tight text-[11px] sm:text-xs">Local Digital Center</div>
-            <div className="text-[9px] sm:text-[11px] text-slate-500 font-medium">Fatehpur, UP · In-Person & Online</div>
+            <div className="text-[9px] sm:text-[11px] text-slate-500 font-medium">Kanpur, Uttar Pradesh · In-Person & Online</div>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-2.5">
           <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-purple-100 text-[#7C3AED] flex items-center justify-center shrink-0">
-            <PhoneCall size={14} className="sm:w-4 sm:h-4" />
+            <Mail size={14} className="sm:w-4 sm:h-4" />
           </div>
           <div>
-            <div className="font-extrabold text-slate-900 leading-tight text-[11px] sm:text-xs">Direct Support</div>
-            <div className="text-[9px] sm:text-[11px] text-slate-500 font-medium">+91 8756454282 (Mon–Sat)</div>
+            <div className="font-extrabold text-slate-900 leading-tight text-[11px] sm:text-xs">Direct Email Support</div>
+            <div className="text-[9px] sm:text-[11px] text-slate-500 font-medium">helpsandydigitalhub@gmail.com</div>
           </div>
         </div>
 
@@ -31,7 +31,7 @@ export function LocalTrustStrip() {
             <MessageCircle size={14} className="sm:w-4 sm:h-4" />
           </div>
           <div>
-            <div className="font-extrabold text-slate-900 leading-tight text-[11px] sm:text-xs">WhatsApp Help</div>
+            <div className="font-extrabold text-slate-900 leading-tight text-[11px] sm:text-xs">Support Center</div>
             <div className="text-[9px] sm:text-[11px] text-slate-500 font-medium">Fast Form Inquiries</div>
           </div>
         </div>

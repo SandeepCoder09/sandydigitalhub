@@ -1,177 +1,202 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import {
-  Building2, Globe, ShieldCheck, HeartHandshake, Zap, Target,
-  Users, CheckCircle2, FileText, ArrowRight, ShieldAlert
-} from 'lucide-react';
-import { ECOSYSTEM_CONFIG } from '@/config/ecosystem';
+  ArrowRight,
+  Binary,
+  BrainCircuit,
+  Code2,
+  Cpu,
+  Globe,
+  ShieldCheck,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
+import { PerspectiveGrid } from "@/components/sdh/PerspectiveGrid";
+import { ActionLink, SdhBadge, SectionHeading } from "@/components/sdh/PlatformUI";
 
 export const metadata: Metadata = {
-  title: 'About Our Ecosystem | SANDY DIGITAL ECOSYSTEM',
-  description: 'Learn about the two interconnected divisions of SANDY DIGITAL ECOSYSTEM: SARA DIGITAL HUB for citizen services and SANDY DIGITAL STUDIO for modern software engineering.',
+  title: "About",
+  description:
+    "About SANDY DIGITAL HUB — Explore Beyond Ordinary. An interactive technology platform built by Sandeep.",
 };
+
+const PILLARS = [
+  {
+    icon: BrainCircuit,
+    title: "Interactive Play",
+    desc: "Mind Arena offers six fast cognitive games covering reflex speed, spatial memory, scanning velocity, logic, and visual perception.",
+  },
+  {
+    icon: Binary,
+    title: "Hands-On Learning",
+    desc: "Binary Language Hub teaches base-2 math, ASCII, UTF-8, logic gates, and cybersecurity through a real transcoder, 13 lessons, and 77 quiz questions.",
+  },
+  {
+    icon: Wrench,
+    title: "Privacy-First Tools",
+    desc: "Twelve free everyday utilities for images, PDFs, QR codes, passwords, and text run directly in your browser wherever supported.",
+  },
+  {
+    icon: Code2,
+    title: "Craft & Engineering",
+    desc: "Built as an evolving Next.js & TypeScript platform alongside the integrated SANDY CODER developer portfolio and project archive.",
+  },
+];
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-gray-50/60 pb-16 sm:pb-24">
-      {/* ── HERO BANNER ── */}
-      <section className="bg-slate-900 text-white pt-12 sm:pt-20 pb-16 sm:pb-24 px-4 sm:px-6 lg:px-8 border-b border-slate-800 relative overflow-hidden">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-800/80 text-purple-300 text-xs font-bold uppercase tracking-wider">
-            <Building2 size={13} /> {ECOSYSTEM_CONFIG.parentBrand.name}
-          </div>
-          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-            Two Connected Platforms, <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-purple-300 to-indigo-300">One Trusted Ecosystem</span>
+    <div className="w-full">
+      <section className="relative overflow-hidden border-b border-[var(--sdh-border)] bg-[var(--sdh-bg)] py-16 sm:py-24">
+        <PerspectiveGrid />
+        <div className="relative mx-auto max-w-5xl space-y-6 px-4 text-center sm:px-6 lg:px-8">
+          <SdhBadge tone="purple">
+            <Sparkles size={12} /> About the Platform
+          </SdhBadge>
+          <h1 className="sdh-display text-4xl font-extrabold tracking-[-0.035em] text-[var(--sdh-text)] sm:text-6xl">
+            Explore Beyond{" "}
+            <span className="sdh-editorial italic font-normal sdh-text-gradient">
+              Ordinary.
+            </span>
           </h1>
-          <p className="max-w-2xl mx-auto text-xs sm:text-base text-slate-300 font-medium leading-relaxed">
-            We bridge the gap between grassroots citizen-facing digital facilitation and high-performance modern software engineering.
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[var(--sdh-text-secondary)] sm:text-lg">
+            SANDY DIGITAL HUB is a futuristic technology ecosystem built for
+            curious minds on the internet — bringing interactive games,
+            foundational computer science learning, free browser tools, and real
+            software projects under one domain.
           </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <ActionLink href="/mind-arena" variant="primary">
+              Enter Mind Arena <ArrowRight size={15} />
+            </ActionLink>
+            <ActionLink href="/portfolio" variant="secondary">
+              Meet the Creator
+            </ActionLink>
+          </div>
+          <div className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] shadow-[0_32px_68px_-28px_rgba(91,33,182,0.55)]">
+            <div className="relative aspect-[21/9] w-full">
+              <Image
+                src="/auth-bg.png"
+                alt="SANDY DIGITAL HUB futuristic technology ecosystem"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090810]/80 via-transparent to-transparent" />
+            </div>
+          </div>
         </div>
       </section>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16">
+      <section className="border-b border-[var(--sdh-border)] bg-[var(--sdh-bg-soft)] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl space-y-12 px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            eyebrow="Platform Pillars"
+            title="Four core pillars."
+            accent="One hub."
+          />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.title}
+                  className="space-y-4 rounded-3xl border border-[var(--sdh-border)] bg-[var(--sdh-surface)] p-6 shadow-[var(--sdh-shadow-sm)]"
+                >
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--sdh-primary-soft)] text-[var(--sdh-accent-text)]">
+                    <Icon size={20} />
+                  </span>
+                  <h3 className="sdh-display text-lg font-bold text-[var(--sdh-text)]">
+                    {pillar.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-[var(--sdh-text-secondary)]">
+                    {pillar.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
-        {/* ── TWO ECOSYSTEM DIVISIONS ── */}
-        <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-black uppercase tracking-widest text-[#7C3AED]">Brand Architecture</span>
-            <h2 className="text-2xl sm:text-4xl font-black text-slate-900">Our Two Core Divisions</h2>
-            <p className="text-xs sm:text-sm text-slate-600 font-medium">
-              A structured hierarchy ensuring domain expertise, operational clarity, and dedicated support.
+      <section className="bg-[#090810] py-16 text-white sm:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="space-y-4 lg:col-span-6">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#A78BFA]">
+              Architecture &amp; Integrity
             </p>
+            <h2 className="sdh-display text-3xl font-bold text-white sm:text-4xl">
+              Real engineering, honest status.
+            </h2>
+            <p className="text-sm leading-relaxed text-[#B8B2C4] sm:text-base">
+              Built on Next.js App Router, React, TypeScript, Tailwind CSS,
+              MongoDB, and Auth.js. Core experiences stay free for everyone, and
+              features still in development are clearly marked instead of
+              disguised behind placeholder statistics.
+            </p>
+            <div className="relative mt-4 aspect-[16/10] w-full max-w-md overflow-hidden rounded-3xl border border-[#8B5CF6]/30 bg-[#111019]">
+              <Image
+                src="/about-map.png"
+                alt="SANDY DIGITAL HUB connected platform architecture from Kanpur, Uttar Pradesh"
+                fill
+                sizes="(max-width: 1024px) 100vw, 448px"
+                className="object-cover"
+              />
+            </div>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-            {/* Division 1: SARA DIGITAL HUB */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-purple-200 shadow-xs hover:shadow-md transition-all space-y-5 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
-                  <FileText size={24} />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:col-span-6">
+            {[
+              { icon: Globe, title: "Open Web", desc: "Free core tools, games, and lessons accessible without signup walls." },
+              { icon: ShieldCheck, title: "Privacy First", desc: "Browser-local processing for binary labs and utility tools." },
+              { icon: Cpu, title: "Modern Stack", desc: "TypeScript, Next.js 16, Three.js, Framer Motion & MongoDB." },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="space-y-3 rounded-2xl border border-white/10 bg-[#111019] p-5"
+                >
+                  <Icon size={20} className="text-[#A78BFA]" />
+                  <h3 className="sdh-display text-base font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs leading-relaxed text-[#A8A1B8]">
+                    {item.desc}
+                  </p>
                 </div>
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">
-                    Citizen & Digital Facilitation
-                  </span>
-                  <h3 className="text-xl font-black text-gray-900 mt-1">{ECOSYSTEM_CONFIG.divisions.saraHub.name}</h3>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-                  {ECOSYSTEM_CONFIG.divisions.saraHub.description}
-                </p>
-                <ul className="space-y-2 text-xs text-gray-700 font-medium pt-2 border-t border-gray-100">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-purple-600" /> Online Form & Application Facilitation
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-purple-600" /> PAN Card Application & Correction Assistance
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-purple-600" /> Free Browser-Side Utility Tools
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-purple-600" /> SARA Partner Network Portal & Multi-Counter Support
-                  </li>
-                </ul>
-              </div>
-
-              <Link href="/services">
-                <button className="w-full py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5">
-                  Explore Digital Services <ArrowRight size={13} />
-                </button>
+              );
+            })}
+          </div>
+        </div>
+        <div className="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] p-6 sm:p-8">
+            <div>
+              <h3 className="sdh-display text-xl font-bold text-white">
+                Want to collaborate or report feedback?
+              </h3>
+              <p className="mt-1 text-sm text-[#A8A1B8]">
+                Reach out directly through our contact page or explore Sandeep’s
+                portfolio.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#8B5CF6]"
+              >
+                Contact Us <ArrowRight size={14} />
+              </Link>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-5 py-2.5 text-sm font-semibold text-white hover:border-[#A78BFA]"
+              >
+                Utility Services
               </Link>
             </div>
-
-            {/* Division 2: SANDY DIGITAL STUDIO */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-indigo-200 shadow-xs hover:shadow-md transition-all space-y-5 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                  <Globe size={24} />
-                </div>
-                <div>
-                  <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
-                    Technology & Software Engineering
-                  </span>
-                  <h3 className="text-xl font-black text-gray-900 mt-1">{ECOSYSTEM_CONFIG.divisions.sandyStudio.name}</h3>
-                </div>
-                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-medium">
-                  {ECOSYSTEM_CONFIG.divisions.sandyStudio.description}
-                </p>
-                <ul className="space-y-2 text-xs text-gray-700 font-medium pt-2 border-t border-gray-100">
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-indigo-600" /> High-Performance Next.js & React Websites
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-indigo-600" /> Fullstack SaaS & Custom Business Applications
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-indigo-600" /> Flutter / React Native Mobile Engineering
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <CheckCircle2 size={14} className="text-indigo-600" /> Interactive Cost Estimator & Quote Engine
-                  </li>
-                </ul>
-              </div>
-
-              <Link href="/studio">
-                <button className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer transition-colors flex items-center justify-center gap-1.5">
-                  Explore Technology Studio <ArrowRight size={13} />
-                </button>
-              </Link>
-            </div>
-
           </div>
         </div>
-
-        {/* ── CORE TRUST VALUES ── */}
-        <div className="space-y-6">
-          <div className="text-center max-w-2xl mx-auto space-y-2">
-            <span className="text-xs font-black uppercase tracking-widest text-emerald-600">Our Commitments</span>
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Operating Principles</h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                <ShieldCheck size={20} />
-              </div>
-              <h3 className="text-sm font-black text-gray-900">Complete Transparency</h3>
-              <p className="text-xs text-gray-500 font-medium leading-relaxed">
-                Clear pricing, itemized quotations, real-time request tracking, and zero hidden service fees.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center">
-                <Zap size={20} />
-              </div>
-              <h3 className="text-sm font-black text-gray-900">Client-Side Privacy</h3>
-              <p className="text-xs text-gray-500 font-medium leading-relaxed">
-                Our free digital utility tools process images and documents directly in your browser without cloud uploads.
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-              <div className="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <HeartHandshake size={20} />
-              </div>
-              <h3 className="text-sm font-black text-gray-900">Partner Empowerment</h3>
-              <p className="text-xs text-gray-500 font-medium leading-relaxed">
-                Empowering grassroots operators across Uttar Pradesh with branded digital center portals and 80%+ revenue share.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* ── SERVICE DISCLAIMER ── */}
-        <div className="p-6 rounded-3xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 leading-relaxed font-medium space-y-2">
-          <div className="flex items-center gap-2 font-bold text-amber-950">
-            <ShieldAlert size={16} className="text-amber-700 shrink-0" />
-            <span>Important Service Disclaimer</span>
-          </div>
-          <p>{ECOSYSTEM_CONFIG.disclaimers.facilitationNotice}</p>
-        </div>
-
-      </div>
+      </section>
     </div>
   );
 }

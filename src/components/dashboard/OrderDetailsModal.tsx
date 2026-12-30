@@ -41,8 +41,7 @@ export function OrderDetailsModal({ order, user, isOpen, onClose }: OrderDetails
     { label: 'Delivered', desc: 'Completed' },
   ];
 
-  const whatsappText = encodeURIComponent(`Hi Sandy Digital Hub! I need an update regarding my order ${brandedId}.`);
-  const whatsappUrl = `https://wa.me/+918756454282?text=${whatsappText}`;
+  const supportEmailUrl = `mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Order ${brandedId} Update`)}&body=${encodeURIComponent(`Hi Sandy Digital Hub! I need an update regarding my order ${brandedId}.`)}`;
 
   const handlePrintWorkOrder = () => {
     const printContent = `
@@ -107,7 +106,7 @@ export function OrderDetailsModal({ order, user, isOpen, onClose }: OrderDetails
           ` : ''}
 
           <div className="footer">
-            Sandy Digital Hub • Bairi, Khakhreru, Fatehpur, Uttar Pradesh, India • Phone: +91 8756454282
+            Sandy Digital Hub • Kanpur, Uttar Pradesh, India • Email: helpsandydigitalhub@gmail.com
           </div>
         </body>
       </html>
@@ -148,16 +147,14 @@ export function OrderDetailsModal({ order, user, isOpen, onClose }: OrderDetails
           {/* Modal Body */}
           <div className="p-4 sm:p-6 space-y-5">
 
-            {/* Quick Action Bar: WhatsApp & Print */}
+            {/* Quick Action Bar: Email & Print */}
             <div className="flex flex-wrap items-center gap-2">
               <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-green-500/20 text-green-400 border border-green-500/30 text-xs font-bold hover:bg-green-500/30 transition-colors"
+                href={supportEmailUrl}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 text-[#7C3AED] border border-purple-200 text-xs font-bold hover:bg-purple-100 transition-colors"
               >
                 <MessageSquare size={14} />
-                <span>WhatsApp Support</span>
+                <span>Email Support</span>
               </a>
 
               <button

@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 
 export function PublicPartnerContact({ partner }: { partner: any }) {
   const primaryColor = partner.branding?.primaryColor || '#7C3AED';
-  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '918756454282';
+  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '';
 
   return (
     <section className="py-16 sm:py-20 bg-white border-b border-slate-200">
@@ -44,39 +44,58 @@ export function PublicPartnerContact({ partner }: { partner: any }) {
                 </div>
               </div>
 
-              {/* Phone & WhatsApp */}
+              {/* Email / Phone & WhatsApp */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
-                  <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Phone size={18} />
+                {partner.ownerPhone ? (
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Phone size={18} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black uppercase tracking-wider text-slate-500">Counter Phone</div>
+                      <a
+                        href={`tel:${partner.ownerPhone}`}
+                        className="text-sm font-bold text-slate-900 hover:text-purple-600 transition-colors mt-0.5 block"
+                      >
+                        {partner.ownerPhone}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-xs font-black uppercase tracking-wider text-slate-500">Counter Phone</div>
-                    <a
-                      href={`tel:${partner.ownerPhone}`}
-                      className="text-sm font-bold text-slate-900 hover:text-purple-600 transition-colors mt-0.5 block"
-                    >
-                      {partner.ownerPhone || '+91 87564 54282'}
-                    </a>
+                ) : (
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+                    <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <Mail size={18} />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black uppercase tracking-wider text-slate-500">Support Email</div>
+                      <a
+                        href="mailto:helpsandydigitalhub@gmail.com"
+                        className="text-xs font-bold text-slate-900 hover:text-purple-600 transition-colors mt-0.5 block break-all"
+                      >
+                        helpsandydigitalhub@gmail.com
+                      </a>
+                    </div>
                   </div>
-                </div>
+                )}
 
-                <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80">
-                  <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <MessageCircle size={18} />
+                {whatsappNumber && (
+                  <div className="flex items-start gap-3.5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80">
+                    <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                      <MessageCircle size={18} />
+                    </div>
+                    <div>
+                      <div className="text-xs font-black uppercase tracking-wider text-emerald-800">WhatsApp Desk</div>
+                      <a
+                        href={`https://wa.me/${whatsappNumber}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-bold text-emerald-950 hover:underline mt-0.5 block font-mono"
+                      >
+                        {partner.whatsapp}
+                      </a>
+                    </div>
                   </div>
-                  <div>
-                    <div className="text-xs font-black uppercase tracking-wider text-emerald-800">WhatsApp Desk</div>
-                    <a
-                      href={`https://wa.me/${whatsappNumber}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-bold text-emerald-950 hover:underline mt-0.5 block font-mono"
-                    >
-                      {partner.whatsapp || partner.ownerPhone}
-                    </a>
-                  </div>
-                </div>
+                )}
               </div>
 
               {/* Hours */}
@@ -114,20 +133,35 @@ export function PublicPartnerContact({ partner }: { partner: any }) {
               <div>✓ Transparent service fees without hidden charges</div>
             </div>
 
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block"
-            >
-              <Button
-                size="lg"
-                className="w-full h-13 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-xl shadow-emerald-500/20"
+            {whatsappNumber ? (
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
               >
-                <MessageCircle size={17} className="mr-2" />
-                <span>Chat with Center Desk on WhatsApp</span>
-              </Button>
-            </a>
+                <Button
+                  size="lg"
+                  className="w-full h-13 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm shadow-xl shadow-emerald-500/20"
+                >
+                  <MessageCircle size={17} className="mr-2" />
+                  <span>Chat with Center Desk on WhatsApp</span>
+                </Button>
+              </a>
+            ) : (
+              <a
+                href="mailto:helpsandydigitalhub@gmail.com"
+                className="block"
+              >
+                <Button
+                  size="lg"
+                  className="w-full h-13 rounded-2xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-black text-sm shadow-xl"
+                >
+                  <Mail size={17} className="mr-2" />
+                  <span>Email Center Desk</span>
+                </Button>
+              </a>
+            )}
           </div>
         </div>
       </div>

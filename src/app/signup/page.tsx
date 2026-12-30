@@ -1,6 +1,4 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -68,8 +66,8 @@ export default function SignupPage() {
 
       // Automatically log them in or redirect to login
       router.push('/login?registered=true');
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "We couldn’t create your account. Please try again.");
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +76,7 @@ export default function SignupPage() {
   return (
     <UniverseAuthFrame mode="signup">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="universe-auth-form">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="universe-auth-form" aria-busy={isLoading}>
               {error && (
                 <div className="universe-auth-error" role="alert">
                   {error}
@@ -120,7 +118,7 @@ export default function SignupPage() {
                   <FormItem className="universe-auth-field">
                     <FormLabel className="universe-auth-label">Mobile number</FormLabel>
                     <FormControl>
-                      <Input autoComplete="tel" placeholder="+91 98765 43210" className="universe-auth-input" {...field} />
+                      <Input autoComplete="tel" inputMode="tel" type="tel" placeholder="+91 98765 43210" className="universe-auth-input" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

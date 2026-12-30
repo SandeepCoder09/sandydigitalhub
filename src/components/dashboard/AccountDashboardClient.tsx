@@ -491,14 +491,14 @@ export function AccountDashboardClient({ user, stats }: AccountDashboardClientPr
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
                 <MessageCircle size={20} />
               </div>
-              <h3 className="text-sm font-extrabold text-slate-900">Direct WhatsApp Help Desk</h3>
+              <h3 className="text-sm font-extrabold text-slate-900">Direct Email Help Desk</h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Connect instantly with our support team for any document queries.
+                Email our support team at helpsandydigitalhub@gmail.com for any document queries.
               </p>
             </div>
-            <a href="https://wa.me/918756454282?text=Hello%20Sandy%20Digital%20Hub,%20I%20need%20help%20with%20my%20service." target="_blank" rel="noreferrer">
-              <Button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl h-9 flex items-center justify-center gap-1.5">
-                <MessageCircle size={14} /> Open WhatsApp
+            <a href="mailto:helpsandydigitalhub@gmail.com?subject=Support%20Inquiry">
+              <Button className="w-full bg-[#7C3AED] hover:bg-[#5B21B6] text-white text-xs font-bold rounded-xl h-9 flex items-center justify-center gap-1.5">
+                <MessageCircle size={14} /> Email Support
               </Button>
             </a>
           </div>
@@ -510,7 +510,7 @@ export function AccountDashboardClient({ user, stats }: AccountDashboardClientPr
               </div>
               <h3 className="text-sm font-extrabold text-slate-900">Walk-in Center</h3>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Bairi, Khakhreru, Fatehpur, Uttar Pradesh - 212656 (Mon–Sat, 10am–8pm).
+                Kanpur, Uttar Pradesh (Mon–Sat, 10am–8pm).
               </p>
             </div>
             <Link href="/contact">

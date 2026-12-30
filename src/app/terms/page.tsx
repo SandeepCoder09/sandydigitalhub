@@ -48,7 +48,7 @@ export default function TermsPage() {
             <p>
               You may request cancellation of an order before the service work has commenced.
               Once work has started, cancellation requests will be reviewed on a case-by-case basis.
-              Please contact us at <span className="text-[#7C3AED]">info@sandydigitalhub.com</span> for
+              Please contact us at <a href="mailto:helpsandydigitalhub@gmail.com" className="text-[#7C3AED] hover:underline">helpsandydigitalhub@gmail.com</a> for
               cancellation requests.
             </p>
           </section>
@@ -86,7 +86,7 @@ export default function TermsPage() {
             <p>
               These terms shall be governed by and construed in accordance with the laws of India.
               Any disputes arising from these terms shall be subject to the exclusive jurisdiction
-              of the courts in Fatehpur, Uttar Pradesh, India.
+              of the courts in Kanpur, Uttar Pradesh, India.
             </p>
           </section>
 
@@ -104,7 +104,7 @@ export default function TermsPage() {
             <p>
               If you have any questions about these Terms &amp; Conditions, please contact us at{" "}
               <Link href="/contact" className="text-[#7C3AED] hover:underline">our contact page</Link> or
-              email us at <span className="text-[#7C3AED]">info@sandydigitalhub.com</span>.
+              email us at <a href="mailto:helpsandydigitalhub@gmail.com" className="text-[#7C3AED] hover:underline">helpsandydigitalhub@gmail.com</a>.
             </p>
           </section>
         </div>

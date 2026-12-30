@@ -77,7 +77,7 @@ export default function RefundPage() {
           <section>
             <h2 className="text-xl font-semibold text-white mb-3">5. How to Request a Refund</h2>
             <ol className="list-decimal list-inside space-y-2">
-              <li>Email us at <span className="text-[#7C3AED]">info@sandydigitalhub.com</span> with your order ID and reason for refund</li>
+              <li>Email us at <a href="mailto:helpsandydigitalhub@gmail.com" className="text-[#7C3AED] hover:underline">helpsandydigitalhub@gmail.com</a> with your order ID and reason for refund</li>
               <li>Our team will review your request within 2 business days</li>
               <li>If approved, the refund will be processed to your original payment method</li>
               <li>Refund processing takes 5-7 business days after approval</li>
@@ -96,7 +96,7 @@ export default function RefundPage() {
             <h2 className="text-xl font-semibold text-white mb-3">7. Disputes</h2>
             <p>
               If you are not satisfied with our refund decision, you may escalate the matter by writing
-              to us at <span className="text-[#7C3AED]">info@sandydigitalhub.com</span>. We aim to resolve
+              to us at <a href="mailto:helpsandydigitalhub@gmail.com" className="text-[#7C3AED] hover:underline">helpsandydigitalhub@gmail.com</a>. We aim to resolve
               all disputes amicably within 15 business days.
             </p>
           </section>

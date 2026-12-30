@@ -1,14 +1,15 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Zap,
-  Grid3X3,
-  Hash,
-  Sparkles,
-  ScanEye,
-  Layers,
   ArrowRight,
   Clock,
+  Grid3X3,
+  Hash,
+  Layers,
   PauseCircle,
+  ScanEye,
+  Sparkles,
+  Zap,
   type LucideIcon,
 } from 'lucide-react';
 import {
@@ -16,7 +17,7 @@ import {
   getGameRoute,
   type MindArenaGameDescriptor,
 } from '@/lib/mind-arena/catalog';
-import { PlatformBadge } from '@/components/platform/DesignPrimitives';
+import { TiltCard3D } from '@/components/sdh/TiltCard3D';
 
 const GAME_ICON_MAP: Record<MindArenaGameDescriptor['slug'], LucideIcon> = {
   'reaction-rush': Zap,
@@ -36,70 +37,99 @@ export function GameCard({ game, featured = false }: GameCardProps) {
   const Icon = GAME_ICON_MAP[game.slug];
 
   return (
-    <Link
-      href={getGameRoute(game.slug)}
-      className={`sdh-game-card group relative flex flex-col justify-between rounded-2xl p-5 sm:p-6 transition-all duration-300 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22D3EE] ${featured
-        ? 'sdh-glass-elevated border-[#8B5CF6]/40 hover:border-[#22D3EE]/55'
-        : 'sdh-glass border-white/10 hover:border-[#8B5CF6]/55 hover:bg-[#17152B]/90'
+    <TiltCard3D
+      maxTilt={6}
+      className={`group h-full rounded-3xl border p-5 sm:p-6 transition-all duration-300 ${featured
+        ? 'border-[#8B5CF6] bg-[#111019] text-white shadow-[0_24px_56px_-26px_rgba(91,33,182,0.55)]'
+        : 'border-[var(--sdh-border)] bg-[var(--sdh-surface)] text-[var(--sdh-text)] shadow-[var(--sdh-shadow-sm)] hover:border-[#8B5CF6] hover:shadow-[var(--sdh-shadow-md)]'
         }`}
     >
-      {/* Top specular highlight */}
-      <div
-        className="pointer-events-none absolute inset-x-6 top-0 h-px opacity-60 transition-opacity group-hover:opacity-100"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${game.accentHex}, transparent)`,
-        }}
-      />
-
-      <div className="space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <div
-            className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-300 group-hover:scale-105"
-            style={{
-              backgroundColor: `${game.accentHex}18`,
-              borderColor: `${game.accentHex}45`,
-              color: game.accentHex,
-            }}
-          >
-            <Icon size={21} />
-          </div>
-
-          <div className="flex flex-wrap items-center justify-end gap-1.5">
-            <PlatformBadge tone="purple">{GAME_CATEGORY_LABELS[game.category]}</PlatformBadge>
-          </div>
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="text-[11px] font-mono-tech uppercase tracking-wider text-[#22D3EE]">
-            {game.tagline}
-          </div>
-          <h3 className="font-display text-lg sm:text-xl font-bold text-slate-50 group-hover:text-[#22D3EE] transition-colors">
-            {game.title}
-          </h3>
-          <p className="text-xs sm:text-sm text-slate-300/90 leading-relaxed line-clamp-3">
-            {game.shortDescription}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3 text-[11px] font-mono-tech text-slate-400">
-          <span className="inline-flex items-center gap-1">
-            <Clock size={12} className="text-[#22D3EE]" />
-            {game.estimatedTimeLabel}
-          </span>
-          {game.supportsPause && (
-            <span className="inline-flex items-center gap-1 text-slate-400">
-              <PauseCircle size={12} className="text-[#8B5CF6]" />
-              Pausable
+      <Link
+        href={getGameRoute(game.slug)}
+        className="flex h-full flex-col justify-between focus-visible:outline-none"
+      >
+        <div>
+          <div className="sdh-game-card-art">
+            <Image
+              src={`/games/${game.slug}.jpg`}
+              alt={`${game.title} cover artwork`}
+              fill
+              sizes="(max-width: 768px) 92vw, (max-width: 1200px) 46vw, 380px"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090810]/70 via-transparent to-[#090810]/20"
+            />
+            <span className="sdh-game-card-art-label">
+              {GAME_CATEGORY_LABELS[game.category]}
             </span>
-          )}
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <p
+                  className={`text-[11px] font-bold uppercase tracking-[0.12em] ${featured ? 'text-[#A78BFA]' : 'text-[var(--sdh-accent-text)]'
+                    }`}
+                >
+                  {game.tagline}
+                </p>
+                <h3
+                  className={`sdh-display text-lg font-bold transition-colors sm:text-xl ${featured
+                    ? 'text-white group-hover:text-[#C4B5FD]'
+                    : 'text-[var(--sdh-text)] group-hover:text-[var(--sdh-accent-text)]'
+                    }`}
+                >
+                  {game.title}
+                </h3>
+              </div>
+              <span
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border transition-transform duration-200 group-hover:scale-105 ${featured
+                  ? 'border-[#8B5CF6]/45 bg-[#8B5CF6]/20 text-[#C4B5FD]'
+                  : 'border-[#8B5CF6]/25 bg-[var(--sdh-primary-soft)] text-[var(--sdh-accent-text)]'
+                  }`}
+              >
+                <Icon size={19} />
+              </span>
+            </div>
+
+            <p
+              className={`line-clamp-3 text-sm leading-relaxed ${featured ? 'text-[#B8B2C4]' : 'text-[var(--sdh-text-secondary)]'
+                }`}
+            >
+              {game.shortDescription}
+            </p>
+          </div>
         </div>
 
-        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#22D3EE] group-hover:translate-x-0.5 transition-transform">
-          Play Now <ArrowRight size={14} />
-        </span>
-      </div>
-    </Link>
+        <div
+          className={`mt-6 flex items-center justify-between gap-3 border-t pt-4 ${featured ? 'border-white/10' : 'border-[var(--sdh-border)]'
+            }`}
+        >
+          <div
+            className={`flex flex-wrap items-center gap-3 sdh-mono text-[11px] ${featured ? 'text-[#9B93AC]' : 'text-[var(--sdh-text-muted)]'
+              }`}
+          >
+            <span className="inline-flex items-center gap-1">
+              <Clock size={12} className="text-[#8B5CF6]" />
+              {game.estimatedTimeLabel}
+            </span>
+            {game.supportsPause && (
+              <span className="inline-flex items-center gap-1">
+                <PauseCircle size={12} className="text-[#8B5CF6]" />
+                Pausable
+              </span>
+            )}
+          </div>
+          <span
+            className={`inline-flex shrink-0 items-center gap-1 text-xs font-bold transition-transform group-hover:translate-x-0.5 ${featured ? 'text-[#C4B5FD]' : 'text-[var(--sdh-accent-text)]'
+              }`}
+          >
+            Play <ArrowRight size={14} />
+          </span>
+        </div>
+      </Link>
+    </TiltCard3D>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   Calculator, Check, ArrowRight, Sparkles, Zap, ShieldCheck,
   Building2, Globe, Smartphone, ShoppingCart, Lock, Database,
@@ -209,42 +210,66 @@ export default function CalculatorPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50/60 pb-16 sm:pb-20">
+    <div className="min-h-screen bg-[var(--sdh-bg-soft)] pb-16 sm:pb-20 text-[var(--sdh-text)]">
       {/* Header Banner */}
-      <section className="bg-white border-b border-slate-200/80 pt-8 sm:pt-14 pb-8 sm:pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden shadow-xs">
-        <div className="max-w-5xl mx-auto text-center space-y-3 sm:space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-50 border border-violet-200 text-violet-700 text-[11px] font-bold uppercase tracking-wider">
-            <Calculator size={13} /> Transparent Pricing Engine
-          </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-slate-900 leading-tight">
-            Ecosystem <span className="text-[#7C3AED]">Price Calculator</span>
-          </h1>
-          <p className="max-w-2xl mx-auto text-xs sm:text-base text-slate-600 font-medium leading-relaxed">
-            Generate itemized estimates for software engineering with <strong>SANDY DIGITAL STUDIO</strong> or citizen facilitation services through <strong>SARA DIGITAL HUB</strong>.
-          </p>
+      <section className="relative overflow-hidden border-b border-[var(--sdh-border)] bg-[var(--sdh-bg)] pt-10 sm:pt-14 pb-10 sm:pb-12 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--sdh-primary-soft)] border border-[var(--sdh-border-strong)] text-[var(--sdh-accent-text)] text-[11px] font-bold uppercase tracking-wider">
+              <Calculator size={13} /> Transparent Pricing Engine
+            </div>
+            <h1 className="sdh-display text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--sdh-text)] leading-tight">
+              Project <span className="sdh-editorial italic font-normal sdh-text-gradient">Price Calculator</span>
+            </h1>
+            <p className="max-w-2xl mx-auto lg:mx-0 text-sm sm:text-base text-[var(--sdh-text-secondary)] font-medium leading-relaxed">
+              Generate itemized estimates for custom web &amp; app builds or utility service requests — clearly visible across light, dark, and violet themes.
+            </p>
 
-          {/* Ecosystem Division Switcher */}
-          <div className="inline-flex p-1 rounded-2xl bg-slate-100 border border-slate-200/80 mt-2 shadow-xs">
-            <button
-              onClick={() => setCalculatorMode('studio')}
-              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'studio'
-                  ? 'bg-white text-indigo-700 shadow-sm border border-slate-200/60'
-                  : 'text-slate-600 hover:text-slate-900'
-                }`}
-            >
-              <Globe size={14} className="text-indigo-600" />
-              <span>SANDY DIGITAL STUDIO (Software & Web)</span>
-            </button>
-            <button
-              onClick={() => setCalculatorMode('hub')}
-              className={`px-4 sm:px-6 py-2.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'hub'
-                  ? 'bg-white text-purple-700 shadow-sm border border-slate-200/60'
-                  : 'text-slate-600 hover:text-slate-900'
-                }`}
-            >
-              <FileText size={14} className="text-purple-600" />
-              <span>SARA DIGITAL HUB (Citizen Services)</span>
-            </button>
+            {/* Mode Switcher */}
+            <div className="inline-flex flex-wrap justify-center p-1 rounded-2xl bg-[var(--sdh-surface-muted)] border border-[var(--sdh-border)] mt-2 shadow-xs">
+              <button
+                type="button"
+                onClick={() => setCalculatorMode('studio')}
+                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'studio'
+                    ? 'bg-[#7C3AED] text-white shadow-sm'
+                    : 'text-[var(--sdh-text-secondary)] hover:text-[var(--sdh-text)]'
+                  }`}
+              >
+                <Globe size={14} />
+                <span>Software &amp; Web Builds</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCalculatorMode('hub')}
+                className={`px-4 sm:px-5 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ${calculatorMode === 'hub'
+                    ? 'bg-[#7C3AED] text-white shadow-sm'
+                    : 'text-[var(--sdh-text-secondary)] hover:text-[var(--sdh-text)]'
+                  }`}
+              >
+                <FileText size={14} />
+                <span>Digital Services</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] shadow-[0_28px_60px_-24px_rgba(91,33,182,0.5)]">
+              <Image
+                src="/hero-dashboard.png"
+                alt="Interactive estimator dashboard preview"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 480px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090810]/85 via-transparent to-transparent" />
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-white">
+                <span className="font-bold">Live Cost Estimation</span>
+                <span className="sdh-mono rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-200">
+                  Instant
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -278,25 +303,25 @@ export default function CalculatorPage() {
                         key={key}
                         onClick={() => setProjectType(key)}
                         className={`p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${isSelected
-                            ? 'bg-indigo-50/70 border-indigo-600 ring-1 ring-indigo-600'
-                            : 'bg-white border-gray-200 hover:border-gray-300'
+                            ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]'
+                            : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)] hover:border-[#8B5CF6]/60'
                           }`}
                       >
                         <div>
-                          <div className="flex items-center justify-between">
+                          <div className="flex items-center justify-between gap-2">
                             <div className="flex items-center gap-2">
-                              <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-600'}`}>
+                              <div className={`p-1.5 rounded-lg ${isSelected ? 'bg-[#7C3AED] text-white' : 'bg-[var(--sdh-surface-muted)] text-[var(--sdh-text-secondary)]'}`}>
                                 <Icon size={14} />
                               </div>
-                              <span className="text-xs font-bold text-gray-900">{item.name}</span>
+                              <span className="text-xs font-bold text-[var(--sdh-text)]">{item.name}</span>
                             </div>
-                            <CheckCircle2 size={16} className={isSelected ? 'text-indigo-600' : 'text-gray-300'} />
+                            <CheckCircle2 size={16} className={isSelected ? 'text-[var(--sdh-accent-text)] shrink-0' : 'text-[var(--sdh-text-muted)] shrink-0'} />
                           </div>
-                          <p className="text-[11px] text-gray-500 font-medium mt-2 leading-relaxed">{item.desc}</p>
+                          <p className="text-xs text-[var(--sdh-text-secondary)] font-medium mt-2 leading-relaxed">{item.desc}</p>
                         </div>
-                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-gray-100">
-                          <span className="text-[10px] font-bold text-gray-400">Est. {item.timelineWeeks} Week(s)</span>
-                          <span className="text-xs font-black text-indigo-700">₹{item.base.toLocaleString('en-IN')}</span>
+                        <div className="flex items-center justify-between mt-3 pt-2 border-t border-[var(--sdh-border)]">
+                          <span className="text-[11px] font-bold text-[var(--sdh-text-muted)]">Est. {item.timelineWeeks} Week(s)</span>
+                          <span className="text-xs font-black text-[var(--sdh-accent-text)]">₹{item.base.toLocaleString('en-IN')}</span>
                         </div>
                       </div>
                     );
@@ -341,18 +366,18 @@ export default function CalculatorPage() {
                         key={addon.id}
                         onClick={() => toggleStudioAddon(addon.id)}
                         className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${isSelected
-                            ? 'bg-indigo-50/70 border-indigo-600'
-                            : 'bg-white border-gray-200 hover:border-gray-300'
+                            ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60'
+                            : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)] hover:border-[#8B5CF6]/60'
                           }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-indigo-600' : 'text-gray-300'}`} />
+                          <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-[var(--sdh-accent-text)]' : 'text-[var(--sdh-text-muted)]'}`} />
                           <div>
-                            <span className="text-xs font-bold text-gray-900 block">{addon.name}</span>
-                            <span className="text-[11px] text-gray-500 line-clamp-1">{addon.desc}</span>
+                            <span className="text-xs font-bold text-[var(--sdh-text)] block">{addon.name}</span>
+                            <span className="text-[11px] text-[var(--sdh-text-secondary)] line-clamp-1">{addon.desc}</span>
                           </div>
                         </div>
-                        <span className="text-xs font-bold text-gray-700 shrink-0">+₹{addon.price}</span>
+                        <span className="text-xs font-bold text-[var(--sdh-accent-text)] shrink-0">+₹{addon.price}</span>
                       </div>
                     );
                   })}
@@ -367,23 +392,25 @@ export default function CalculatorPage() {
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
+                    type="button"
                     onClick={() => setTimeline('normal')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'normal' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'normal' ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60' : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)]'
                       }`}
                   >
-                    <div className="text-xs font-bold text-gray-900">Standard Delivery</div>
-                    <div className="text-[11px] text-gray-500 mt-1">Normal agile sprint cycles (No surge)</div>
+                    <div className="text-xs font-bold text-[var(--sdh-text)]">Standard Delivery</div>
+                    <div className="text-[11px] text-[var(--sdh-text-secondary)] mt-1">Normal agile sprint cycles (No surge)</div>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setTimeline('express')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'express' ? 'bg-indigo-50 border-indigo-600' : 'bg-white border-gray-200'
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${timeline === 'express' ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60' : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)]'
                       }`}
                   >
-                    <div className="text-xs font-bold text-gray-900 flex items-center gap-1.5">
+                    <div className="text-xs font-bold text-[var(--sdh-text)] flex items-center gap-1.5">
                       <Zap size={13} className="text-amber-500" />
                       Priority Fast-Track Delivery
                     </div>
-                    <div className="text-[11px] text-indigo-700 font-semibold mt-1">+₹2,500 Dedicated sprint focus</div>
+                    <div className="text-[11px] text-[var(--sdh-accent-text)] font-semibold mt-1">+₹2,500 Dedicated sprint focus</div>
                   </button>
                 </div>
               </div>
@@ -463,16 +490,14 @@ export default function CalculatorPage() {
                   </Button>
 
                   <a
-                    href={`https://wa.me/918756454282?text=Hello%20Sandy%20Digital%20Studio,%20I%20calculated%20an%20estimate%20of%20₹${calculateStudioSubtotal()}%20for%20a%20${encodeURIComponent(STUDIO_PACKAGES[projectType].name)}.%20Please%20guide%20me.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Studio Estimate: ${STUDIO_PACKAGES[projectType].name}`)}&body=${encodeURIComponent(`Hello Sandy Digital Hub, I calculated an estimate of ₹${calculateStudioSubtotal()} for a ${STUDIO_PACKAGES[projectType].name}. Please guide me.`)}`}
                     className="block"
                   >
                     <Button
                       variant="outline"
-                      className="w-full border-slate-700 text-slate-200 hover:bg-slate-800 rounded-xl text-xs font-bold h-10 cursor-pointer"
+                      className="w-full bg-slate-800/90 border border-slate-600 text-white hover:bg-slate-700 hover:text-white rounded-xl text-xs font-bold h-10 cursor-pointer"
                     >
-                      Discuss on WhatsApp (+91 8756454282)
+                      Email Us (helpsandydigitalhub@gmail.com)
                     </Button>
                   </a>
                 </div>
@@ -506,18 +531,18 @@ export default function CalculatorPage() {
                         key={sId}
                         onClick={() => toggleHubService(sId)}
                         className={`p-4 rounded-xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${isSelected
-                            ? 'bg-purple-50/70 border-purple-600'
-                            : 'bg-white border-gray-200 hover:border-gray-300'
+                            ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60'
+                            : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)] hover:border-[#8B5CF6]/60'
                           }`}
                       >
                         <div className="flex items-start gap-2.5">
-                          <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-purple-600' : 'text-gray-300'}`} />
+                          <CheckCircle2 size={16} className={`shrink-0 mt-0.5 ${isSelected ? 'text-[var(--sdh-accent-text)]' : 'text-[var(--sdh-text-muted)]'}`} />
                           <div>
-                            <span className="text-xs font-bold text-gray-900 block">{item.title}</span>
-                            <span className="text-[11px] text-gray-500 mt-0.5">{item.desc}</span>
+                            <span className="text-xs font-bold text-[var(--sdh-text)] block">{item.title}</span>
+                            <span className="text-[11px] text-[var(--sdh-text-secondary)] mt-0.5">{item.desc}</span>
                           </div>
                         </div>
-                        <span className="text-xs font-black text-purple-700 shrink-0">₹{item.price}</span>
+                        <span className="text-xs font-black text-[var(--sdh-accent-text)] shrink-0">₹{item.price}</span>
                       </div>
                     );
                   })}
@@ -529,20 +554,22 @@ export default function CalculatorPage() {
                 <h2 className="text-sm sm:text-base font-black text-gray-900">Document Delivery & Fulfillment</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <button
+                    type="button"
                     onClick={() => setDeliveryOption('digital')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'digital' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'digital' ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60' : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)]'
                       }`}
                   >
-                    <div className="text-xs font-bold text-gray-900">Digital / Partner Center Pickup</div>
-                    <div className="text-[11px] text-gray-500 mt-1">Download PDF online or pick at nearest partner center (Free)</div>
+                    <div className="text-xs font-bold text-[var(--sdh-text)]">Digital / Partner Center Pickup</div>
+                    <div className="text-[11px] text-[var(--sdh-text-secondary)] mt-1">Download PDF online or pick at nearest partner center (Free)</div>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setDeliveryOption('home_delivery')}
-                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'home_delivery' ? 'bg-purple-50 border-purple-600' : 'bg-white border-gray-200'
+                    className={`p-4 rounded-xl border text-left cursor-pointer transition-all ${deliveryOption === 'home_delivery' ? 'bg-[var(--sdh-primary-soft)] border-[#8B5CF6] ring-1 ring-[#8B5CF6]/60' : 'bg-[var(--sdh-surface)] border-[var(--sdh-border)]'
                       }`}
                   >
-                    <div className="text-xs font-bold text-gray-900">Doorstep Laminated Delivery</div>
-                    <div className="text-[11px] text-purple-700 font-semibold mt-1">Physical laminated print delivery in Fatehpur (+₹100)</div>
+                    <div className="text-xs font-bold text-[var(--sdh-text)]">Doorstep Laminated Delivery</div>
+                    <div className="text-[11px] text-[var(--sdh-accent-text)] font-semibold mt-1">Physical laminated print delivery in Kanpur (+₹100)</div>
                   </button>
                 </div>
               </div>
@@ -721,13 +748,11 @@ export default function CalculatorPage() {
                     {copied ? 'Copied Summary' : 'Copy Quote Details'}
                   </button>
                   <a
-                    href={`https://wa.me/918756454282?text=Hello%20Sandy%20Digital%20Studio,%20I%20saved%20Quotation%20${savedQuote.quoteNumber}%20for%20₹${savedQuote.estimatedTotal}.%20Let's%20discuss%20the%20scope.`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={`mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Quotation ${savedQuote.quoteNumber}`)}&body=${encodeURIComponent(`Hello Sandy Digital Studio, I saved Quotation ${savedQuote.quoteNumber} for ₹${savedQuote.estimatedTotal}. Let's discuss the scope.`)}`}
                     className="flex-1"
                   >
                     <button className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer transition-colors flex items-center justify-center gap-1.5">
-                      <Share2 size={14} /> Send on WhatsApp
+                      <Share2 size={14} /> Send via Email
                     </button>
                   </a>
                 </div>

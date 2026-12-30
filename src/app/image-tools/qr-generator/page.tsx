@@ -11,7 +11,7 @@ export default function QrGeneratorPage() {
 
   // Custom inputs
   const [urlInput, setUrlInput] = useState("https://sandydigitalhub.com");
-  const [upiVpa, setUpiVpa] = useState("8756454282@upi");
+  const [upiVpa, setUpiVpa] = useState("");
   const [upiName, setUpiName] = useState("Sandy Digital Hub");
   const [upiAmount, setUpiAmount] = useState("");
   const [wifiSsid, setWifiSsid] = useState("");
@@ -127,7 +127,7 @@ export default function QrGeneratorPage() {
                     type="text"
                     value={upiVpa}
                     onChange={(e) => setUpiVpa(e.target.value)}
-                    placeholder="e.g. 8756454282@upi"
+                    placeholder="e.g. yourname@upi"
                     className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-gray-800 text-sm focus:outline-none focus:border-purple-500"
                   />
                 </div>

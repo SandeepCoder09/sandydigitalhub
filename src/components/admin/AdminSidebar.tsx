@@ -1,32 +1,34 @@
 'use client';
 
-import { useState, useEffect } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSession } from "next-auth/react";
+import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import {
-  LayoutDashboard,
-  ShoppingBag,
-  Wrench,
-  Users,
-  MessageSquare,
-  User,
-  FolderCheck,
-  ShieldAlert,
-  BarChart3,
   AlertOctagon,
+  BarChart3,
+  Bell,
+  Binary,
+  BrainCircuit,
+  Building2,
+  Code2,
+  FolderCheck,
+  LayoutDashboard,
+  Megaphone,
+  Menu,
+  MessageSquare,
   PanelLeftClose,
   PanelLeftOpen,
-  Menu,
+  ShieldAlert,
+  ShoppingBag,
+  User,
+  Users,
+  Wrench,
   X,
-  ShieldCheck,
-  Building2,
-  Megaphone,
-  Bell,
-  BrainCircuit,
-  type LucideIcon
-} from "lucide-react";
-import { AdminNotificationCenter } from "./AdminNotificationCenter";
+  type LucideIcon,
+} from 'lucide-react';
+import { AdminNotificationCenter } from './AdminNotificationCenter';
 
 interface NavItem {
   href: string;
@@ -34,6 +36,7 @@ interface NavItem {
   icon: LucideIcon;
   exact?: boolean;
   badge?: number;
+  external?: boolean;
 }
 
 interface NavGroup {
@@ -50,12 +53,10 @@ export function AdminSidebar() {
 
   useEffect(() => {
     if (!session?.user || session.user.role !== 'ADMIN') return;
-
-    let intervalId: NodeJS.Timeout | null = null;
+    let intervalId: ReturnType<typeof setInterval> | null = null;
 
     const fetchChatAlerts = async () => {
       if (document.hidden) return;
-
       try {
         const res = await fetch('/api/admin/chat');
         if (res.ok) {
@@ -69,9 +70,8 @@ export function AdminSidebar() {
       }
     };
 
-    fetchChatAlerts();
-    intervalId = setInterval(fetchChatAlerts, 15000);
-
+    void fetchChatAlerts();
+    intervalId = setInterval(() => void fetchChatAlerts(), 15000);
     return () => {
       if (intervalId) clearInterval(intervalId);
     };
@@ -79,108 +79,119 @@ export function AdminSidebar() {
 
   const navGroups: NavGroup[] = [
     {
-      title: "OVERVIEW",
+      title: 'COMMAND',
       items: [
-        { href: '/admin', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+        { href: '/admin', label: 'Overview', icon: LayoutDashboard, exact: true },
         { href: '/admin/mind-arena', label: 'Mind Arena & Hub', icon: BrainCircuit },
         { href: '/admin/analytics', label: 'Visitor Analytics', icon: BarChart3 },
-      ]
+      ],
     },
     {
-      title: "OPERATIONS",
+      title: 'OPERATIONS',
       items: [
+        { href: '/admin/orders', label: 'Orders', icon: ShoppingBag },
         { href: '/admin/partners', label: 'Partner Centers', icon: Building2 },
-        { href: '/admin/orders', label: 'Manage Orders', icon: ShoppingBag },
+        { href: '/admin/services', label: 'Services', icon: Wrench },
         { href: '/admin/uploads', label: 'User Uploads', icon: FolderCheck },
-        { href: '/admin/services', label: 'Manage Services', icon: Wrench },
         { href: '/admin/chat', label: 'Live Support Chat', icon: MessageSquare, badge: chatAlertCount },
-      ]
+      ],
     },
     {
-      title: "PEOPLE",
+      title: 'PEOPLE & COMMS',
       items: [
-        { href: '/admin/users', label: 'Manage Users', icon: Users },
-      ]
-    },
-    {
-      title: "SYSTEM & CONTROL",
-      items: [
+        { href: '/admin/users', label: 'Users', icon: Users },
         { href: '/admin/announcements', label: 'Announcements', icon: Megaphone },
-        { href: '/admin/notifications', label: 'Notification Center', icon: Bell },
-        { href: '/admin/site-control', label: 'Site & Page Control', icon: ShieldAlert },
-        { href: '/admin/security-logs', label: 'Security Audit Logs', icon: AlertOctagon },
-        { href: '/account', label: 'My Admin Account', icon: User },
-      ]
-    }
+        { href: '/admin/notifications', label: 'Notifications', icon: Bell },
+      ],
+    },
+    {
+      title: 'SYSTEM',
+      items: [
+        { href: '/admin/site-control', label: 'Site Control', icon: ShieldAlert },
+        { href: '/admin/security-logs', label: 'Security Logs', icon: AlertOctagon },
+        { href: '/account', label: 'Admin Account', icon: User },
+      ],
+    },
+    {
+      title: 'LIVE APPS',
+      items: [
+        { href: '/portfolio', label: 'Portfolio', icon: Code2, external: true },
+        { href: '/binary-language-hub', label: 'Binary Hub', icon: Binary, external: true },
+      ],
+    },
   ];
+
+  const isActive = (item: NavItem) =>
+    item.exact ? pathname === item.href : Boolean(pathname?.startsWith(item.href));
 
   return (
     <>
-      {/* Mobile Single Unified Navbar (< lg) */}
-      <div className="block lg:hidden sticky top-0 z-30 mb-2">
-        <div className="bg-[#111318] px-3.5 py-2.5 border-b border-[#2B3038] shadow-md flex items-center justify-between text-white">
-          {/* Brand Logo & Name */}
-          <Link href="/admin" className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 font-extrabold text-xs shrink-0">
-              <ShieldCheck size={18} />
-            </div>
-            <div className="min-w-0">
-              <div className="text-xs font-black tracking-tight truncate">Sandy Digital Hub</div>
-              <div className="text-[9px] font-bold text-violet-400 uppercase tracking-widest">Admin Console</div>
+      {/* Unified Mobile Header (< lg) */}
+      <div className="sticky top-0 z-30 block lg:hidden">
+        <div className="flex items-center justify-between border-b border-white/10 bg-[#111019] px-3.5 py-2.5 text-white shadow-lg">
+          <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#090810] ring-1 ring-[#8B5CF6]/55">
+              <Image src="/wolf-logo-icon.png" alt="Sandy Digital Hub wolf logo" width={32} height={32} className="h-full w-full object-cover" />
+            </span>
+            <div className="min-w-0 leading-tight">
+              <div className="truncate sdh-display text-xs font-extrabold tracking-wide text-white">
+                SANDY DIGITAL HUB
+              </div>
+              <div className="sdh-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#A78BFA]">
+                Command Center
+              </div>
             </div>
           </Link>
 
-          {/* Quick Actions & Menu Toggle */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex shrink-0 items-center gap-2">
             <AdminNotificationCenter />
-
             <Link
               href="/account"
-              className="w-7 h-7 rounded-xl bg-violet-600 text-white font-extrabold text-xs flex items-center justify-center shadow-xs"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7C3AED] text-xs font-bold text-white"
               title="Admin Profile"
             >
               {session?.user?.name ? session.user.name.charAt(0).toUpperCase() : 'A'}
             </Link>
-
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-xl bg-[#181B21] border border-[#2B3038] text-gray-300 hover:text-white transition-colors cursor-pointer"
-              aria-label="Toggle navigation menu"
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              aria-label="Toggle admin menu"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-[#181624] text-[#D8D3E4] hover:text-white"
             >
-              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
+              {mobileMenuOpen ? <X size={17} /> : <Menu size={17} />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Slide-down Menu */}
         {mobileMenuOpen && (
-          <div className="bg-[#111318] border-b border-[#2B3038] p-4 space-y-4 shadow-2xl animate-in slide-in-from-top-2 duration-200 max-h-[80vh] overflow-y-auto">
+          <div className="max-h-[80vh] space-y-4 overflow-y-auto border-b border-white/10 bg-[#111019] p-4 shadow-2xl">
             {navGroups.map((group) => (
               <div key={group.title} className="space-y-1">
-                <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider px-2 py-1">
+                <p className="px-2 py-1 sdh-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#777181]">
                   {group.title}
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                </p>
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {group.items.map((item) => {
                     const Icon = item.icon;
-                    const isActive = item.exact ? pathname === item.href : pathname?.startsWith(item.href);
-
+                    const active = !item.external && isActive(item);
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
+                        target={item.external ? '_blank' : undefined}
                         onClick={() => setMobileMenuOpen(false)}
-                        className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${isActive
-                          ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40 font-bold'
-                          : 'text-gray-400 hover:text-white hover:bg-[#181B21]'
-                          }`}
+                        className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-all ${
+                          active
+                            ? 'border border-[#8B5CF6]/45 bg-[#8B5CF6]/18 text-white'
+                            : 'text-[#B8B2C4] hover:bg-[#1a1728] hover:text-white'
+                        }`}
                       >
-                        <div className="flex items-center gap-2.5">
-                          <Icon size={15} className={isActive ? 'text-violet-400' : 'text-gray-400'} />
-                          <span>{item.label}</span>
-                        </div>
+                        <span className="flex items-center gap-2.5">
+                          <Icon size={15} className={active ? 'text-[#A78BFA]' : 'text-[#777181]'} />
+                          {item.label}
+                        </span>
                         {item.badge && item.badge > 0 ? (
-                          <span className="px-2 py-0.5 rounded-full bg-red-500 text-white text-[10px] font-black animate-pulse">
+                          <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
                             {item.badge}
                           </span>
                         ) : null}
@@ -194,117 +205,110 @@ export function AdminSidebar() {
         )}
       </div>
 
-      {/* Desktop Vertical Graphite Sidebar (>= lg) */}
+      {/* Desktop Collapsible Graphite Sidebar */}
       <aside
-        className={`hidden lg:flex flex-col bg-[#111318] border-r border-[#2B3038] min-h-screen text-slate-300 transition-all duration-300 shrink-0 sticky top-0 h-screen z-30 ${isCollapsed ? 'w-20 p-3' : 'w-[260px] p-5'
-          }`}
+        className={`sticky top-0 z-30 hidden h-screen shrink-0 flex-col border-r border-white/10 bg-[#111019] text-[#D8D3E4] transition-all duration-300 lg:flex ${
+          isCollapsed ? 'w-[76px] p-3' : 'w-[264px] p-4'
+        }`}
       >
-        {/* Sidebar Header */}
-        <div className="flex items-center justify-between pb-5 mb-5 border-b border-[#2B3038]/80">
+        <div className="mb-5 flex items-center justify-between border-b border-white/10 pb-4">
           {!isCollapsed && (
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 flex items-center justify-center text-white shadow-md shrink-0">
-                <ShieldCheck size={20} />
+            <Link href="/admin" className="flex min-w-0 items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#090810] ring-1 ring-[#8B5CF6]/55">
+                <Image src="/wolf-logo-icon.png" alt="Sandy Digital Hub wolf logo" width={36} height={36} className="h-full w-full object-cover" />
+              </span>
+              <div className="min-w-0 leading-tight">
+                <h2 className="truncate sdh-display text-xs font-extrabold tracking-wide text-white">
+                  SANDY DIGITAL HUB
+                </h2>
+                <span className="sdh-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#A78BFA]">
+                  Control Center
+                </span>
               </div>
-              <div className="min-w-0">
-                <h2 className="text-sm font-black text-white tracking-tight truncate">Sandy Digital Hub</h2>
-                <div className="text-[10px] font-bold text-violet-400 uppercase tracking-widest">Admin Console</div>
-              </div>
-            </div>
+            </Link>
           )}
-
-          {isCollapsed && (
-            <div className="w-9 h-9 rounded-xl bg-violet-600/20 border border-violet-500/30 flex items-center justify-center text-violet-400 mx-auto">
-              <ShieldCheck size={20} />
-            </div>
-          )}
-
           <button
-            onClick={() => setIsCollapsed(!isCollapsed)}
-            className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#181B21] transition-colors cursor-pointer ml-auto"
-            title={isCollapsed ? "Expand Sidebar Menu" : "Collapse Sidebar Menu"}
+            type="button"
+            onClick={() => setIsCollapsed((v) => !v)}
+            title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            className={`flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-[#9B93AC] transition-colors hover:bg-white/8 hover:text-white ${
+              isCollapsed ? 'mx-auto' : 'ml-auto'
+            }`}
           >
-            {isCollapsed ? <PanelLeftOpen size={18} className="text-violet-400" /> : <PanelLeftClose size={18} />}
+            {isCollapsed ? <PanelLeftOpen size={17} className="text-[#A78BFA]" /> : <PanelLeftClose size={17} />}
           </button>
         </div>
 
-        {/* Navigation Groups */}
-        <nav className="flex-1 overflow-y-auto space-y-6 no-scrollbar pr-1">
+        <nav className="no-scrollbar flex-1 space-y-5 overflow-y-auto pr-0.5" aria-label="Admin sidebar navigation">
           {navGroups.map((group) => (
             <div key={group.title} className="space-y-1">
               {!isCollapsed && (
-                <div className="text-[10px] font-black text-gray-500 uppercase tracking-widest px-3 py-1">
+                <div className="px-3 py-1 sdh-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#6e677e]">
                   {group.title}
                 </div>
               )}
-
-              <div className="space-y-1">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.exact ? pathname === item.href : pathname?.startsWith(item.href);
-
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      title={isCollapsed ? item.label : undefined}
-                      className={`group relative flex items-center ${isCollapsed ? 'justify-center p-3' : 'justify-between px-3.5 py-2.5'
-                        } rounded-xl text-xs font-semibold transition-all ${isActive
-                          ? 'bg-violet-600/15 text-violet-200 font-extrabold border border-violet-500/30 shadow-xs'
-                          : 'text-gray-400 hover:text-slate-100 hover:bg-[#181B21]'
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const active = !item.external && isActive(item);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    target={item.external ? '_blank' : undefined}
+                    title={isCollapsed ? item.label : undefined}
+                    className={`group relative flex items-center rounded-xl text-xs font-semibold transition-all ${
+                      isCollapsed ? 'justify-center p-2.5' : 'justify-between px-3 py-2.5'
+                    } ${
+                      active
+                        ? 'border border-[#8B5CF6]/45 bg-[#8B5CF6]/18 text-white shadow-[0_0_24px_-12px_rgba(139,92,246,0.75)]'
+                        : 'border border-transparent text-[#A8A1B8] hover:bg-white/6 hover:text-white'
+                    }`}
+                  >
+                    {active && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full bg-[#A78BFA]"
+                      />
+                    )}
+                    <span className="flex min-w-0 items-center gap-3">
+                      <Icon
+                        size={17}
+                        className={`shrink-0 ${
+                          active ? 'text-[#C4B5FD]' : 'text-[#7f7791] group-hover:text-[#D8D3E4]'
                         }`}
-                    >
-                      {/* Active Indicator Bar */}
-                      {isActive && (
-                        <div className="absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#7C3AED]" />
-                      )}
-
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Icon
-                          size={18}
-                          className={`shrink-0 transition-colors ${isActive ? 'text-violet-400' : 'text-gray-400 group-hover:text-slate-200'
-                            }`}
-                        />
-                        {!isCollapsed && <span className="truncate">{item.label}</span>}
-                      </div>
-
-                      {!isCollapsed && item.badge && item.badge > 0 ? (
-                        <span className="px-2 py-0.5 rounded-full bg-red-500 text-white font-black text-[10px] animate-pulse">
-                          🚨 {item.badge}
-                        </span>
-                      ) : null}
-
-                      {isCollapsed && item.badge && item.badge > 0 ? (
-                        <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse ring-2 ring-[#111318]" />
-                      ) : null}
-                    </Link>
-                  );
-                })}
-              </div>
+                      />
+                      {!isCollapsed && <span className="truncate">{item.label}</span>}
+                    </span>
+                    {!isCollapsed && item.badge && item.badge > 0 ? (
+                      <span className="rounded-full bg-rose-500 px-2 py-0.5 text-[10px] font-bold text-white">
+                        {item.badge}
+                      </span>
+                    ) : null}
+                  </Link>
+                );
+              })}
             </div>
           ))}
         </nav>
 
-        {/* Footer Admin User Card */}
-        <div className="pt-4 mt-auto border-t border-[#2B3038]/80">
-          {!isCollapsed ? (
-            <div className="flex items-center gap-3 p-2 rounded-xl bg-[#181B21] border border-[#2B3038]">
-              <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
-                {session?.user?.name ? session.user.name.charAt(0).toUpperCase() : 'A'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-extrabold text-white truncate">{session?.user?.name || 'Admin'}</div>
-                <div className="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping inline-block" />
-                  <span>Online System Admin</span>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="w-8 h-8 rounded-lg bg-violet-600 text-white flex items-center justify-center font-bold text-xs mx-auto" title={session?.user?.name || 'Admin'}>
+        <div className="mt-4 border-t border-white/10 pt-3">
+          <div className={`flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#181624] p-2 ${isCollapsed ? 'justify-center' : ''}`}>
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#7C3AED] text-xs font-bold text-white">
               {session?.user?.name ? session.user.name.charAt(0).toUpperCase() : 'A'}
-            </div>
-          )}
+            </span>
+            {!isCollapsed && (
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-bold text-white">
+                  {session?.user?.name || 'Admin'}
+                </p>
+                <p className="flex items-center gap-1.5 text-[10px] font-medium text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  Online
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </aside>
     </>

@@ -1,133 +1,205 @@
-import type { Metadata } from 'next';
-import Link from 'next/link';
-import { Check, ArrowRight, Sparkles, Globe, ShieldCheck, Zap, Calculator } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { DEFAULT_STUDIO_PACKAGES, DEFAULT_STUDIO_ADDONS } from '@/lib/pricingData';
-import { ECOSYSTEM_CONFIG } from '@/config/ecosystem';
+import type { Metadata } from "next";
+import Image from "next/image";
+import { ArrowRight, Check, ShieldCheck, Sparkles, Zap } from "lucide-react";
+import { PerspectiveGrid } from "@/components/sdh/PerspectiveGrid";
+import { ActionLink, SdhBadge, SectionHeading } from "@/components/sdh/PlatformUI";
 
 export const metadata: Metadata = {
-  title: 'Development Packages & Pricing | SANDY DIGITAL STUDIO',
-  description: 'Transparent fixed packages and custom quotation estimates for web development, fullstack apps, and mobile engineering.',
+  title: "Pricing & Access",
+  description:
+    "Free core platform access for everyone, with optional account extras and custom engineering services.",
 };
+
+const TIERS = [
+  {
+    name: "Free Core",
+    price: "₹0",
+    cadence: "Always free",
+    highlight: false,
+    description:
+      "Open to everyone on the internet — play, learn, convert, and explore with no credit card.",
+    features: [
+      "All 6 Mind Arena cognitive games",
+      "Full Binary Language Hub (13 lessons + 77 quiz questions)",
+      "All 12 browser-based utility tools",
+      "Sandy Coder Portfolio & project archive",
+      "Learning paths & developer articles",
+    ],
+    cta: { label: "Start Exploring", href: "/mind-arena" },
+  },
+  {
+    name: "Member Account",
+    price: "₹0",
+    cadence: "Free signup",
+    highlight: true,
+    description:
+      "Create a free account to unlock your personal dashboard, saved requests, and future synced game stats.",
+    features: [
+      "Everything in Free Core",
+      "Personal Dashboard workspace",
+      "Notifications & announcements",
+      "Legacy service request tracking",
+      "Account security controls",
+      "Ready for future synced leaderboards",
+    ],
+    cta: { label: "Create Free Account", href: "/signup" },
+  },
+  {
+    name: "Custom Studio / Pro",
+    price: "Custom",
+    cadence: "Per project",
+    highlight: false,
+    description:
+      "Need a custom web application, UI/UX redesign, or dedicated digital build? Request an honest project quote.",
+    features: [
+      "Full-stack Next.js & React development",
+      "Custom UI/UX design systems",
+      "Responsive & accessible engineering",
+      "Transparent scope & timeline",
+      "Direct communication with Sandeep",
+    ],
+    cta: { label: "Start a Conversation", href: "/contact" },
+  },
+];
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-gray-50/60 pb-16 sm:pb-24">
-      {/* Header Banner */}
-      <section className="bg-slate-900 text-white pt-10 sm:pt-16 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 border-b border-slate-800">
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-indigo-950 border border-indigo-800 text-indigo-300 text-xs font-bold uppercase tracking-wider">
-            <Globe size={13} /> {ECOSYSTEM_CONFIG.divisions.sandyStudio.name}
-          </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight">
-            Transparent <span className="text-indigo-400">Engineering Packages</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-xl mx-auto">
-            Fixed-price development packages with source code ownership, SSL, responsive layout, and post-launch support.
-          </p>
-
-          <div className="pt-2 flex justify-center">
-            <Link href="/calculator">
-              <Button className="bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-xs h-10 px-5 rounded-xl flex items-center gap-1.5 cursor-pointer">
-                <Calculator size={14} /> Open Custom Project Calculator →
-              </Button>
-            </Link>
+    <div className="w-full">
+      <section className="relative overflow-hidden border-b border-[var(--sdh-border)] bg-[var(--sdh-bg)] py-14 sm:py-20">
+        <PerspectiveGrid />
+        <div className="relative mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <SectionHeading
+            as="h1"
+            align="center"
+            eyebrow="Open Access Model"
+            title="Free core."
+            accent="Optional upgrades."
+            description="No pay-to-win walls inside Mind Arena and no hidden fees for Binary Language Hub or browser tools."
+          />
+          <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] shadow-[0_28px_60px_-24px_rgba(91,33,182,0.5)]">
+            <div className="relative aspect-[21/7] w-full">
+              <Image
+                src="/hero-dashboard.png"
+                alt="SANDY DIGITAL HUB platform overview"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#090810]/85 via-[#090810]/20 to-transparent" />
+              <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2 text-xs text-white">
+                <span className="font-bold">Play · Learn · Build — Free Core Included</span>
+                <span className="sdh-mono rounded-full border border-emerald-400/40 bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold uppercase text-emerald-200">
+                  ₹0 Forever Core
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Packages Grid */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-          {DEFAULT_STUDIO_PACKAGES.map((pkg) => (
-            <div
-              key={pkg.id}
-              className={`rounded-3xl p-6 flex flex-col justify-between transition-all ${pkg.popular
-                ? 'bg-slate-900 text-white border-2 border-indigo-500 shadow-xl shadow-indigo-950/40 relative'
-                : 'bg-white text-slate-900 border border-gray-200 shadow-xs hover:shadow-md'
+      <section className="border-b border-[var(--sdh-border)] bg-[var(--sdh-bg-soft)] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {TIERS.map((tier) => (
+              <div
+                key={tier.name}
+                className={`flex flex-col justify-between gap-8 rounded-3xl border p-7 sm:p-8 ${
+                  tier.highlight
+                    ? "border-[#8B5CF6] bg-[#111019] text-white shadow-[0_32px_68px_-28px_rgba(91,33,182,0.6)]"
+                    : "border-[var(--sdh-border)] bg-[var(--sdh-surface)] text-[var(--sdh-text)] shadow-[var(--sdh-shadow-sm)]"
                 }`}
-            >
-              {pkg.popular && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider px-3 py-0.5 rounded-full shadow-sm">
-                  Recommended
-                </span>
-              )}
-
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-base font-black">{pkg.name}</h3>
-                  <p className={`text-xs mt-1 font-medium leading-relaxed ${pkg.popular ? 'text-slate-400' : 'text-gray-500'}`}>
-                    {pkg.tagline}
-                  </p>
-                </div>
-
-                <div className={`p-4 rounded-2xl ${pkg.popular ? 'bg-slate-800' : 'bg-indigo-50'}`}>
-                  <div className="text-xs font-bold text-gray-400 uppercase">Starting at</div>
-                  <div className={`text-2xl sm:text-3xl font-black ${pkg.popular ? 'text-indigo-400' : 'text-indigo-700'}`}>
-                    ₹{pkg.basePrice.toLocaleString('en-IN')}
+              >
+                <div className="space-y-5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="sdh-display text-xl font-bold">
+                      {tier.name}
+                    </h2>
+                    {tier.highlight && (
+                      <SdhBadge tone="purple">
+                        <Sparkles size={11} /> Recommended
+                      </SdhBadge>
+                    )}
                   </div>
-                  <div className={`text-[10px] font-semibold ${pkg.popular ? 'text-slate-400' : 'text-indigo-900'}`}>
-                    Est. {pkg.timelineWeeks} Week{pkg.timelineWeeks !== 1 ? 's' : ''} Delivery
-                  </div>
-                </div>
-
-                <ul className="space-y-2 pt-2 text-xs font-medium">
-                  {pkg.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <Check size={14} className={`shrink-0 mt-0.5 ${pkg.popular ? 'text-indigo-400' : 'text-indigo-600'}`} />
-                      <span className={pkg.popular ? 'text-slate-300' : 'text-gray-700'}>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="pt-6 mt-6 border-t border-gray-100 dark:border-slate-800">
-                <Link href={`/calculator?package=${pkg.category.toLowerCase()}`}>
-                  <Button
-                    className={`w-full text-xs font-bold rounded-xl h-10 cursor-pointer ${pkg.popular
-                      ? 'bg-indigo-600 hover:bg-indigo-700 text-white'
-                      : 'bg-slate-900 hover:bg-slate-800 text-white'
+                  <div>
+                    <span className="sdh-display text-4xl font-extrabold">
+                      {tier.price}
+                    </span>
+                    <span
+                      className={`ml-2 text-xs font-semibold uppercase tracking-wider ${
+                        tier.highlight
+                          ? "text-[#A78BFA]"
+                          : "text-[var(--sdh-text-muted)]"
                       }`}
+                    >
+                      / {tier.cadence}
+                    </span>
+                  </div>
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      tier.highlight
+                        ? "text-[#C6BEDA]"
+                        : "text-[var(--sdh-text-secondary)]"
+                    }`}
                   >
-                    Customize Scope →
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Add-ons & Custom Modules */}
-        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-gray-200 shadow-xs space-y-6">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-black text-gray-900">Add-on Modules & Enhancements</h2>
-              <p className="text-xs text-gray-500 font-medium">Integrate additional features into any development tier.</p>
-            </div>
-            <Link href="/calculator">
-              <span className="text-xs font-bold text-indigo-700 hover:underline">Calculate Total with Addons →</span>
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {DEFAULT_STUDIO_ADDONS.map((addon) => (
-              <div key={addon.id} className="p-4 rounded-2xl bg-slate-50 border border-gray-200/80 space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-xs font-bold text-gray-900">{addon.name}</h3>
-                  <span className="text-xs font-black text-indigo-700">+₹{addon.price}</span>
+                    {tier.description}
+                  </p>
+                  <ul className="space-y-2.5 border-t border-current/10 pt-5 text-sm">
+                    {tier.features.map((feat) => (
+                      <li key={feat} className="flex items-start gap-2.5">
+                        <Check
+                          size={16}
+                          className={`mt-0.5 shrink-0 ${
+                            tier.highlight ? "text-[#A78BFA]" : "text-[#7C3AED]"
+                          }`}
+                        />
+                        <span
+                          className={
+                            tier.highlight
+                              ? "text-[#E4DEF2]"
+                              : "text-[var(--sdh-text-secondary)]"
+                          }
+                        >
+                          {feat}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="text-[11px] text-gray-500 font-medium leading-relaxed">{addon.description}</p>
+
+                <ActionLink
+                  href={tier.cta.href}
+                  variant={tier.highlight ? "light" : "primary"}
+                  className="w-full"
+                >
+                  {tier.cta.label} <ArrowRight size={15} />
+                </ActionLink>
               </div>
             ))}
           </div>
-        </div>
 
-        {/* Studio Disclaimer Notice */}
-        <div className="p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 text-xs text-indigo-900 leading-relaxed font-medium flex items-start gap-2">
-          <ShieldCheck size={16} className="text-indigo-600 shrink-0 mt-0.5" />
-          <span>{ECOSYSTEM_CONFIG.disclaimers.quoteNotice}</span>
+          <div className="flex flex-col items-start justify-between gap-4 rounded-3xl border border-[var(--sdh-border)] bg-[var(--sdh-surface)] p-6 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <ShieldCheck
+                size={22}
+                className="mt-0.5 shrink-0 text-[#7C3AED]"
+              />
+              <div>
+                <h3 className="sdh-display text-base font-bold text-[var(--sdh-text)]">
+                  Looking for utility service estimates?
+                </h3>
+                <p className="text-sm text-[var(--sdh-text-secondary)]">
+                  Our interactive project estimator and legacy utility service
+                  catalog remain available whenever you need them.
+                </p>
+              </div>
+            </div>
+            <ActionLink href="/calculator" variant="secondary" className="shrink-0">
+              <Zap size={14} /> Open Estimator
+            </ActionLink>
+          </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

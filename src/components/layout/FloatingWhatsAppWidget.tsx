@@ -6,8 +6,8 @@ import { MessageSquare, X } from 'lucide-react';
 export function FloatingWhatsAppWidget() {
   const [showTooltip, setShowTooltip] = useState(true);
 
-  const defaultMsg = encodeURIComponent("Hi Sandy Digital Hub! I have an inquiry regarding your digital services.");
-  const whatsappUrl = `https://wa.me/+918756454282?text=${defaultMsg}`;
+  const defaultSubject = encodeURIComponent("Inquiry — Sandy Digital Hub");
+  const contactUrl = `mailto:helpsandydigitalhub@gmail.com?subject=${defaultSubject}`;
 
   return (
     <div className="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-50 flex items-center gap-3">
@@ -29,13 +29,11 @@ export function FloatingWhatsAppWidget() {
 
       {/* Floating Button */}
       <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noreferrer"
-        className="relative group bg-green-500 hover:bg-green-600 text-white p-3.5 sm:p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
-        aria-label="Chat on WhatsApp"
+        href={contactUrl}
+        className="relative group bg-[#7C3AED] hover:bg-[#5B21B6] text-white p-3.5 sm:p-4 rounded-full shadow-2xl transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
+        aria-label="Email Sandy Digital Hub"
       >
-        <span className="absolute -inset-1 rounded-full bg-green-500 opacity-40 group-hover:opacity-70 animate-ping"></span>
+        <span className="absolute -inset-1 rounded-full bg-[#8B5CF6] opacity-40 group-hover:opacity-70 animate-ping"></span>
         <MessageSquare size={24} className="relative z-10 fill-current" />
       </a>
     </div>

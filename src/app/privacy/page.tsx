@@ -117,7 +117,7 @@ export default function PrivacyPage() {
               If you have questions about this Privacy Policy or wish to exercise your rights, please
               contact us at{" "}
               <Link href="/contact" className="text-[#7C3AED] hover:underline">our contact page</Link> or
-              email us at <span className="text-[#7C3AED]">info@sandydigitalhub.com</span>.
+              email us at <a href="mailto:helpsandydigitalhub@gmail.com" className="text-[#7C3AED] hover:underline">helpsandydigitalhub@gmail.com</a>.
             </p>
           </section>
         </div>

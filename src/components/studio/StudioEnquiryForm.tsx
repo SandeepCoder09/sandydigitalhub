@@ -87,8 +87,8 @@ Description: ${formData.description}`,
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs text-slate-400 space-y-1 text-left">
-              <div className="font-bold text-white">Direct WhatsApp Connect:</div>
-              <p>For urgent scope discussions, WhatsApp us directly at <strong>+91 8756454282</strong> with reference <strong>{refId}</strong>.</p>
+              <div className="font-bold text-white">Direct Email Connect:</div>
+              <p>For urgent scope discussions, email us directly at <strong>helpsandydigitalhub@gmail.com</strong> with reference <strong>{refId}</strong>.</p>
             </div>
 
             <Button

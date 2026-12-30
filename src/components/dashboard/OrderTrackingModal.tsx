@@ -73,11 +73,10 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
   const currentStep = getStepIndex(order.orderStatus);
   const isCancelled = order.orderStatus === 'CANCELLED';
 
-  const whatsappText = encodeURIComponent(
+  const supportEmailUrl = `mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Order ${brandedId} Tracking`)}&body=${encodeURIComponent(
     `Hello Sandy Digital Hub, I am tracking my order ${brandedId} for ${order.services?.map((s: any) => s.title).join(', ') || 'Services'
     }. Please update me on the live status.`
-  );
-  const whatsappUrl = `https://wa.me/+918756454282?text=${whatsappText}`;
+  )}`;
 
   return (
     <AnimatePresence>
@@ -294,7 +293,7 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
                 {order.orderStatus === 'COMPLETED'
                   ? 'Your requested service has been delivered! You can download your official document above or visit the Sandy Digital Hub center to collect your laminated printout.'
                   : order.orderStatus === 'AWAITING_CUSTOMER_VISIT'
-                    ? 'Please visit Sandy Digital Hub at GT Road, Near Bus Stand, Fatehpur with your original Aadhaar / document proofs for live verification and biometric authorization.'
+                    ? 'Please visit Sandy Digital Hub in Kanpur, Uttar Pradesh with your original Aadhaar / document proofs for live verification and biometric authorization.'
                     : order.orderStatus === 'PROCESSING'
                       ? 'Your application has been submitted to the government portal. Processing typically takes 24–72 working hours. You will receive an SMS update once ready.'
                       : 'Your request has been queued. Our operators are preparing your documentation for submission.'}
@@ -305,13 +304,11 @@ export function OrderTrackingModal({ order, isOpen, onClose }: OrderTrackingModa
           {/* Modal Footer Actions */}
           <div className="p-4 sm:p-5 bg-gray-50 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+              href={supportEmailUrl}
+              className="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white text-xs font-bold transition-all inline-flex items-center justify-center gap-2 shadow-sm cursor-pointer"
             >
               <MessageSquare size={14} />
-              <span>Ask Live Support via WhatsApp</span>
+              <span>Email Live Support</span>
             </a>
 
             <button

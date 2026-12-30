@@ -17,64 +17,76 @@ export const universeProjects: UniverseProject[] = [
     slug: 'mind-arena',
     name: 'Mind Arena',
     category: 'Interactive games',
-    description: 'Six playable browser challenges for reflexes, memory, speed, logic, and visual perception.',
+    description:
+      'Six playable browser challenges for reflexes, memory, speed, logic, and visual perception.',
     status: 'Live',
-    technologies: ['Next.js', 'TypeScript', 'React'],
+    technologies: ['Next.js', 'TypeScript', 'React', 'Three.js'],
     demoUrl: '/mind-arena',
     visual: 'arena',
   },
   {
-    slug: 'mohalla-app',
-    name: 'Mohalla App',
-    category: 'Community app',
-    description: 'A featured project in the creator’s collection. Public feature notes and a demo are not yet available.',
-    status: 'Details pending',
-    technologies: [],
-    visual: 'community',
-  },
-  {
-    slug: 'arthix-tracker',
-    name: 'Arthix Tracker',
-    category: 'Application',
-    description: 'A featured project in the creator’s collection. Public feature notes and a demo are not yet available.',
-    status: 'Details pending',
-    technologies: [],
-    visual: 'finance',
-  },
-  {
     slug: 'binary-language-hub',
     name: 'Binary Language Hub',
-    category: 'Learning project',
-    description: 'A featured project in the creator’s collection. Public feature notes and a demo are not yet available.',
-    status: 'Details pending',
-    technologies: [],
+    category: 'Learning platform',
+    description:
+      'Complete interactive binary translator, 13-module computing curriculum, terminal boot sequence, and 77-question quiz engine.',
+    status: 'Live',
+    technologies: ['Next.js', 'TypeScript', 'Canvas API', 'localStorage'],
+    demoUrl: '/binary-language-hub',
+    sourceUrl: 'https://github.com/SandeepCoder09/binarylanguagehub',
     visual: 'learning',
   },
   {
     slug: 'developer-portfolio',
-    name: 'Personal Developer Portfolio',
+    name: 'Sandy Coder Portfolio',
     category: 'Portfolio',
-    description: 'A personal showcase for selected development work and experiments.',
+    description:
+      'Personal developer portfolio showcasing UI/UX design, fullstack engineering, full-stack builds, and real project screenshots.',
     status: 'Live',
-    technologies: ['Web development'],
-    demoUrl: 'https://sandycoder.vercel.app',
+    technologies: ['Next.js', 'React', 'Tailwind CSS', 'TypeScript'],
+    demoUrl: '/portfolio',
+    sourceUrl: 'https://github.com/SandeepCoder09/Sandy-s-Portfolio',
     visual: 'portfolio',
   },
   {
     slug: 'sandy-digital-hub',
     name: 'Sandy Digital Hub',
-    category: 'Digital universe',
-    description: 'The evolving home for browser games, practical tools, projects, and learning resources.',
+    category: 'Digital platform',
+    description:
+      'The futuristic home for interactive challenges, practical browser tools, learning resources, and developer projects.',
     status: 'Live',
     technologies: ['Next.js', 'React', 'TypeScript', 'MongoDB'],
     demoUrl: '/',
+    sourceUrl: 'https://github.com/SandeepCoder09/sandydigitalhub',
     visual: 'universe',
+  },
+  {
+    slug: 'mohalla-app',
+    name: 'Mohalla App',
+    category: 'Community PWA',
+    description:
+      'A Progressive Web App connecting local communities so residents can share news, events, and neighborhood resources.',
+    status: 'Live',
+    technologies: ['PWA', 'Web App', 'Community Platform'],
+    demoUrl: 'https://mohalla-app.onrender.com',
+    visual: 'community',
+  },
+  {
+    slug: 'budgetmate',
+    name: 'BudgetMate',
+    category: 'Finance app',
+    description:
+      'Track income, expenses, and personal finances through a clean dashboard interface.',
+    status: 'Live',
+    technologies: ['JavaScript', 'Firebase', 'Dashboard UI'],
+    visual: 'finance',
   },
   {
     slug: 'sara-ai',
     name: 'SARA Ai Operating System',
     category: 'AI & automation',
-    description: 'An AI voice and text platform for automated client interactions and business operations.',
+    description:
+      'An AI voice and text platform for automated client interactions and business operations.',
     status: 'Live',
     technologies: ['Next.js', 'TypeScript', 'Groq Llama', 'ElevenLabs'],
     demoUrl: 'https://saraai.vercel.app/dashboard/voice',
@@ -100,7 +112,8 @@ export const universeArticles: UniverseArticle[] = [
     category: 'Web Development',
     level: 'Beginner',
     readTime: '5 min read',
-    excerpt: 'Follow a browser request from a URL to a page, and learn what servers, DNS, and HTML each contribute.',
+    excerpt:
+      'Follow a browser request from a URL to a page, and learn what servers, DNS, and HTML each contribute.',
     published: 'Learning guide',
     sections: [
       {
@@ -131,7 +144,8 @@ export const universeArticles: UniverseArticle[] = [
     category: 'HTML',
     level: 'Beginner',
     readTime: '4 min read',
-    excerpt: 'Use elements that explain their purpose to browsers, assistive technology, and the next person reading your code.',
+    excerpt:
+      'Use elements that explain their purpose to browsers, assistive technology, and the next person reading your code.',
     published: 'Learning guide',
     sections: [
       {
@@ -156,7 +170,8 @@ export const universeArticles: UniverseArticle[] = [
     category: 'JavaScript',
     level: 'Beginner',
     readTime: '6 min read',
-    excerpt: 'A practical way to break an interface interaction into input, state, and output before writing code.',
+    excerpt:
+      'A practical way to break an interface interaction into input, state, and output before writing code.',
     published: 'Learning guide',
     sections: [
       {
@@ -181,7 +196,8 @@ export const universeArticles: UniverseArticle[] = [
     category: 'CSS',
     level: 'Intermediate',
     readTime: '5 min read',
-    excerpt: 'Use fluid sizing, content-led breakpoints, and deliberate mobile interactions to make a layout feel native everywhere.',
+    excerpt:
+      'Use fluid sizing, content-led breakpoints, and deliberate mobile interactions to make a layout feel native everywhere.',
     published: 'Learning guide',
     sections: [
       {
@@ -203,18 +219,43 @@ export const universeArticles: UniverseArticle[] = [
 ];
 
 export const learningTracks = [
-  { title: 'Web foundations', topics: ['HTML', 'CSS', 'JavaScript'], description: 'Build a clear mental model of pages, styles, and browser behavior.', article: 'how-the-web-works', tone: 'cyan' },
-  { title: 'Accessible interfaces', topics: ['Semantic HTML', 'Keyboard UX', 'Responsive design'], description: 'Create interfaces that work across devices, input methods, and assistive technology.', article: 'semantic-html-basics', tone: 'violet' },
-  { title: 'JavaScript practice', topics: ['State', 'Events', 'Data'], description: 'Turn small, clearly defined interactions into maintainable code.', article: 'javascript-small-steps', tone: 'amber' },
-  { title: 'Modern UI engineering', topics: ['React', 'APIs', 'Backend concepts'], description: 'Continue from browser fundamentals into component-based applications.', article: 'responsive-layout-principles', tone: 'green' },
+  {
+    title: 'Binary & computer foundations',
+    topics: ['Base-2', 'ASCII', 'Logic Gates'],
+    description: 'Explore 13 interactive lessons and 77 quiz drills inside Binary Language Hub.',
+    article: 'how-the-web-works',
+    href: '/binary-language-hub',
+    tone: 'violet',
+  },
+  {
+    title: 'Web foundations',
+    topics: ['HTML', 'CSS', 'JavaScript'],
+    description: 'Build a clear mental model of pages, styles, and browser behavior.',
+    article: 'how-the-web-works',
+    tone: 'cyan',
+  },
+  {
+    title: 'Accessible interfaces',
+    topics: ['Semantic HTML', 'Keyboard UX', 'Responsive design'],
+    description: 'Create interfaces that work across devices, input methods, and assistive technology.',
+    article: 'semantic-html-basics',
+    tone: 'amber',
+  },
+  {
+    title: 'Modern UI engineering',
+    topics: ['React', 'APIs', 'Backend concepts'],
+    description: 'Continue from browser fundamentals into component-based applications.',
+    article: 'responsive-layout-principles',
+    tone: 'green',
+  },
 ];
 
 export const universeDestinations = [
-  { href: '/portfolio', label: 'Portfolio', descriptor: 'Meet the maker', number: '01', color: 'violet', icon: '◇' },
-  { href: '/projects', label: 'Projects', descriptor: 'Things made real', number: '02', color: 'cyan', icon: '◈' },
-  { href: '/games', label: 'Games', descriptor: 'Play with your focus', number: '03', color: 'amber', icon: '✳' },
-  { href: '/tools', label: 'Tools', descriptor: 'Small tools, big help', number: '04', color: 'green', icon: '⌘' },
-  { href: '/learning', label: 'Learning', descriptor: 'Follow a new thread', number: '05', color: 'blue', icon: '⌁' },
-  { href: '/articles', label: 'Articles', descriptor: 'Ideas worth exploring', number: '06', color: 'pink', icon: '▤' },
+  { href: '/mind-arena', label: 'Mind Arena', descriptor: 'Play with your focus', number: '01', color: 'violet', icon: '✳' },
+  { href: '/binary-language-hub', label: 'Binary Hub', descriptor: 'Decode the digital world', number: '02', color: 'purple', icon: '01' },
+  { href: '/portfolio', label: 'Portfolio', descriptor: 'Meet the maker', number: '03', color: 'violet', icon: '◇' },
+  { href: '/projects', label: 'Projects', descriptor: 'Things made real', number: '04', color: 'cyan', icon: '◈' },
+  { href: '/tools', label: 'Tools', descriptor: 'Small tools, big help', number: '05', color: 'green', icon: '⌘' },
+  { href: '/learning', label: 'Learning', descriptor: 'Follow a new thread', number: '06', color: 'blue', icon: '⌁' },
   { href: '/experiments', label: 'Experiments', descriptor: 'A work in progress', number: '07', color: 'orange', icon: '✧' },
 ];

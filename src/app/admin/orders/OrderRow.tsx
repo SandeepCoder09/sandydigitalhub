@@ -103,7 +103,7 @@ export default function OrderRow({ order, isMobile = false, onInspect }: { order
           ` : ''}
 
           <div class="footer">
-            Sandy Digital Hub • Bairi, Khakhreru, Fatehpur, Uttar Pradesh, India - 212656 • Phone: +91 8756454282
+            Sandy Digital Hub • Kanpur, Uttar Pradesh, India • Email: helpsandydigitalhub@gmail.com
           </div>
         </body>
       </html>

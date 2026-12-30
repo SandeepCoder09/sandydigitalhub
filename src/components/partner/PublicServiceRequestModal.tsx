@@ -27,7 +27,7 @@ export function PublicServiceRequestModal({
   const toast = useToast();
 
   const primaryColor = partner.branding?.primaryColor || '#7C3AED';
-  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '918756454282';
+  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '';
   const servicePrice = selectedService?.customPrice ?? selectedService?.basePrice ?? 50;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -120,17 +120,28 @@ export function PublicServiceRequestModal({
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-2">
-              <a
-                href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20have%20submitted%20service%20request%20#${orderId.substring(0, 8)}%20for%20${encodeURIComponent(selectedService?.title || 'Service')}.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full"
-              >
-                <Button className="w-full h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shadow-emerald-500/20">
-                  <MessageCircle size={15} className="mr-1.5" />
-                  <span>Connect on WhatsApp Now</span>
-                </Button>
-              </a>
+              {whatsappNumber ? (
+                <a
+                  href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20have%20submitted%20service%20request%20#${orderId.substring(0, 8)}%20for%20${encodeURIComponent(selectedService?.title || 'Service')}.`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full"
+                >
+                  <Button className="w-full h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shadow-emerald-500/20">
+                    <MessageCircle size={15} className="mr-1.5" />
+                    <span>Connect on WhatsApp Now</span>
+                  </Button>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Service Request #${orderId.substring(0, 8)}`)}`}
+                  className="w-full"
+                >
+                  <Button className="w-full h-11 rounded-2xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-extrabold text-xs shadow-md">
+                    <span>Email Support</span>
+                  </Button>
+                </a>
+              )}
 
               <Button
                 onClick={onClose}

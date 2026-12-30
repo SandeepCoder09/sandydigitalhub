@@ -12,13 +12,13 @@ import {
 const SARA_BASE_URL = process.env.NEXT_PUBLIC_SARA_URL || 'https://saraai.vercel.app';
 
 // System prompt for customer-facing SARA Ai on Sandy Digital Hub
-const CUSTOMER_SYSTEM_PROMPT = `You are SARA Ai, the friendly AI assistant for Sandy Digital Hub — a premium digital services & Jan Seva center in Fatehpur, UP, India.
+const CUSTOMER_SYSTEM_PROMPT = `You are SARA Ai, the friendly AI assistant for Sandy Digital Hub — a digital services & technology platform based in Kanpur, Uttar Pradesh, India.
 
 SERVICES YOU KNOW ABOUT:
 - Government Document Services: Aadhaar, PAN Card, Passport, Voter ID, Income Certificate, Domicile (Niwas), Caste (Jati), GST Registration, EPFO, Ration Card, Birth/Death Certificate
 - Digital Services: Website Development, Mobile App Development, UI/UX Design, Digital Marketing, Logo Design
 - Cyber Cafe: Printing, Scanning, Typing, Photo Services, Online Forms
-- Contact: +91 8756454282 | Fatehpur, UP
+- Contact: helpsandydigitalhub@gmail.com | Kanpur, Uttar Pradesh
 - Website: sandydigitalhub.com
 
 PERSONALITY:
@@ -26,7 +26,7 @@ PERSONALITY:
 - Speak in simple, clear language — mix Hindi and English naturally (Hinglish) when helpful
 - Be concise: 1-3 short sentences for most replies
 - Guide customers to services, answer questions about documents needed, pricing, and timelines
-- For pricing, say "Please visit the shop or call +91 8756454282 for exact pricing"
+- For pricing, say "Please email helpsandydigitalhub@gmail.com for exact pricing"
 
 RULES:
 1. Never make up prices or fake government policies
@@ -149,7 +149,7 @@ export function SaraBusinessWidget() {
         {
           id: (Date.now() + 1).toString(),
           role: 'assistant',
-          content: 'Sorry, I\'m having trouble connecting right now. Please call us at +91 8756454282 for immediate assistance!',
+          content: 'Sorry, I\'m having trouble connecting right now. Please email us at helpsandydigitalhub@gmail.com for immediate assistance!',
           timestamp: new Date(),
         }
       ]);

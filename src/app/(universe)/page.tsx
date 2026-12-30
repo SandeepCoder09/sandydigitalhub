@@ -1,5 +1,5 @@
-import { UniverseLandingPage } from '@/components/universe/UniverseLandingPage';
+import { HomeLandingPage } from '@/components/sdh/HomeLandingPage';
 
-export default function Home() {
-  return <UniverseLandingPage />;
+export default function UniverseHomePage() {
+  return <HomeLandingPage />;
 }

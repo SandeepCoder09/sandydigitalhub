@@ -1,39 +1,13 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
-import { useState } from 'react';
 import { ArrowDown, Heart, MoveUpRight } from 'lucide-react';
+import { SceneFrame } from '@/components/immersive3d/SceneFrame';
 
 export function UniverseHeroScene() {
-  const [pointer, setPointer] = useState({ x: 0, y: 0 });
-
   return (
-    <section
-      className="universe-hero"
-      aria-labelledby="universe-hero-title"
-      onPointerMove={(event) => {
-        if (event.pointerType === 'touch' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        setPointer({
-          x: ((event.clientX - bounds.left) / bounds.width - 0.5) * 10,
-          y: ((event.clientY - bounds.top) / bounds.height - 0.5) * 8,
-        });
-      }}
-      onPointerLeave={() => setPointer({ x: 0, y: 0 })}
-      style={{ '--scene-x': `${pointer.x}px`, '--scene-y': `${pointer.y}px` } as React.CSSProperties}
-    >
-      <div className="universe-hero-image" aria-hidden="true">
-        <Image
-          src="/background-pic/bg-image.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="universe-nebula-image"
-        />
-      </div>
-      <div className="universe-hero-grain" aria-hidden="true" />
+    <section className="universe-hero" aria-labelledby="universe-hero-title">
+      <SceneFrame className="universe-hero-image" variant="universe" sceneKey="home-universe" />
       <div className="universe-hero-content universe-container">
         <div className="universe-hero-copy">
           <p className="universe-eyebrow"><span className="universe-status-dot" /> A little corner of the internet, by Sandeep</p>

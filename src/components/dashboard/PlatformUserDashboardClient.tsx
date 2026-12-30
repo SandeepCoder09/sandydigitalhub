@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   ArrowRight,
   Award,
+  Binary,
   BrainCircuit,
   Calendar,
   History,
@@ -24,11 +25,7 @@ import {
   getGameRoute,
 } from '@/lib/mind-arena/catalog';
 import type { PlatformEntitlements, PlatformRole } from '@/lib/security/entitlements';
-import {
-  EmptyTelemetryCard,
-  GlassPanel,
-  PlatformBadge,
-} from '@/components/platform/DesignPrimitives';
+import { EmptyPanel, SdhBadge } from '@/components/sdh/PlatformUI';
 
 type DashboardTab = 'overview' | 'history' | 'achievements' | 'daily' | 'preferences';
 
@@ -128,84 +125,80 @@ export function PlatformUserDashboardClient({
 
   const tabs: Array<{ id: DashboardTab; label: string }> = [
     { id: 'overview', label: 'Overview' },
-    { id: 'history', label: 'History & Best Scores' },
+    { id: 'history', label: 'History & Scores' },
     { id: 'achievements', label: 'Achievements' },
     { id: 'daily', label: 'Daily Challenge' },
     { id: 'preferences', label: 'Preferences' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#090D18] text-slate-50 py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
-      <div className="container mx-auto max-w-6xl space-y-8">
-        {/* Top Profile / Guest Header Card */}
-        <GlassPanel elevated className="p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex items-start sm:items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#8B5CF6] to-[#22D3EE] text-[#090D18] font-display font-bold text-xl flex items-center justify-center shrink-0">
+    <div className="min-h-[80vh] bg-[var(--sdh-bg-soft)] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl space-y-8">
+        {/* Profile Header Card */}
+        <div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] p-6 text-white shadow-[0_28px_60px_-28px_rgba(9,8,16,0.75)] sm:p-8 lg:flex-row lg:items-center">
+          <div className="flex items-start gap-4 sm:items-center">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#5B21B6] sdh-display text-xl font-bold text-white">
               {user ? user.name.charAt(0).toUpperCase() : <User size={24} />}
             </div>
-
-            <div className="space-y-1 min-w-0">
+            <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-xl sm:text-2xl font-bold text-white truncate">
-                  {user ? user.name : 'Guest Explorer Workspace'}
+                <h1 className="truncate sdh-display text-xl font-bold text-white sm:text-2xl">
+                  {user ? user.name : 'Guest Workspace'}
                 </h1>
-                <PlatformBadge tone={user ? 'cyan' : 'slate'}>
+                <SdhBadge tone={user ? 'purple' : 'dark'}>
                   {user ? `${user.role} · ${entitlements.tier}` : 'Guest Session'}
-                </PlatformBadge>
+                </SdhBadge>
               </div>
-              <p className="text-xs sm:text-sm text-slate-300 truncate">
+              <p className="truncate text-xs text-[#B8B2C4] sm:text-sm">
                 {user
                   ? user.email
-                  : 'Sign in to connect profile security, service bookings, and upcoming cloud game statistics.'}
+                  : 'Sign in to connect account security, requests, and synced platform experiences.'}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex shrink-0 flex-wrap items-center gap-2.5">
             {user ? (
               <>
                 {user.role === 'admin' && (
                   <Link
                     href="/admin"
-                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white transition-colors"
                   >
-                    <Shield size={14} />
-                    <span>Admin Console</span>
+                    <Shield size={14} /> Admin Command Center
                   </Link>
                 )}
                 <Link
                   href="/account"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-white transition-colors"
                 >
-                  <Settings size={14} className="text-[#22D3EE]" />
-                  <span>Account Security</span>
+                  <Settings size={14} className="text-[#A78BFA]" /> Account Security
                 </Link>
               </>
             ) : (
               <>
                 <Link
                   href="/login?callbackUrl=/dashboard"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-4 py-2.5 text-xs font-semibold text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-4 py-2.5 text-xs font-semibold text-white"
                 >
-                  <Lock size={14} />
-                  <span>Sign In</span>
+                  <Lock size={14} /> Sign In
                 </Link>
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-100 transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-white"
                 >
-                  <span>Create Account</span>
+                  Create Account
                 </Link>
               </>
             )}
           </div>
-        </GlassPanel>
+        </div>
 
-        {/* Sub-navigation Tabs */}
+        {/* Tab Strip */}
         <div
-          className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"
+          className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"
           role="tablist"
-          aria-label="User Dashboard Sections"
+          aria-label="Dashboard sections"
         >
           {tabs.map((tab) => {
             const active = activeTab === tab.id;
@@ -216,10 +209,10 @@ export function PlatformUserDashboardClient({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveTab(tab.id)}
-                className={`rounded-xl px-4 py-2.5 text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer min-h-[42px] ${
+                className={`min-h-[42px] cursor-pointer whitespace-nowrap rounded-xl border px-4 py-2 text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
-                    : 'bg-[#17152B]/70 border-white/10 text-slate-300 hover:border-[#22D3EE]/40 hover:text-white'
+                    ? 'border-[#7C3AED] bg-[#7C3AED] text-white shadow-sm'
+                    : 'border-[var(--sdh-border)] bg-[var(--sdh-surface)] text-[var(--sdh-text-secondary)] hover:border-[#8B5CF6]'
                 }`}
               >
                 {tab.label}
@@ -228,99 +221,103 @@ export function PlatformUserDashboardClient({
           })}
         </div>
 
-        {/* Tab Views */}
         {activeTab === 'overview' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {/* Server-Resolved Entitlements */}
-              <GlassPanel className="p-5 space-y-3">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              <div className="sdh-surface space-y-3 rounded-3xl p-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono-tech uppercase text-slate-400">
-                    Tier Entitlements
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sdh-text-muted)]">
+                    Entitlements
                   </span>
-                  <ShieldCheck size={16} className="text-[#22D3EE]" />
+                  <ShieldCheck size={17} className="text-[#7C3AED]" />
                 </div>
-                <div className="font-display text-lg font-bold text-white uppercase">
+                <div className="sdh-display text-xl font-bold uppercase text-[var(--sdh-text)]">
                   {entitlements.tier} Plan
                 </div>
-                <ul className="space-y-1 text-xs text-slate-300">
+                <ul className="space-y-1 text-xs text-[var(--sdh-text-secondary)]">
                   <li>Core Mind Arena: {entitlements.coreGames ? 'Enabled' : 'Disabled'}</li>
                   <li>History Window: {entitlements.extendedHistoryDays} days</li>
                   <li>Pay-to-Win Boost: Prohibited</li>
                 </ul>
-              </GlassPanel>
+              </div>
 
-              {/* Real MongoDB Order Bookings (Verified when signed in) */}
-              <GlassPanel className="p-5 space-y-3">
+              <div className="sdh-surface space-y-3 rounded-3xl p-6">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono-tech uppercase text-slate-400">
-                    Service Requests (Live DB)
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sdh-text-muted)]">
+                    Service Requests (DB)
                   </span>
-                  <ShoppingBag size={16} className="text-[#8B5CF6]" />
+                  <ShoppingBag size={17} className="text-[#7C3AED]" />
                 </div>
-                <div className="font-mono-tech text-2xl font-bold text-white">
+                <div className="sdh-display text-3xl font-extrabold text-[var(--sdh-text)]">
                   {user ? realOrderStats.totalOrders : '—'}
                 </div>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[var(--sdh-text-muted)]">
                   {user
                     ? `${realOrderStats.processingOrders} active · ${realOrderStats.completedOrders} completed`
-                    : 'Sign in to inspect your real service requests.'}
+                    : 'Sign in to inspect your real bookings.'}
                 </p>
                 {user && (
                   <Link
                     href="/requests"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#22D3EE] hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--sdh-accent-text)] hover:underline"
                   >
                     Open Requests <ArrowRight size={12} />
                   </Link>
                 )}
-              </GlassPanel>
-
-              {/* Mind Arena Sync Status */}
-              <GlassPanel className="p-5 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono-tech uppercase text-slate-400">
-                    Mind Arena Practice
-                  </span>
-                  <LayoutDashboard size={16} className="text-[#22D3EE]" />
-                </div>
-                <div className="font-display text-lg font-bold text-white">Practice Mode Active</div>
-                <p className="text-xs text-slate-400">
-                  All six games are ready to play. Personal match history is coming soon.
-                </p>
-              </GlassPanel>
-            </div>
-
-            {/* Favorite Games Pinboard (Browser-local convenience clearly labeled) */}
-            <GlassPanel className="p-6 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <h2 className="font-display text-lg font-bold text-white">
-                    Quick Launch &amp; Browser Favorites
-                  </h2>
-                  <p className="text-xs text-slate-400">
-                    Pin favorite modules locally in this browser for one-click training.
-                  </p>
-                </div>
-                <PlatformBadge tone="slate">Browser Stored</PlatformBadge>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="sdh-surface space-y-3 rounded-3xl p-6">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--sdh-text-muted)]">
+                    Connected Apps
+                  </span>
+                  <LayoutDashboard size={17} className="text-[#7C3AED]" />
+                </div>
+                <div className="sdh-display text-xl font-bold text-[var(--sdh-text)]">
+                  Ready to explore
+                </div>
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Link
+                    href="/mind-arena"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--sdh-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--sdh-accent-text)]"
+                  >
+                    <BrainCircuit size={12} /> Mind Arena
+                  </Link>
+                  <Link
+                    href="/binary-language-hub"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--sdh-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--sdh-accent-text)]"
+                  >
+                    <Binary size={12} /> Binary Hub
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="sdh-surface space-y-4 rounded-3xl p-6">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <div>
+                  <h2 className="sdh-display text-lg font-bold text-[var(--sdh-text)]">
+                    Quick Launch &amp; Browser Favorites
+                  </h2>
+                  <p className="text-xs text-[var(--sdh-text-muted)]">
+                    Pin favorite Mind Arena challenges locally in this browser.
+                  </p>
+                </div>
+                <SdhBadge tone="purple">Local Storage</SdhBadge>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {MIND_ARENA_GAMES.map((game) => {
                   const pinned = favoriteSlugs.includes(game.slug);
                   return (
                     <div
                       key={game.slug}
-                      className="rounded-xl bg-[#090D18]/85 border border-white/10 p-3.5 flex items-center justify-between gap-3"
+                      className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--sdh-border)] bg-[var(--sdh-bg-soft)] p-3.5"
                     >
-                      <Link
-                        href={getGameRoute(game.slug)}
-                        className="min-w-0 flex-1 group"
-                      >
-                        <div className="font-display text-sm font-semibold text-white group-hover:text-[#22D3EE] truncate">
+                      <Link href={getGameRoute(game.slug)} className="group min-w-0 flex-1">
+                        <div className="truncate sdh-display text-sm font-bold text-[var(--sdh-text)] group-hover:text-[var(--sdh-accent-text)]">
                           {game.title}
                         </div>
-                        <div className="text-[11px] font-mono-tech text-slate-400 truncate">
+                        <div className="truncate sdh-mono text-[11px] text-[var(--sdh-text-muted)]">
                           {game.tagline}
                         </div>
                       </Link>
@@ -328,10 +325,10 @@ export function PlatformUserDashboardClient({
                         type="button"
                         onClick={() => toggleFavorite(game.slug)}
                         aria-pressed={pinned}
-                        className={`rounded-lg px-2.5 py-1.5 text-[11px] font-semibold border cursor-pointer shrink-0 ${
+                        className={`shrink-0 cursor-pointer rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold ${
                           pinned
-                            ? 'bg-[#8B5CF6] border-[#8B5CF6] text-white'
-                            : 'bg-[#17152B] border-white/10 text-slate-300 hover:border-[#22D3EE]/50'
+                            ? 'border-[#7C3AED] bg-[#7C3AED] text-white'
+                            : 'border-[var(--sdh-border)] bg-[var(--sdh-surface)] text-[var(--sdh-text-secondary)] hover:border-[#8B5CF6]'
                         }`}
                       >
                         {pinned ? 'Pinned' : 'Pin'}
@@ -340,129 +337,119 @@ export function PlatformUserDashboardClient({
                   );
                 })}
               </div>
-            </GlassPanel>
+            </div>
           </div>
         )}
 
         {activeTab === 'history' && (
-          <EmptyTelemetryCard
+          <EmptyPanel
             icon={<History size={24} />}
-            badgeText="Server History Pending"
-            title="Personal Best Scores & Match History Not Synced Yet"
-            description="To preserve strict honesty and server-authoritative anti-cheat integrity, persistent run history and personal best records remain empty until backend scoring APIs (/api/user/mind-arena/stats) are deployed."
+            badge="Server Sync Pending"
+            title="Match History Not Synced Yet"
+            description="To preserve honest telemetry without dummy data, server-side match history stays empty until verified scoring APIs are deployed."
             action={
               <Link
                 href="/mind-arena"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#5B21B6]"
               >
-                <BrainCircuit size={15} />
-                <span>Play Mind Arena Practice</span>
+                <BrainCircuit size={15} /> Play Mind Arena
               </Link>
             }
           />
         )}
 
         {activeTab === 'achievements' && (
-          <EmptyTelemetryCard
+          <EmptyPanel
             icon={<Award size={24} />}
-            badgeText="Achievement Backend Pending"
-            title="Verified Achievement Unlocks Activate in Phase 4"
-            description="Achievement badges will unlock from verified server-evaluated GameSession completions rather than hardcoded placeholders."
+            badge="Pending Verification"
+            title="Achievements Activate With Cloud Scoring"
+            description="Badges unlock from verified server-evaluated game sessions rather than hardcoded placeholders."
           />
         )}
 
         {activeTab === 'daily' && (
-          <GlassPanel elevated className="p-6 sm:p-8 space-y-5">
+          <div className="space-y-5 rounded-3xl border border-[#8B5CF6]/35 bg-[#111019] p-6 text-white sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <PlatformBadge tone="cyan">
-                <Calendar size={12} /> Today’s UTC Challenge · {daily.dateKey}
-              </PlatformBadge>
+              <SdhBadge tone="purple">
+                <Calendar size={12} /> UTC Spotlight · {daily.dateKey}
+              </SdhBadge>
               <span
-                className={`text-[11px] font-mono-tech uppercase px-2.5 py-1 rounded-full border ${DIFFICULTY_META[daily.recommendedDifficulty].badgeClass}`}
+                className={`sdh-mono rounded-full border px-2.5 py-1 text-[11px] uppercase ${DIFFICULTY_META[daily.recommendedDifficulty].badgeClass}`}
               >
-                {DIFFICULTY_META[daily.recommendedDifficulty].label} Difficulty
+                {DIFFICULTY_META[daily.recommendedDifficulty].label}
               </span>
             </div>
-
             <div className="space-y-2">
-              <h2 className="font-display text-2xl font-bold text-white">{daily.game.title}</h2>
-              <p className="text-sm text-slate-300 max-w-2xl">{daily.game.shortDescription}</p>
+              <h2 className="sdh-display text-2xl font-bold text-white">{daily.game.title}</h2>
+              <p className="max-w-2xl text-sm text-[#C6BEDA]">{daily.game.shortDescription}</p>
             </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
-              <span className="text-xs text-slate-400">
-                Streak persistence awaits `/api/mind-arena/daily-challenge` backend sync.
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
+              <span className="text-xs text-[#9B93AC]">
+                Daily streak sync activates with server-backed challenge tracking.
               </span>
               <Link
                 href={`${getGameRoute(daily.game.slug)}?difficulty=${daily.recommendedDifficulty}`}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-5 py-2.5 text-xs font-semibold text-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-5 py-2.5 text-xs font-semibold text-white"
               >
-                <Sparkles size={14} className="text-[#22D3EE]" />
-                <span>Launch Today’s Challenge</span>
-                <ArrowRight size={14} />
+                <Sparkles size={14} /> Launch Challenge <ArrowRight size={14} />
               </Link>
             </div>
-          </GlassPanel>
+          </div>
         )}
 
         {activeTab === 'preferences' && (
-          <GlassPanel className="p-6 space-y-5 max-w-2xl">
+          <div className="sdh-surface max-w-2xl space-y-5 rounded-3xl p-6">
             <div>
-              <h2 className="font-display text-lg font-bold text-white">
-                Local Arena Experience Preferences
+              <h2 className="sdh-display text-lg font-bold text-[var(--sdh-text)]">
+                Browser Experience Preferences
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
-                Stored cleanly in this browser. Account password &amp; contact updates are managed in Account Security.
+              <p className="text-xs text-[var(--sdh-text-muted)]">
+                Saved locally in this browser. Manage passwords and profile details in Account Security.
               </p>
             </div>
-
             <div className="space-y-3">
-              <label className="flex items-center justify-between rounded-xl bg-[#090D18] border border-white/10 p-4 cursor-pointer">
+              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[var(--sdh-border)] bg-[var(--sdh-bg-soft)] p-4">
                 <div>
-                  <div className="text-sm font-semibold text-white">Compact HUD Readout</div>
-                  <div className="text-xs text-slate-400">
-                    Prefer tighter telemetry spacing on smaller screens
+                  <div className="text-sm font-semibold text-[var(--sdh-text)]">Compact HUD</div>
+                  <div className="text-xs text-[var(--sdh-text-muted)]">
+                    Tighter telemetry spacing on compact viewports
                   </div>
                 </div>
                 <input
                   type="checkbox"
                   checked={compactHud}
-                  onChange={(e) => {
-                    const next = e.target.checked;
-                    persistPrefs({ soundCueEnabled, compactHud: next, favoriteSlugs });
-                  }}
-                  className="h-4 w-4 accent-[#8B5CF6]"
+                  onChange={(e) =>
+                    persistPrefs({ soundCueEnabled, compactHud: e.target.checked, favoriteSlugs })
+                  }
+                  className="h-4 w-4 accent-[#7C3AED]"
                 />
               </label>
-
-              <label className="flex items-center justify-between rounded-xl bg-[#090D18] border border-white/10 p-4 cursor-pointer">
+              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-[var(--sdh-border)] bg-[var(--sdh-bg-soft)] p-4">
                 <div>
-                  <div className="text-sm font-semibold text-white">Arena Feedback Preference</div>
-                  <div className="text-xs text-slate-400">
-                    Enable visual/audio-ready round feedback cues when supported
+                  <div className="text-sm font-semibold text-[var(--sdh-text)]">
+                    Visual/Audio Feedback Cues
+                  </div>
+                  <div className="text-xs text-[var(--sdh-text-muted)]">
+                    Enable feedback cues inside supported games
                   </div>
                 </div>
                 <input
                   type="checkbox"
                   checked={soundCueEnabled}
-                  onChange={(e) => {
-                    const next = e.target.checked;
-                    persistPrefs({ soundCueEnabled: next, compactHud, favoriteSlugs });
-                  }}
-                  className="h-4 w-4 accent-[#8B5CF6]"
+                  onChange={(e) =>
+                    persistPrefs({ soundCueEnabled: e.target.checked, compactHud, favoriteSlugs })
+                  }
+                  className="h-4 w-4 accent-[#7C3AED]"
                 />
               </label>
             </div>
-
-            <div className="pt-2">
-              <Link
-                href="/account"
-                className="inline-flex items-center gap-2 text-xs font-semibold text-[#22D3EE] hover:underline"
-              >
-                Go to Account Settings &amp; Password Management <ArrowRight size={13} />
-              </Link>
-            </div>
-          </GlassPanel>
+            <Link
+              href="/account"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--sdh-accent-text)] hover:underline"
+            >
+              Go to Account Security <ArrowRight size={13} />
+            </Link>
+          </div>
         )}
       </div>
     </div>

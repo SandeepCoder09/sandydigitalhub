@@ -432,12 +432,10 @@ export function RequestsTable({ orders: initialOrders, user }: RequestsTableProp
                     <MessageCircle size={12} className="text-slate-400" />
                     <span>Need help?</span>
                     <a
-                      href={`https://wa.me/+918756454282?text=${encodeURIComponent(`Hi Sandy Digital Hub! Need update on Order ${brandedId}`)}`}
-                      target="_blank"
-                      rel="noreferrer"
+                      href={`mailto:helpsandydigitalhub@gmail.com?subject=${encodeURIComponent(`Order ${brandedId} Update`)}&body=${encodeURIComponent(`Hi Sandy Digital Hub! Need update on Order ${brandedId}`)}`}
                       className="text-[#7C3AED] hover:underline font-bold"
                     >
-                      WhatsApp
+                      Email Support
                     </a>
                   </div>
 

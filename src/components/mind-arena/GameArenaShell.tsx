@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useCallback, type ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -18,7 +19,7 @@ import {
   type MindArenaGameDescriptor,
 } from '@/lib/mind-arena/catalog';
 import type { GameDifficulty } from '@/lib/mind-arena/types';
-import { GlassPanel, PlatformBadge } from '@/components/platform/DesignPrimitives';
+import { SdhBadge } from '@/components/sdh/PlatformUI';
 
 export type ArenaRunStatus = 'idle' | 'countdown' | 'playing' | 'paused' | 'finished';
 
@@ -107,7 +108,6 @@ export function GameArenaShell({
     setStatusLabel('Completed');
   }, []);
 
-  // 3-2-1 Countdown sequence
   useEffect(() => {
     if (status !== 'countdown') return;
     const timer = window.setTimeout(() => {
@@ -121,7 +121,6 @@ export function GameArenaShell({
     return () => window.clearTimeout(timer);
   }, [status, countdownValue]);
 
-  // High-resolution monotonic active timer
   useEffect(() => {
     if (status !== 'playing') return;
     let lastTick = performance.now();
@@ -134,7 +133,6 @@ export function GameArenaShell({
     return () => window.clearInterval(interval);
   }, [status]);
 
-  // Escape key pauses if supported
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && game.supportsPause && (status === 'playing' || status === 'paused')) {
@@ -146,133 +144,164 @@ export function GameArenaShell({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [game.supportsPause, status, togglePause]);
 
-  const isRunningOrPaused = status === 'countdown' || status === 'playing' || status === 'paused';
+  const isRunningOrPaused =
+    status === 'countdown' || status === 'playing' || status === 'paused';
 
   return (
-    <div data-game-active={isRunningOrPaused ? 'true' : undefined} className={`sdh-game-view ${isRunningOrPaused ? 'h-[100dvh] overflow-hidden' : 'min-h-[100dvh]'} bg-[#090D18] text-slate-50 px-4 sm:px-6 lg:px-8 ${isRunningOrPaused ? 'py-2 sm:py-4' : 'py-6 sm:py-10'}`}>
-      <div className={`container mx-auto max-w-5xl ${isRunningOrPaused ? 'space-y-3' : 'space-y-6'}`}>
-        {/* Top Breadcrumb & Controls Row */}
-        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${isRunningOrPaused ? 'hidden' : ''}`}>
+    <div
+      data-game-active={isRunningOrPaused ? 'true' : undefined}
+      className={`min-h-[calc(100dvh-4rem)] bg-[#090810] text-white px-4 sm:px-6 lg:px-8 ${
+        isRunningOrPaused ? 'py-4 sm:py-6' : 'py-8 sm:py-12'
+      }`}
+    >
+      <div className={`mx-auto max-w-5xl ${isRunningOrPaused ? 'space-y-4' : 'space-y-6'}`}>
+        {/* Top Bar */}
+        <div
+          className={`flex flex-wrap items-center justify-between gap-3 ${
+            isRunningOrPaused ? 'hidden' : ''
+          }`}
+        >
           <div className="flex items-center gap-3">
             <Link
               href="/mind-arena"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#111019] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-[#8B5CF6]"
             >
-              <ArrowLeft size={14} className="text-[#22D3EE]" />
+              <ArrowLeft size={14} className="text-[#A78BFA]" />
               <span>All Games</span>
             </Link>
-            <PlatformBadge tone="purple">{GAME_CATEGORY_LABELS[game.category]}</PlatformBadge>
+            <SdhBadge tone="purple">{GAME_CATEGORY_LABELS[game.category]}</SdhBadge>
           </div>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setShowInstructionsModal((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#17152B] hover:bg-[#1E1B3A] border border-white/10 px-3.5 py-2 text-xs font-medium text-slate-200 cursor-pointer"
-            >
-              <Info size={14} className="text-[#22D3EE]" />
-              <span>{showInstructionsModal ? 'Hide Rules' : 'How to Play'}</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowInstructionsModal((prev) => !prev)}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-[#111019] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#8B5CF6]"
+          >
+            <Info size={14} className="text-[#A78BFA]" />
+            <span>{showInstructionsModal ? 'Hide Rules' : 'How to Play'}</span>
+          </button>
         </div>
 
-        {/* Game Title & Practice Disclosure */}
+        {/* Title Header */}
         <div className={isRunningOrPaused ? 'sr-only' : 'space-y-2'}>
-          <div className="text-[11px] font-mono-tech uppercase tracking-widest text-[#22D3EE]">
+          <p className="sdh-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#A78BFA]">
             {game.tagline} · Practice Arena Module
-          </div>
-          <h1 className="font-display text-2xl sm:text-4xl font-bold text-white">
+          </p>
+          <h1 className="sdh-display text-3xl font-extrabold text-white sm:text-4xl">
             {game.title}
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">{game.shortDescription}</p>
+          <p className="max-w-2xl text-sm text-[#C6BEDA]">{game.shortDescription}</p>
         </div>
 
-        {/* Optional Toggleable Rules Drawer */}
+        {!isRunningOrPaused && (
+          <div className="sdh-game-detail-art relative">
+            <Image
+              src={`/games/${game.slug}.jpg`}
+              alt={`${game.title} cover artwork`}
+              fill
+              priority
+              sizes="(max-width: 1024px) 96vw, 960px"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#090810]/75 via-transparent to-[#090810]/15"
+            />
+          </div>
+        )}
+
         {showInstructionsModal && (
-          <GlassPanel className="p-4 sm:p-5 border-[#22D3EE]/30 space-y-2">
-            <div className="font-display text-sm font-semibold text-white">Rules &amp; Controls</div>
-            <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-5">
+          <div className="space-y-2 rounded-2xl border border-[#8B5CF6]/40 bg-[#141024] p-5">
+            <div className="sdh-display text-sm font-bold text-white">Rules &amp; Controls</div>
+            <ul className="list-disc space-y-1.5 pl-5 text-xs text-[#D4CEE2]">
               {game.instructions.map((line, i) => (
                 <li key={i}>{line}</li>
               ))}
             </ul>
-            <p className="text-[11px] font-mono-tech text-[#22D3EE] pt-1">
+            <p className="pt-1 sdh-mono text-[11px] text-[#A78BFA]">
               Controls: {game.controlsSummary}
             </p>
-          </GlassPanel>
+          </div>
         )}
 
         {/* Live Telemetry HUD */}
-        <GlassPanel className={`${isRunningOrPaused ? 'p-2 sm:p-3' : 'p-4'} flex flex-wrap items-center justify-between gap-3 border-[#8B5CF6]/30`}>
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#8B5CF6]/35 bg-[#111019] p-4 shadow-lg">
+          <div className="flex flex-wrap items-center gap-5 sm:gap-8">
             <div>
-              <div className="text-[10px] font-mono-tech uppercase text-slate-400">Elapsed</div>
+              <div className="sdh-mono text-[10px] uppercase tracking-wider text-[#9B93AC]">
+                Elapsed
+              </div>
               <div
-                className="font-mono-tech text-lg sm:text-xl font-bold text-[#22D3EE] flex items-center gap-1.5"
+                className="mt-0.5 flex items-center gap-1.5 sdh-mono text-lg font-bold text-[#EDE7FF] sm:text-xl"
                 aria-live="off"
               >
-                <Timer size={16} />
+                <Timer size={16} className="text-[#A78BFA]" />
                 <span>{formatElapsed(elapsedMs)}</span>
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono-tech uppercase text-slate-400">Run Score</div>
-              <div className="font-mono-tech text-lg sm:text-xl font-bold text-white">
+              <div className="sdh-mono text-[10px] uppercase tracking-wider text-[#9B93AC]">
+                Run Score
+              </div>
+              <div className="mt-0.5 sdh-mono text-lg font-bold text-white sm:text-xl">
                 {liveScore}
               </div>
             </div>
 
             <div>
-              <div className="text-[10px] font-mono-tech uppercase text-slate-400">Phase</div>
-              <div className="font-mono-tech text-xs sm:text-sm font-semibold text-[#C4B5FD] mt-0.5">
+              <div className="sdh-mono text-[10px] uppercase tracking-wider text-[#9B93AC]">
+                Phase
+              </div>
+              <div className="mt-1 sdh-mono text-xs font-semibold text-[#C4B5FD] sm:text-sm">
                 {statusLabel}
               </div>
             </div>
           </div>
 
-          {/* Interactive HUD Actions */}
           <div className="flex flex-wrap items-center gap-2">
             {game.supportsPause && (status === 'playing' || status === 'paused') && (
               <button
                 type="button"
                 onClick={togglePause}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#17152B] hover:bg-[#8B5CF6]/25 border border-[#8B5CF6]/45 px-3.5 py-2 text-xs font-semibold text-white cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/20 px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#8B5CF6]/35"
               >
                 {status === 'paused' ? <Play size={14} /> : <Pause size={14} />}
                 <span>{status === 'paused' ? 'Resume' : 'Pause'}</span>
               </button>
             )}
-
             {isRunningOrPaused && (
               <button
                 type="button"
                 onClick={startRun}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#090D18] hover:bg-white/10 border border-white/15 px-3.5 py-2 text-xs font-semibold text-slate-200 cursor-pointer"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/12"
               >
                 <RotateCcw size={14} />
                 <span>Restart</span>
               </button>
             )}
           </div>
-        </GlassPanel>
+        </div>
 
-        {/* Main Interactive Stage */}
-        <GlassPanel elevated className={`${isRunningOrPaused ? 'p-2 sm:p-5 min-h-[calc(100dvh-13rem)]' : 'p-5 sm:p-8 min-h-[380px]'} flex flex-col justify-center relative`}>
-          {/* IDLE: Instructions & Difficulty Selector */}
+        {/* Interactive Stage */}
+        <div
+          className={`relative flex flex-col justify-center rounded-3xl border border-[#8B5CF6]/30 bg-[#111019] shadow-[0_32px_70px_-30px_rgba(0,0,0,0.85)] ${
+            isRunningOrPaused ? 'min-h-[calc(100dvh-14rem)] p-4 sm:p-6' : 'min-h-[400px] p-6 sm:p-9'
+          }`}
+        >
           {status === 'idle' && (
-            <div className="max-w-xl mx-auto w-full space-y-6 text-center">
-              <div className="space-y-3">
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-white">
+            <div className="mx-auto w-full max-w-xl space-y-6 text-center">
+              <div className="space-y-2.5">
+                <h2 className="sdh-display text-2xl font-bold text-white sm:text-3xl">
                   Select Difficulty &amp; Begin
                 </h2>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-sm leading-relaxed text-[#C6BEDA]">
                   {game.instructions[0]}
                 </p>
               </div>
 
               <div
-                className="grid grid-cols-2 sm:grid-cols-4 gap-2.5"
+                className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
                 role="radiogroup"
                 aria-label="Game difficulty"
               >
@@ -285,16 +314,16 @@ export function GameArenaShell({
                       role="radio"
                       aria-checked={selected}
                       onClick={() => setDifficulty(level)}
-                      className={`rounded-xl p-3 text-left border transition-all cursor-pointer min-h-[44px] ${
+                      className={`min-h-[48px] cursor-pointer rounded-2xl border p-3.5 text-left transition-all ${
                         selected
-                          ? 'bg-[#8B5CF6]/25 border-[#22D3EE] text-white shadow-sm'
-                          : 'bg-[#090D18]/80 border-white/10 text-slate-300 hover:border-[#8B5CF6]/45'
+                          ? 'border-[#8B5CF6] bg-[#7C3AED]/25 text-white shadow-[0_0_24px_-8px_rgba(139,92,246,0.7)]'
+                          : 'border-white/10 bg-[#090810] text-[#D4CEE2] hover:border-[#8B5CF6]/55'
                       }`}
                     >
-                      <div className="font-display text-xs sm:text-sm font-bold">
+                      <div className="sdh-display text-sm font-bold">
                         {DIFFICULTY_META[level].label}
                       </div>
-                      <div className="text-[10px] text-slate-400 mt-0.5 line-clamp-2">
+                      <div className="mt-0.5 line-clamp-2 text-[10px] text-[#9B93AC]">
                         {DIFFICULTY_META[level].description}
                       </div>
                     </button>
@@ -302,11 +331,11 @@ export function GameArenaShell({
                 })}
               </div>
 
-              <div className="rounded-xl bg-[#090D18]/80 border border-white/10 p-4 text-left space-y-1.5">
-                <div className="text-[10px] font-mono-tech uppercase tracking-wider text-slate-400">
-                  Checklist Before Start
+              <div className="space-y-1.5 rounded-2xl border border-white/10 bg-[#090810] p-4 text-left">
+                <div className="sdh-mono text-[10px] font-bold uppercase tracking-wider text-[#A78BFA]">
+                  Before You Start
                 </div>
-                <ul className="space-y-1 text-xs text-slate-300 list-disc pl-4">
+                <ul className="list-disc space-y-1 pl-4 text-xs text-[#C6BEDA]">
                   {game.instructions.map((inst, idx) => (
                     <li key={idx}>{inst}</li>
                   ))}
@@ -316,7 +345,7 @@ export function GameArenaShell({
               <button
                 type="button"
                 onClick={startRun}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] hover:from-[#9D74F8] hover:to-[#7C3AED] px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#8B5CF6]/25 cursor-pointer"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#7C3AED] to-[#8B5CF6] px-8 py-3.5 text-sm font-bold text-white shadow-[0_14px_34px_-12px_rgba(139,92,246,0.8)] transition-transform hover:-translate-y-0.5 sm:w-auto"
               >
                 <Play size={16} />
                 <span>Start Practice Run</span>
@@ -324,22 +353,20 @@ export function GameArenaShell({
             </div>
           )}
 
-          {/* COUNTDOWN */}
           {status === 'countdown' && (
-            <div className="text-center space-y-3 py-12" aria-live="polite">
-              <div className="text-xs font-mono-tech uppercase tracking-widest text-[#22D3EE]">
-                Initializing {DIFFICULTY_META[difficulty].label} Matrix
+            <div className="space-y-3 py-14 text-center" aria-live="polite">
+              <div className="sdh-mono text-xs uppercase tracking-[0.16em] text-[#A78BFA]">
+                Initializing {DIFFICULTY_META[difficulty].label} Mode
               </div>
-              <div className="font-display text-6xl sm:text-7xl font-bold text-white">
+              <div className="sdh-display text-7xl font-extrabold text-white">
                 {countdownValue > 0 ? countdownValue : 'GO'}
               </div>
             </div>
           )}
 
-          {/* ACTIVE GAMEPLAY OR PAUSED SHIELD */}
           {(status === 'playing' || status === 'paused') && (
             <div key={runKey} className="relative">
-              <div className={status === 'paused' ? 'blur-md pointer-events-none select-none opacity-30' : ''}>
+              <div className={status === 'paused' ? 'pointer-events-none select-none opacity-25 blur-md' : ''}>
                 {renderBoard({
                   difficulty,
                   status,
@@ -353,30 +380,29 @@ export function GameArenaShell({
 
               {status === 'paused' && (
                 <div
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-[#090D18]/85 rounded-xl backdrop-blur-md p-6 text-center"
+                  className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-2xl bg-[#090810]/88 p-6 text-center backdrop-blur-md"
                   role="dialog"
                   aria-label="Game Paused"
                 >
-                  <PlatformBadge tone="purple">Run Paused</PlatformBadge>
-                  <h2 className="font-display text-2xl font-bold text-white">Take a Breath</h2>
-                  <p className="text-xs text-slate-300 max-w-xs">
-                    The active board is hidden while paused so timing stays fair.
+                  <SdhBadge tone="purple">Run Paused</SdhBadge>
+                  <h2 className="sdh-display text-2xl font-bold text-white">Take a Breath</h2>
+                  <p className="max-w-xs text-xs text-[#C6BEDA]">
+                    The active board is shielded while paused so timing stays fair.
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <button
                       type="button"
                       onClick={togglePause}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-6 py-2.5 text-xs sm:text-sm font-semibold text-white cursor-pointer"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#7C3AED] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#8B5CF6]"
                     >
-                      <Play size={15} />
-                      <span>Resume Game</span>
+                      <Play size={15} /> Resume Game
                     </button>
                     <button
                       type="button"
                       onClick={resetToIdle}
-                      className="inline-flex items-center gap-2 rounded-xl bg-[#17152B] hover:bg-white/10 border border-white/15 px-5 py-2.5 text-xs sm:text-sm font-semibold text-slate-200 cursor-pointer"
+                      className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/12"
                     >
-                      <span>Quit Run</span>
+                      Quit Run
                     </button>
                   </div>
                 </div>
@@ -384,78 +410,73 @@ export function GameArenaShell({
             </div>
           )}
 
-          {/* FINISHED RESULT SCREEN */}
           {status === 'finished' && result && (
-            <div className="max-w-xl mx-auto w-full space-y-6 text-center" aria-live="polite">
-              <div className="w-14 h-14 mx-auto rounded-2xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/45 text-[#22D3EE] flex items-center justify-center">
+            <div className="mx-auto w-full max-w-xl space-y-6 text-center" aria-live="polite">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#8B5CF6]/50 bg-[#8B5CF6]/20 text-[#EDE7FF]">
                 <Trophy size={26} />
               </div>
 
               <div className="space-y-1">
-                <PlatformBadge tone="cyan">
+                <SdhBadge tone="purple">
                   {DIFFICULTY_META[difficulty].label} Run Complete
-                </PlatformBadge>
-                <div className="font-mono-tech text-4xl sm:text-5xl font-bold text-white pt-2">
+                </SdhBadge>
+                <div className="pt-2 sdh-mono text-4xl font-extrabold text-white sm:text-5xl">
                   {result.score}
-                  <span className="text-sm text-[#22D3EE] ml-2">pts (local)</span>
+                  <span className="ml-2 text-sm font-medium text-[#A78BFA]">pts (local)</span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-left">
-                <div className="rounded-xl bg-[#090D18]/85 border border-white/10 p-3.5">
-                  <div className="text-[10px] font-mono-tech uppercase text-slate-400">Accuracy</div>
-                  <div className="font-mono-tech text-lg font-bold text-white mt-0.5">
+              <div className="grid grid-cols-2 gap-3 text-left sm:grid-cols-3">
+                <div className="rounded-2xl border border-white/10 bg-[#090810] p-3.5">
+                  <div className="sdh-mono text-[10px] uppercase text-[#9B93AC]">Accuracy</div>
+                  <div className="mt-0.5 sdh-mono text-lg font-bold text-white">
                     {result.accuracyPercent}%
                   </div>
                 </div>
-                <div className="rounded-xl bg-[#090D18]/85 border border-white/10 p-3.5">
-                  <div className="text-[10px] font-mono-tech uppercase text-slate-400">Duration</div>
-                  <div className="font-mono-tech text-lg font-bold text-[#22D3EE] mt-0.5">
+                <div className="rounded-2xl border border-white/10 bg-[#090810] p-3.5">
+                  <div className="sdh-mono text-[10px] uppercase text-[#9B93AC]">Duration</div>
+                  <div className="mt-0.5 sdh-mono text-lg font-bold text-[#C4B5FD]">
                     {formatElapsed(elapsedMs)}
                   </div>
                 </div>
                 {result.metrics.map((metric) => (
-                  <div
-                    key={metric.label}
-                    className="rounded-xl bg-[#090D18]/85 border border-white/10 p-3.5"
-                  >
-                    <div className="text-[10px] font-mono-tech uppercase text-slate-400">
+                  <div key={metric.label} className="rounded-2xl border border-white/10 bg-[#090810] p-3.5">
+                    <div className="sdh-mono text-[10px] uppercase text-[#9B93AC]">
                       {metric.label}
                     </div>
-                    <div className="font-mono-tech text-lg font-bold text-slate-100 mt-0.5">
+                    <div className="mt-0.5 sdh-mono text-lg font-bold text-white">
                       {metric.value}
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="rounded-xl bg-[#17152B]/90 border border-white/10 p-3.5 text-left flex items-start gap-2.5 text-xs text-slate-300">
-                <ShieldCheck size={16} className="text-[#22D3EE] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2.5 rounded-2xl border border-white/10 bg-[#171226] p-4 text-left text-xs text-[#C6BEDA]">
+                <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#A78BFA]" />
                 <span>
-                  <strong className="text-white">Local Practice Summary:</strong> This score was calculated in your browser for practice. Practice scores stay on this device for now; verified competitive rankings are coming soon.
+                  <strong className="text-white">Local Practice Summary:</strong> Calculated in your browser with the existing Mind Arena scoring logic. Verified competitive rankings are planned for a future release.
                 </span>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={startRun}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] px-6 py-3 text-sm font-semibold text-white cursor-pointer"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#7C3AED] px-6 py-3 text-sm font-semibold text-white hover:bg-[#8B5CF6] sm:w-auto"
                 >
-                  <RotateCcw size={15} />
-                  <span>Replay ({DIFFICULTY_META[difficulty].label})</span>
+                  <RotateCcw size={15} /> Replay ({DIFFICULTY_META[difficulty].label})
                 </button>
                 <button
                   type="button"
                   onClick={resetToIdle}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#17152B] hover:bg-white/10 border border-white/15 px-5 py-3 text-sm font-semibold text-slate-200 cursor-pointer"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white hover:bg-white/12 sm:w-auto"
                 >
-                  <span>Change Difficulty</span>
+                  Change Difficulty
                 </button>
               </div>
             </div>
           )}
-        </GlassPanel>
+        </div>
       </div>
     </div>
   );

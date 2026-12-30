@@ -1,17 +1,17 @@
-import { CardSkeleton } from '@/components/ui/LoadingSkeletons';
-
 export default function RootLoading() {
   return (
-    <div className="min-h-[70vh] max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      {/* Header skeleton */}
-      <div className="max-w-xl mx-auto text-center space-y-3">
-        <div className="h-5 w-32 bg-slate-200 rounded-full mx-auto animate-pulse" />
-        <div className="h-8 w-3/4 bg-slate-200 rounded-2xl mx-auto animate-pulse" />
-        <div className="h-4 w-1/2 bg-slate-200 rounded-xl mx-auto animate-pulse" />
+    <div className="sdh-loading-state" role="status" aria-label="Loading page">
+      <span className="sdh-loading-sr-only">Loading the page…</span>
+      <div className="sdh-loading-heading" aria-hidden="true">
+        <span className="sdh-loading-bar sdh-loading-kicker" />
+        <span className="sdh-loading-bar sdh-loading-title" />
+        <span className="sdh-loading-bar sdh-loading-description" />
       </div>
-
-      {/* Cards Grid skeleton */}
-      <CardSkeleton count={6} />
+      <div className="sdh-loading-lines" aria-hidden="true">
+        <span className="sdh-loading-bar" />
+        <span className="sdh-loading-bar" />
+        <span className="sdh-loading-bar" />
+      </div>
     </div>
   );
 }

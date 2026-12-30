@@ -4,126 +4,107 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSession, signOut } from 'next-auth/react';
-import {
-  Shield, User, LogOut, ChevronRight,
-  ExternalLink
-} from 'lucide-react';
+import { ChevronRight, ExternalLink, LogOut, Shield, User } from 'lucide-react';
 import { AdminCommandPalette } from './AdminCommandPalette';
 import { AdminNotificationCenter } from './AdminNotificationCenter';
 
 export function AdminHeader() {
   const pathname = usePathname();
   const { data: session } = useSession();
-  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
 
-  const getBreadcrumbTitle = (path: string) => {
-    if (path === '/admin') return 'Dashboard Overview';
-    if (path.startsWith('/admin/mind-arena')) return 'Mind Arena & Platform Modules';
-    if (path.startsWith('/admin/orders')) return 'Manage Customer Orders';
-    if (path.startsWith('/admin/users')) return 'Manage Registered Users';
-    if (path.startsWith('/admin/services')) return 'Manage Services Catalog';
-    if (path.startsWith('/admin/uploads')) return 'User Uploads Inspector';
-    if (path.startsWith('/admin/site-control')) return 'Site & Page Control';
+  const getTitle = (path: string) => {
+    if (path === '/admin') return 'Command Overview';
+    if (path.startsWith('/admin/mind-arena')) return 'Mind Arena & Integrated Modules';
+    if (path.startsWith('/admin/orders')) return 'Orders Management';
+    if (path.startsWith('/admin/partners')) return 'Partner Centers';
+    if (path.startsWith('/admin/users')) return 'Users Management';
+    if (path.startsWith('/admin/services')) return 'Services Catalog';
+    if (path.startsWith('/admin/uploads')) return 'User Uploads';
+    if (path.startsWith('/admin/announcements')) return 'Announcements';
+    if (path.startsWith('/admin/notifications')) return 'Notification Center';
+    if (path.startsWith('/admin/site-control')) return 'Site & Access Control';
     if (path.startsWith('/admin/security-logs')) return 'Security Audit Logs';
-    if (path.startsWith('/admin/analytics')) return 'Visitor Analytics & Metrics';
-    if (path.startsWith('/admin/chat')) return 'Live Customer Support Chat';
+    if (path.startsWith('/admin/analytics')) return 'Visitor Analytics';
+    if (path.startsWith('/admin/chat')) return 'Live Support Chat';
     return 'Admin Control Center';
   };
 
   return (
-    <header className="hidden lg:flex bg-white border-b border-gray-200 sticky top-0 z-20 shadow-2xs h-[60px] items-center">
-      <div className="w-full px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-4">
-        {/* Breadcrumb / Page Title */}
-        <div className="flex items-center gap-2 min-w-0">
-          <div className="hidden sm:flex items-center gap-1.5 text-xs text-gray-500 font-semibold">
-            <Shield size={14} className="text-violet-600" />
-            <span>Admin</span>
-            <ChevronRight size={13} className="text-gray-400" />
-          </div>
-          <h1 className="text-xs sm:text-sm font-extrabold text-gray-900 truncate">
-            {getBreadcrumbTitle(pathname || '/admin')}
+    <header className="sticky top-0 z-20 hidden h-16 items-center border-b border-white/10 bg-[#0d0c15]/90 backdrop-blur-xl lg:flex">
+      <div className="flex w-full items-center justify-between gap-4 px-6 lg:px-8">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#9B93AC]">
+            <Shield size={14} className="text-[#A78BFA]" />
+            Admin
+            <ChevronRight size={13} className="text-[#655F70]" />
+          </span>
+          <h1 className="truncate sdh-display text-sm font-bold text-white">
+            {getTitle(pathname || '/admin')}
           </h1>
         </div>
 
-        {/* Right Admin Controls */}
-        <div className="flex items-center gap-2.5 shrink-0">
-          {/* Global Command Palette (⌘K) */}
+        <div className="flex shrink-0 items-center gap-2.5">
           <AdminCommandPalette />
-
-          {/* Admin Notification Center Drawer */}
           <AdminNotificationCenter />
-          {/* Public Website Preview Link */}
           <Link
             href="/"
             target="_blank"
-            className="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-violet-50 text-gray-600 hover:text-violet-700 text-xs font-bold transition-all border border-gray-200"
-            title="View Public Website"
+            className="hidden items-center gap-1.5 rounded-xl border border-white/12 bg-[#161422] px-3 py-2 text-xs font-semibold text-[#D8D3E4] transition-colors hover:border-[#8B5CF6] hover:text-white md:inline-flex"
           >
-            <span>Live Website</span>
+            <span>View Site</span>
             <ExternalLink size={13} />
           </Link>
 
-          {/* System Health Badge */}
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-            <span>System Active</span>
-          </div>
-
-          {/* Admin Profile Dropdown Pill */}
           <div className="relative">
             <button
-              onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
-              className="flex items-center gap-2.5 p-1.5 pr-3 rounded-2xl bg-gray-100 hover:bg-gray-200 border border-gray-200 transition-all cursor-pointer"
+              type="button"
+              onClick={() => setProfileOpen((v) => !v)}
+              className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-white/12 bg-[#161422] p-1 pr-3 transition-colors hover:border-[#8B5CF6]"
             >
-              <div className="w-7 h-7 rounded-xl bg-violet-600 text-white font-extrabold text-xs flex items-center justify-center shadow-xs">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#7C3AED] text-xs font-bold text-white">
                 {session?.user?.name ? session.user.name.charAt(0).toUpperCase() : 'A'}
-              </div>
-              <div className="text-left hidden sm:block">
-                <div className="text-xs font-bold text-gray-900 leading-tight">
-                  {session?.user?.name || 'Administrator'}
+              </span>
+              <div className="hidden text-left leading-tight sm:block">
+                <div className="text-xs font-bold text-white">
+                  {session?.user?.name || 'Admin'}
                 </div>
-                <div className="text-[10px] font-black text-violet-600 uppercase tracking-wider">
+                <div className="sdh-mono text-[9px] font-bold uppercase tracking-wider text-[#A78BFA]">
                   {session?.user?.role || 'ADMIN'}
                 </div>
               </div>
             </button>
 
-            {/* Profile Dropdown Menu */}
-            {profileDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-56 bg-white rounded-2xl border border-gray-200 shadow-xl p-2 z-50 animate-in fade-in duration-150 space-y-1">
-                <div className="px-3 py-2 border-b border-gray-100">
-                  <div className="text-xs font-extrabold text-gray-900 truncate">
-                    {session?.user?.name || 'Super Admin'}
-                  </div>
-                  <div className="text-[11px] text-gray-500 font-medium truncate">
-                    {session?.user?.email || 'admin@sandydigitalhub.com'}
-                  </div>
+            {profileOpen && (
+              <div className="absolute right-0 mt-2 w-56 space-y-1 rounded-2xl border border-[#8B5CF6]/35 bg-[#161422] p-2 shadow-2xl">
+                <div className="border-b border-white/10 px-3 py-2">
+                  <p className="truncate text-xs font-bold text-white">
+                    {session?.user?.name || 'Admin'}
+                  </p>
+                  <p className="truncate text-[11px] text-[#9B93AC]">
+                    {session?.user?.email}
+                  </p>
                 </div>
-
                 <Link
                   href="/account"
-                  onClick={() => setProfileDropdownOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-gray-700 hover:text-violet-700 hover:bg-violet-50 transition-colors"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#D8D3E4] hover:bg-white/8 hover:text-white"
                 >
-                  <User size={15} />
-                  <span>My Admin Profile</span>
+                  <User size={14} className="text-[#A78BFA]" /> Admin Profile
                 </Link>
-
                 <Link
                   href="/admin/site-control"
-                  onClick={() => setProfileDropdownOpen(false)}
-                  className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-gray-700 hover:text-violet-700 hover:bg-violet-50 transition-colors"
+                  onClick={() => setProfileOpen(false)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#D8D3E4] hover:bg-white/8 hover:text-white"
                 >
-                  <Shield size={15} />
-                  <span>Security & Control</span>
+                  <Shield size={14} className="text-[#A78BFA]" /> Site Control
                 </Link>
-
                 <button
-                  onClick={() => signOut({ callbackUrl: '/login' })}
-                  className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-red-600 hover:bg-red-50 transition-colors text-left cursor-pointer"
+                  type="button"
+                  onClick={() => void signOut({ callbackUrl: '/login' })}
+                  className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-left text-xs font-semibold text-rose-300 hover:bg-rose-500/15"
                 >
-                  <LogOut size={15} />
-                  <span>Sign Out of Admin</span>
+                  <LogOut size={14} /> Sign Out
                 </button>
               </div>
             )}

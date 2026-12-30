@@ -61,7 +61,7 @@ export function AdminOrderInspectorModal({ order, isOpen, onClose, onOrderUpdate
     }
   };
 
-  const defaultStatusMsg = `Hi ${customerName}! Update regarding your order ${brandedId}: Please visit Sandy Digital Hub at Bairi, Khakhreru, Fatehpur with your required documents.`;
+  const defaultStatusMsg = `Hi ${customerName}! Update regarding your order ${brandedId}: Please visit Sandy Digital Hub in Kanpur, Uttar Pradesh with your required documents.`;
   const currentStatusMsg = customMsg || defaultStatusMsg;
   const whatsappShareUrl = `https://wa.me/${formattedMobile}?text=${encodeURIComponent(currentStatusMsg)}`;
 
@@ -130,7 +130,7 @@ export function AdminOrderInspectorModal({ order, isOpen, onClose, onOrderUpdate
           ` : ''}
 
           <div class="footer">
-            Sandy Digital Hub • Bairi, Khakhreru, Fatehpur, Uttar Pradesh, India - 212656 • Phone: +91 8756454282
+            Sandy Digital Hub • Kanpur, Uttar Pradesh, India • Email: helpsandydigitalhub@gmail.com
           </div>
         </body>
       </html>

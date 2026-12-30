@@ -115,7 +115,7 @@ export const ECOSYSTEM_CONFIG = {
     },
     {
       id: "STUDIO_PROJECT",
-      label: "Sandy Digital Studio Project",
+      label: "Project & Collaboration",
       department: "STUDIO_TECH",
     },
     {
@@ -138,34 +138,34 @@ export const ECOSYSTEM_CONFIG = {
 
   contactDepartments: [
     {
-      id: "SARA_SERVICES",
-      label: "SARA Digital Hub Services",
-      defaultEmail: "services@sandydigitalhub.com",
+      id: "GENERAL",
+      label: "General Enquiry",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
     {
-      id: "STUDIO_TECH",
-      label: "Sandy Digital Studio Projects",
-      defaultEmail: "studio@sandydigitalhub.com",
+      id: "PROJECT_COLLAB",
+      label: "Project & Collaboration",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
     {
-      id: "PARTNER_NETWORK",
-      label: "SARA Partner Network",
-      defaultEmail: "partners@sandydigitalhub.com",
+      id: "MIND_ARENA",
+      label: "Mind Arena & Learning",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
     {
       id: "EXISTING_REQUEST",
-      label: "Existing Service Request",
-      defaultEmail: "support@sandydigitalhub.com",
+      label: "Existing Order / Request",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
     {
       id: "BILLING",
       label: "Billing & Invoices",
-      defaultEmail: "billing@sandydigitalhub.com",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
     {
       id: "TECHNICAL_SUPPORT",
       label: "Technical Support",
-      defaultEmail: "tech@sandydigitalhub.com",
+      defaultEmail: "helpsandydigitalhub@gmail.com",
     },
   ],
 

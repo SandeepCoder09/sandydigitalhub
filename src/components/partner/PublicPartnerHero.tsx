@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export function PublicPartnerHero({ partner, onOpenRequestModal }: { partner: any; onOpenRequestModal: () => void }) {
   const primaryColor = partner.branding?.primaryColor || '#7C3AED';
-  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '918756454282';
+  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '';
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-white pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200/80">
@@ -50,21 +50,36 @@ export function PublicPartnerHero({ partner, onOpenRequestModal }: { partner: an
               <ArrowRight size={16} className="ml-2" />
             </Button>
 
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto"
-            >
-              <Button
-                variant="outline"
-                size="lg"
-                className="w-full sm:w-auto h-13 px-7 rounded-2xl border-2 border-emerald-300 text-emerald-800 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-xs"
+            {whatsappNumber ? (
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto"
               >
-                <MessageCircle size={16} className="mr-2 text-emerald-600" />
-                <span>WhatsApp Desk</span>
-              </Button>
-            </a>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto h-13 px-7 rounded-2xl border-2 border-emerald-300 text-emerald-800 hover:bg-emerald-50 font-bold text-xs sm:text-sm shadow-xs"
+                >
+                  <MessageCircle size={16} className="mr-2 text-emerald-600" />
+                  <span>WhatsApp Desk</span>
+                </Button>
+              </a>
+            ) : (
+              <a
+                href="mailto:helpsandydigitalhub@gmail.com"
+                className="w-full sm:w-auto"
+              >
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="w-full sm:w-auto h-13 px-7 rounded-2xl border-2 border-purple-300 text-purple-800 hover:bg-purple-50 font-bold text-xs sm:text-sm shadow-xs"
+                >
+                  <span>Email Help Desk</span>
+                </Button>
+              </a>
+            )}
 
             <Link href="/track-order" className="w-full sm:w-auto">
               <Button

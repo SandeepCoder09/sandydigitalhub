@@ -1,9 +1,7 @@
 "use client";
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
@@ -27,11 +25,15 @@ const formSchema = z.object({
   password: z.string().min(6, { message: "Password must be at least 6 characters." }),
 });
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const notice = searchParams.get("registered") === "true"
+    ? "Your account is ready. Sign in with the email and password you just chose."
+    : "";
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -64,8 +66,8 @@ export default function LoginPage() {
       // Use client-side navigation to redirect to the dashboard.
       router.push(response.url?.includes('/admin') ? '/admin' : '/account');
       router.refresh();
-    } catch (err: any) {
-      setError(err?.message || "An unexpected error occurred");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "An unexpected error occurred");
       setIsLoading(false);
     }
   }
@@ -73,7 +75,12 @@ export default function LoginPage() {
   return (
     <UniverseAuthFrame mode="login">
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="universe-auth-form">
+            <form onSubmit={form.handleSubmit(onSubmit)} className="universe-auth-form" aria-busy={isLoading}>
+              {notice && (
+                <div className="universe-auth-success" role="status" aria-live="polite">
+                  {notice}
+                </div>
+              )}
               {error && (
                 <div className="universe-auth-error" role="alert">
                   {error}
@@ -149,5 +156,13 @@ export default function LoginPage() {
             </Link>
           </div>
     </UniverseAuthFrame>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="universe-auth-loading" role="status"><Loader2 className="animate-spin" size={20} /> Loading sign in…</div>}>
+      <LoginForm />
+    </Suspense>
   );
 }

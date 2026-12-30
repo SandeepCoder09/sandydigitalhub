@@ -1,32 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8B5CF6"/>
-      <stop offset="50%" stop-color="#7C3AED"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#17122B"/>
+      <stop offset="100%" stop-color="#090810"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE7FF"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="faceL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C4B5FD"/>
+      <stop offset="100%" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="faceR" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A78BFA"/>
       <stop offset="100%" stop-color="#4C1D95"/>
     </linearGradient>
-    <linearGradient id="sparkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#EDE9FE"/>
-    </linearGradient>
   </defs>
-  
-  <!-- Background Squircle with Border -->
-  <rect x="24" y="24" width="464" height="464" rx="128" fill="url(#bgGrad)"/>
-  <rect x="24" y="24" width="464" height="464" rx="128" fill="none" stroke="#C4B5FD" stroke-width="12" stroke-opacity="0.6"/>
-
-  <!-- Modern SDH Monogram Geometry -->
-  <path d="M345 160 C345 130 315 115 270 115 L210 115 C160 115 130 142 130 185 C130 228 170 250 225 260 L285 270 C340 280 375 302 375 345 C375 390 330 415 270 415 L195 415 C145 415 115 388 115 355" 
-        fill="none" stroke="url(#sparkGrad)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Digital Connectivity Circuit Node Dots -->
-  <circle cx="380" cy="160" r="16" fill="#F59E0B"/>
-  <circle cx="420" cy="195" r="12" fill="#F59E0B" opacity="0.9"/>
-  <circle cx="390" cy="235" r="9" fill="#F59E0B" opacity="0.75"/>
-
-  <circle cx="95" cy="355" r="14" fill="#38BDF8"/>
-  <circle cx="78" cy="318" r="10" fill="#38BDF8" opacity="0.85"/>
-  
-  <!-- Central Sparkle Accent -->
-  <path d="M395 105 L402 124 L420 130 L402 136 L395 155 L388 136 L370 130 L388 124 Z" fill="#F59E0B"/>
+  <rect x="16" y="16" width="480" height="480" rx="120" fill="url(#bg)" stroke="#8B5CF6" stroke-width="14" stroke-opacity="0.72"/>
+  <!-- Outer Wolf Silhouette / Ears -->
+  <polygon points="256,118 196,136 124,62 118,214 78,286 138,308 176,374 256,432 336,374 374,308 434,286 394,214 388,62 316,136" fill="#090810"/>
+  <!-- Left Ear -->
+  <polygon points="126,68 196,138 124,212" fill="url(#ear)"/>
+  <polygon points="140,104 176,144 136,190" fill="#2B1854"/>
+  <!-- Right Ear -->
+  <polygon points="386,68 316,138 388,212" fill="url(#ear)"/>
+  <polygon points="372,104 336,144 376,190" fill="#2B1854"/>
+  <!-- Forehead & Crown -->
+  <polygon points="256,118 196,138 228,236 256,210" fill="url(#faceL)"/>
+  <polygon points="256,118 316,138 284,236 256,210" fill="url(#faceR)"/>
+  <!-- Cheeks -->
+  <polygon points="196,138 124,212 164,250 228,236" fill="#8B5CF6"/>
+  <polygon points="316,138 388,212 348,250 284,236" fill="#7C3AED"/>
+  <polygon points="124,212 82,286 164,296 164,250" fill="#EDE7FF"/>
+  <polygon points="388,212 430,286 348,296 348,250" fill="#C4B5FD"/>
+  <polygon points="164,250 138,308 182,366 218,314" fill="#5B21B6"/>
+  <polygon points="348,250 374,308 330,366 294,314" fill="#4C1D95"/>
+  <!-- Muzzle & Bridge -->
+  <polygon points="256,210 228,236 220,336 256,356" fill="#EDE7FF"/>
+  <polygon points="256,210 284,236 292,336 256,356" fill="#A78BFA"/>
+  <!-- Glowing Eyes -->
+  <polygon points="172,226 220,248 188,258" fill="#FFFFFF"/>
+  <polygon points="340,226 292,248 324,258" fill="#FFFFFF"/>
+  <!-- Snout / Nose / Chin -->
+  <polygon points="220,336 256,356 292,336 274,376 256,390 238,376" fill="#090810"/>
+  <polygon points="182,366 220,336 238,376 256,426" fill="#8B5CF6"/>
+  <polygon points="330,366 292,336 274,376 256,426" fill="#6D28D9"/>
+  <polygon points="238,376 256,390 274,376 256,426" fill="#EDE7FF"/>
 </svg>

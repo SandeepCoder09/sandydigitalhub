@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 
 export function PublicPartnerHeader({ partner }: { partner: any }) {
   const primaryColor = partner.branding?.primaryColor || '#7C3AED';
-  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '918756454282';
+  const whatsappNumber = partner.whatsapp?.replace(/[^0-9]/g, '') || '';
 
   return (
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-2xs">
@@ -52,19 +52,30 @@ export function PublicPartnerHeader({ partner }: { partner: any }) {
               </a>
             )}
 
-            <a
-              href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button
-                size="sm"
-                className="h-10 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shadow-emerald-500/20"
+            {whatsappNumber ? (
+              <a
+                href={`https://wa.me/${whatsappNumber}?text=Hello%20${encodeURIComponent(partner.name)},%20I%20need%20assistance%20with%20a%20digital%20service.`}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                <MessageCircle size={15} className="mr-1.5" />
-                <span>WhatsApp Help</span>
-              </Button>
-            </a>
+                <Button
+                  size="sm"
+                  className="h-10 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md shadow-emerald-500/20"
+                >
+                  <MessageCircle size={15} className="mr-1.5" />
+                  <span>WhatsApp Help</span>
+                </Button>
+              </a>
+            ) : (
+              <a href="mailto:helpsandydigitalhub@gmail.com">
+                <Button
+                  size="sm"
+                  className="h-10 px-4 rounded-2xl bg-[#7C3AED] hover:bg-[#5B21B6] text-white font-extrabold text-xs shadow-md"
+                >
+                  <span>Email Help</span>
+                </Button>
+              </a>
+            )}
           </div>
         </div>
       </div>

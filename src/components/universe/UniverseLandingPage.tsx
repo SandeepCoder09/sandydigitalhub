@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowDownRight,
@@ -24,6 +23,8 @@ import { MIND_ARENA_GAMES } from '@/lib/mind-arena/catalog';
 import { FUTURE_EXPERIENCE_MODULES } from '@/lib/mind-arena/types';
 import { learningTracks, universeArticles, universeDestinations, universeProjects } from '@/data/universe';
 import { UniverseHeroScene } from './UniverseHeroScene';
+import { SceneFrame } from '@/components/immersive3d/SceneFrame';
+import { PROJECT_SCENE_ACCENTS } from '@/lib/immersive3d/registry';
 
 const skillset = ['React', 'Next.js', 'TypeScript', 'Node.js', 'MongoDB', 'UI engineering', 'AI exploration'];
 const destinationIcons = [BriefcaseBusiness, Blocks, Gamepad2, Wrench, GraduationCap, BookOpenText, Lightbulb];
@@ -65,11 +66,10 @@ function DestinationsSection() {
 
 function ProjectArtwork({ visual, name }: { visual: string; name: string }) {
   const Icon = visual === 'arena' ? BrainCircuit : visual === 'learning' ? Binary : visual === 'universe' ? Globe2 : visual === 'portfolio' ? Code2 : Blocks;
+  const palette = PROJECT_SCENE_ACCENTS[visual] ?? PROJECT_SCENE_ACCENTS.universe;
   return (
-    <div className={`universe-project-art universe-art-${visual}`} aria-label={`${name} visual artwork`} role="img">
-      <Image src="/auth-bg.png" alt="" fill sizes="(max-width: 760px) 90vw, 45vw" />
-      <div className="universe-art-grid" aria-hidden="true" />
-      <div className="universe-art-orbit" aria-hidden="true" />
+    <div className={`universe-project-art universe-art-${visual}`} aria-label={`${name} 3D project preview`} role="img">
+      <SceneFrame className="universe-project-world" variant="project" sceneKey={visual} accent={palette.accent} secondary={palette.secondary} />
       <div className="universe-art-symbol" aria-hidden="true"><Icon size={34} strokeWidth={1.3} /></div>
       <span className="universe-art-wordmark">A closer look</span>
     </div>
@@ -134,7 +134,7 @@ function DeveloperSection() {
           </div>
           <div className="universe-profile-links">
             <Link href="/portfolio" className="universe-button universe-button-primary">More about the maker <ArrowUpRight size={15} /></Link>
-            <a href="https://github.com/SandeepCoder09" target="_blank" rel="noreferrer" className="universe-text-link">GitHub <ArrowUpRight size={14} /></a>
+            <a href="https://www.instagram.com/sandycoder01/" target="_blank" rel="noreferrer" className="universe-text-link">Instagram <ArrowUpRight size={14} /></a>
           </div>
         </div>
       </div>
@@ -158,16 +158,7 @@ function GamesSection() {
             <p>Six quick challenges for focus, memory, reflexes, logic, and perception. Practice is open in your browser.</p>
             <Link href="/mind-arena" className="universe-button universe-button-light">Enter Mind Arena <MoveUpRight size={15} /></Link>
           </div>
-          <div className="universe-game-radar" aria-hidden="true">
-            <div className="universe-radar-circle universe-radar-circle-one" />
-            <div className="universe-radar-circle universe-radar-circle-two" />
-            <div className="universe-radar-circle universe-radar-circle-three" />
-            <span className="universe-radar-core"><Gamepad2 size={26} /></span>
-            <span className="universe-radar-point universe-radar-point-one" />
-            <span className="universe-radar-point universe-radar-point-two" />
-            <span className="universe-radar-point universe-radar-point-three" />
-            <span className="universe-radar-label">SIGNAL FOUND</span>
-          </div>
+          <SceneFrame className="universe-game-radar" variant="project" sceneKey="arena" accent="#22D3EE" secondary="#8B5CF6" />
         </div>
         <div className="universe-game-chips" aria-label="Available Mind Arena games">
           {MIND_ARENA_GAMES.map((game) => <Link key={game.slug} href={`/mind-arena/${game.slug}`}><span>{game.category}</span>{game.title}<ArrowUpRight size={13} /></Link>)}
@@ -252,7 +243,7 @@ function ExperimentsSection() {
 function FinalCta() {
   return (
     <section className="universe-final-cta">
-      <div className="universe-final-cta-art" aria-hidden="true"><Image src="/background-pic/bg-image.png" alt="" fill sizes="100vw" /></div>
+      <SceneFrame className="universe-final-cta-art" variant="workshop" sceneKey="contact-workbench" accent="#8B5CF6" secondary="#22D3EE" />
       <div className="universe-container universe-final-cta-content">
         <span className="universe-final-spark"><Sparkles size={18} /></span>
         <p className="universe-eyebrow">Got something on your mind?</p>

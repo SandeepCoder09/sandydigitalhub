@@ -13,7 +13,7 @@ export function StudioFeaturedWork() {
       description: 'A modern developer community workspace featuring real-time chat, code snippets sharing, and interactive project kanban boards.',
       image: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=1000',
       tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'MongoDB', 'WebSockets'],
-      link: 'https://github.com/SandeepCoder09',
+      link: '/portfolio',
     },
     {
       title: 'Aura Luxe - Premium Fashion E-Commerce',
@@ -21,7 +21,7 @@ export function StudioFeaturedWork() {
       description: 'High-converting luxury retail storefront with dynamic size selectors, instant Razorpay checkout, and an automated customer receipt engine.',
       image: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000',
       tags: ['Next.js 15', 'Razorpay API', 'Framer Motion', 'Cloudinary'],
-      link: 'https://github.com/SandeepCoder09',
+      link: '/portfolio',
     },
     {
       title: 'DocuQuick - Government Certificate & Form Portal',
@@ -29,7 +29,7 @@ export function StudioFeaturedWork() {
       description: 'Streamlined online application processor with client document preview, PDF generation, and automated WhatsApp order tracking status.',
       image: 'https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&q=80&w=1000',
       tags: ['React', 'Node.js', 'Tailwind CSS', 'PDFKit', 'PWA'],
-      link: 'https://github.com/SandeepCoder09',
+      link: '/portfolio',
     },
   ];
 
@@ -104,15 +104,13 @@ export function StudioFeaturedWork() {
                     ))}
                   </div>
 
-                  <a
+                  <Link
                     href={proj.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-black text-violet-400 group-hover:text-violet-300 hover:underline"
                   >
                     <span>View Project Details</span>
                     <ExternalLink size={12} />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </motion.div>

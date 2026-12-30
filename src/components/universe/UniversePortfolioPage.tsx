@@ -22,7 +22,7 @@ export function UniversePortfolioPage() {
           <p>I’m a developer drawn to the space between useful software and delightful experiences. I build web applications, explore AI and automation, make browser games, and keep a corner of the internet for everything I’m curious about.</p>
           <p>Sandy Digital Hub brings those threads together. Some things here are polished and ready; others are honest works in progress.</p>
           <div className="universe-profile-links">
-            <a href="https://github.com/SandeepCoder09" target="_blank" rel="noreferrer" className="universe-button universe-button-primary"><Code2 size={16} /> GitHub <ArrowUpRight size={14} /></a>
+            <a href="https://www.instagram.com/sandycoder01/" target="_blank" rel="noreferrer" className="universe-button universe-button-primary">Instagram · @sandycoder01 <ArrowUpRight size={14} /></a>
             <Link href="/contact" className="universe-text-link">Start a conversation <ArrowUpRight size={14} /></Link>
           </div>
         </div>

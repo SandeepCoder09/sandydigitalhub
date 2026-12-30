@@ -329,9 +329,9 @@ export default function CheckoutPage() {
                           <Store size={14} className="text-[#7C3AED] sm:w-4 sm:h-4" />
                           <span>Sandy Digital Hub Store Location</span>
                         </div>
-                        <p className="font-semibold text-gray-800">Bairi, Khakhreru, Fatehpur</p>
-                        <p className="text-gray-500">Uttar Pradesh, India - 212656</p>
-                        <p className="pt-1.5 border-t border-gray-100 font-bold text-gray-900">Contact: +91 87564 54282</p>
+                        <p className="font-semibold text-gray-800">Kanpur, Uttar Pradesh</p>
+                        <p className="text-gray-500">India</p>
+                        <p className="pt-1.5 border-t border-gray-100 font-bold text-gray-900">Email: helpsandydigitalhub@gmail.com</p>
                       </div>
                     )}
                   </div>

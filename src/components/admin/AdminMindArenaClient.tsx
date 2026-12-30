@@ -4,9 +4,11 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
   Award,
+  Binary,
   BrainCircuit,
   Calendar,
   CheckCircle2,
+  Code2,
   Compass,
   ExternalLink,
   RefreshCw,
@@ -18,6 +20,9 @@ import {
 } from 'lucide-react';
 import { MIND_ARENA_GAMES, GAME_CATEGORY_LABELS } from '@/lib/mind-arena/catalog';
 import { FUTURE_EXPERIENCE_MODULES } from '@/lib/mind-arena/types';
+import { lessons } from '@/data/binary-hub/lessons';
+import { questions } from '@/data/binary-hub/questions';
+import { PORTFOLIO_PROJECTS } from '@/data/portfolio';
 import type { PlatformCapabilities } from '@/lib/env';
 
 interface AdminStatsSnapshot {
@@ -27,11 +32,11 @@ interface AdminStatsSnapshot {
   totalServices: number;
 }
 
-interface AdminMindArenaClientProps {
+export function AdminMindArenaClient({
+  capabilities,
+}: {
   capabilities: PlatformCapabilities;
-}
-
-export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps) {
+}) {
   const [stats, setStats] = useState<AdminStatsSnapshot | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -45,8 +50,7 @@ export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps
         setErrorMsg(`Stats API returned HTTP ${res.status}`);
         return;
       }
-      const data = (await res.json()) as AdminStatsSnapshot;
-      setStats(data);
+      setStats((await res.json()) as AdminStatsSnapshot);
     } catch {
       setErrorMsg('Unable to reach /api/admin/stats');
     } finally {
@@ -64,8 +68,7 @@ export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps
           setErrorMsg(`Stats API returned HTTP ${res.status}`);
           return;
         }
-        const data = (await res.json()) as AdminStatsSnapshot;
-        if (active) setStats(data);
+        setStats((await res.json()) as AdminStatsSnapshot);
       } catch {
         if (active) setErrorMsg('Unable to reach /api/admin/stats');
       } finally {
@@ -79,115 +82,94 @@ export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps
 
   return (
     <div className="space-y-6">
-      {/* Header Card */}
-      <div className="bg-white p-5 sm:p-6 rounded-2xl border border-gray-200 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="adm-card flex flex-col justify-between gap-4 p-5 sm:flex-row sm:items-center sm:p-6">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-violet-700 bg-violet-50 px-2.5 py-0.5 rounded-full">
-            <BrainCircuit size={13} /> SANDY DIGITAL HUB · Platform Control
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-gray-900">
-            Mind Arena &amp; Experience Modules
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/15 px-3 py-0.5 sdh-mono text-[10px] font-bold uppercase tracking-wider text-[#EDE7FF]">
+            <BrainCircuit size={12} /> Platform Modules
+          </span>
+          <h1 className="sdh-display text-2xl font-extrabold text-white">
+            Mind Arena &amp; Integrated Apps
           </h1>
-          <p className="text-xs sm:text-sm text-gray-500">
-            Live frontend game modules, future Coming Soon inventory, and real backend API contract readiness.
+          <p className="text-xs text-[#9B93AC] sm:text-sm">
+            Live registry for Mind Arena, Binary Language Hub, Sandy Coder Portfolio, and environment capabilities.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => void refreshStats()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold border border-gray-200 cursor-pointer"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-white/15 bg-[#1e1b2d] px-3.5 py-2 text-xs font-semibold text-white hover:border-[#8B5CF6]"
           >
             <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
-            <span>Refresh Live Telemetry</span>
+            Refresh Telemetry
           </button>
           <Link
             href="/mind-arena"
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#7C3AED] hover:bg-[#8B5CF6] px-3.5 py-2 text-xs font-semibold text-white"
           >
-            <span>Open Mind Arena</span>
-            <ExternalLink size={13} />
+            Open Arena <ExternalLink size={13} />
           </Link>
         </div>
       </div>
 
-      {/* Real Existing API Telemetry + Catalog Inventory */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-            Live Game Modules
-          </div>
-          <div className="text-2xl font-black text-gray-900">{MIND_ARENA_GAMES.length}</div>
-          <div className="text-xs font-medium text-violet-700">Practice Mode Active</div>
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+        <div className="adm-card space-y-1 p-5">
+          <p className="sdh-mono text-[10px] uppercase text-[#9B93AC]">Mind Arena Games</p>
+          <p className="sdh-display text-3xl font-extrabold text-white">{MIND_ARENA_GAMES.length}</p>
+          <p className="text-xs text-[#C4B5FD]">Live &amp; Playable</p>
         </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-            Future Worlds (Locked)
-          </div>
-          <div className="text-2xl font-black text-gray-900">
-            {FUTURE_EXPERIENCE_MODULES.length}
-          </div>
-          <div className="text-xs font-medium text-amber-700">Marked Coming Soon</div>
+        <div className="adm-card space-y-1 p-5">
+          <p className="sdh-mono text-[10px] uppercase text-[#9B93AC]">Binary Hub Bank</p>
+          <p className="sdh-display text-3xl font-extrabold text-white">{lessons.length} / {questions.length}</p>
+          <p className="text-xs text-[#C4B5FD]">Lessons / Quiz Questions</p>
         </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-            Registered Customers (DB)
-          </div>
-          <div className="text-2xl font-black text-gray-900">
-            {loading ? '...' : errorMsg ? 'Error' : stats?.totalUsers ?? 0}
-          </div>
-          <div className="text-xs font-medium text-gray-500">From `/api/admin/stats`</div>
+        <div className="adm-card space-y-1 p-5">
+          <p className="sdh-mono text-[10px] uppercase text-[#9B93AC]">Portfolio Projects</p>
+          <p className="sdh-display text-3xl font-extrabold text-white">{PORTFOLIO_PROJECTS.length}</p>
+          <p className="text-xs text-[#C4B5FD]">Native /portfolio</p>
         </div>
-
-        <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-2xs space-y-1.5">
-          <div className="text-[11px] font-bold uppercase tracking-wider text-gray-500">
-            Active Service Orders (DB)
-          </div>
-          <div className="text-2xl font-black text-gray-900">
-            {loading ? '...' : errorMsg ? 'Error' : stats?.totalOrders ?? 0}
-          </div>
-          <div className="text-xs font-medium text-gray-500">From `/api/admin/stats`</div>
+        <div className="adm-card space-y-1 p-5">
+          <p className="sdh-mono text-[10px] uppercase text-[#9B93AC]">DB Users / Orders</p>
+          <p className="sdh-display text-3xl font-extrabold text-white">
+            {loading ? '…' : errorMsg ? 'Err' : `${stats?.totalUsers ?? 0} / ${stats?.totalOrders ?? 0}`}
+          </p>
+          <p className="text-xs text-[#9B93AC]">From /api/admin/stats</p>
         </div>
       </div>
 
-      {/* Capability Checks & Active Game Registry */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-gray-200 shadow-2xs overflow-hidden">
-          <div className="p-5 border-b border-gray-100 flex items-center justify-between">
-            <h2 className="text-sm sm:text-base font-black text-gray-900">
-              Mind Arena Frontend Game Registry
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="adm-card overflow-hidden lg:col-span-7">
+          <div className="flex items-center justify-between border-b border-white/10 p-5">
+            <h2 className="sdh-display text-base font-bold text-white">
+              Mind Arena Game Registry
             </h2>
-            <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-violet-50 text-violet-700">
-              {MIND_ARENA_GAMES.length} Live UI Modules
+            <span className="rounded-full bg-[#8B5CF6]/18 px-2.5 py-0.5 text-[11px] font-bold text-[#EDE7FF]">
+              {MIND_ARENA_GAMES.length} Live
             </span>
           </div>
-
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase text-[10px] font-extrabold">
+            <table className="w-full text-left text-xs text-[#D8D3E4]">
+              <thead className="border-b border-white/10 bg-[#0e0d16] sdh-mono text-[10px] uppercase text-[#9B93AC]">
                 <tr>
                   <th className="p-3.5">Module</th>
-                  <th className="p-3.5">Discipline</th>
-                  <th className="p-3.5">Pause Support</th>
+                  <th className="p-3.5">Category</th>
+                  <th className="p-3.5">Pause</th>
                   <th className="p-3.5">Route</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-white/8">
                 {MIND_ARENA_GAMES.map((g) => (
-                  <tr key={g.slug} className="hover:bg-gray-50/70">
-                    <td className="p-3.5 font-bold text-gray-900">{g.title}</td>
-                    <td className="p-3.5 text-gray-600">{GAME_CATEGORY_LABELS[g.category]}</td>
-                    <td className="p-3.5">
-                      {g.supportsPause ? 'Supported' : 'Continuous Reflex'}
-                    </td>
+                  <tr key={g.slug} className="hover:bg-white/4">
+                    <td className="p-3.5 font-bold text-white">{g.title}</td>
+                    <td className="p-3.5 text-[#B8B2C4]">{GAME_CATEGORY_LABELS[g.category]}</td>
+                    <td className="p-3.5">{g.supportsPause ? 'Yes' : 'Continuous'}</td>
                     <td className="p-3.5">
                       <Link
                         href={`/mind-arena/${g.slug}`}
-                        className="font-mono text-violet-700 hover:underline"
+                        target="_blank"
+                        className="sdh-mono text-[#C4B5FD] hover:underline"
                       >
                         /mind-arena/{g.slug}
                       </Link>
@@ -199,30 +181,24 @@ export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps
           </div>
         </div>
 
-        {/* Backend Readiness & Pending Admin Controls */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-2xs p-5 space-y-3">
-            <h2 className="text-sm font-black text-gray-900 flex items-center gap-2">
-              <ShieldCheck size={16} className="text-violet-600" />
-              Environment Capability Flags
+        <div className="space-y-4 lg:col-span-5">
+          <div className="adm-card space-y-3 p-5">
+            <h2 className="inline-flex items-center gap-2 sdh-display text-sm font-bold text-white">
+              <ShieldCheck size={16} className="text-[#A78BFA]" /> Environment Readiness
             </h2>
             <ul className="space-y-2 text-xs">
               {[
                 { label: 'MongoDB Atlas URI', ok: capabilities.mongodb },
                 { label: 'Auth Session Secret', ok: capabilities.authSecret },
-                { label: 'Google OAuth Credentials', ok: capabilities.googleOAuth },
-                { label: 'Verification Email Transport', ok: capabilities.emailTransport },
+                { label: 'Google OAuth', ok: capabilities.googleOAuth },
+                { label: 'Email Transport', ok: capabilities.emailTransport },
               ].map((item) => (
                 <li
                   key={item.label}
-                  className="flex items-center justify-between p-2.5 rounded-xl bg-gray-50 border border-gray-100"
+                  className="flex items-center justify-between rounded-xl border border-white/8 bg-[#0e0d16] p-2.5"
                 >
-                  <span className="font-semibold text-gray-700">{item.label}</span>
-                  <span
-                    className={`inline-flex items-center gap-1 font-bold ${
-                      item.ok ? 'text-emerald-700' : 'text-amber-700'
-                    }`}
-                  >
+                  <span className="font-semibold text-[#D8D3E4]">{item.label}</span>
+                  <span className={`inline-flex items-center gap-1 font-bold ${item.ok ? 'text-emerald-300' : 'text-amber-300'}`}>
                     {item.ok ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
                     {item.ok ? 'Ready' : 'Missing'}
                   </span>
@@ -231,44 +207,50 @@ export function AdminMindArenaClient({ capabilities }: AdminMindArenaClientProps
             </ul>
           </div>
 
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-2xs p-5 space-y-3">
-            <h2 className="text-sm font-black text-gray-900 flex items-center gap-2">
-              <Sliders size={16} className="text-violet-600" />
-              Phase 4–6 Admin Backend Contracts
+          <div className="adm-card space-y-3 p-5">
+            <h2 className="inline-flex items-center gap-2 sdh-display text-sm font-bold text-white">
+              <Sliders size={16} className="text-[#A78BFA]" /> Planned Admin APIs
             </h2>
-            <p className="text-xs text-gray-500 leading-relaxed">
-              The following admin panels render empty readiness states cleanly until their backend route handlers are created in Phase 6:
-            </p>
-            <div className="grid grid-cols-1 gap-2 text-xs">
+            <div className="space-y-2 text-xs">
               {[
-                { icon: Trophy, label: 'Score Moderation Queue', endpoint: '/api/admin/mind-arena/moderation' },
-                { icon: Calendar, label: 'Daily Challenge Publisher', endpoint: '/api/admin/mind-arena/challenges' },
-                { icon: Award, label: 'Achievement Catalog Manager', endpoint: '/api/admin/mind-arena/achievements' },
-                { icon: ShieldAlert, label: 'Subscription Entitlements', endpoint: '/api/admin/mind-arena/analytics' },
-              ].map((panel) => {
-                const Icon = panel.icon;
-                return (
-                  <div
-                    key={panel.label}
-                    className="flex items-center justify-between p-2.5 rounded-xl border border-dashed border-gray-300 text-gray-600"
-                  >
-                    <span className="inline-flex items-center gap-2 font-semibold text-gray-800">
-                      <Icon size={14} className="text-violet-600" />
-                      {panel.label}
-                    </span>
-                    <span className="font-mono text-[10px] text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                      Pending
-                    </span>
-                  </div>
-                );
-              })}
+                { icon: Trophy, label: 'Score Moderation Queue' },
+                { icon: Calendar, label: 'Daily Challenge Publisher' },
+                { icon: Award, label: 'Achievement Manager' },
+                { icon: ShieldAlert, label: 'Pro Entitlements' },
+              ].map(({ icon: Icon, label }) => (
+                <div
+                  key={label}
+                  className="flex items-center justify-between rounded-xl border border-dashed border-white/15 p-2.5 text-[#B8B2C4]"
+                >
+                  <span className="inline-flex items-center gap-2 font-semibold text-white">
+                    <Icon size={14} className="text-[#A78BFA]" /> {label}
+                  </span>
+                  <span className="rounded bg-amber-500/15 px-2 py-0.5 sdh-mono text-[10px] text-amber-300">
+                    Not built
+                  </span>
+                </div>
+              ))}
             </div>
-            <Link
-              href="/admin/site-control"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-violet-700 hover:underline pt-1"
-            >
-              <Compass size={13} /> Configure Page Locks &amp; Emergency Maintenance →
-            </Link>
+            <div className="flex flex-wrap gap-3 pt-2 text-xs">
+              <Link href="/binary-language-hub" target="_blank" className="inline-flex items-center gap-1 font-semibold text-[#C4B5FD] hover:underline">
+                <Binary size={13} /> Binary Hub
+              </Link>
+              <Link href="/portfolio" target="_blank" className="inline-flex items-center gap-1 font-semibold text-[#C4B5FD] hover:underline">
+                <Code2 size={13} /> Portfolio
+              </Link>
+              <Link href="/admin/site-control" className="inline-flex items-center gap-1 font-semibold text-[#C4B5FD] hover:underline">
+                <Compass size={13} /> Site Control
+              </Link>
+            </div>
+          </div>
+
+          <div className="adm-card space-y-2 p-5">
+            <h3 className="sdh-display text-sm font-bold text-white">
+              Horizon Roadmap ({FUTURE_EXPERIENCE_MODULES.length} Planned)
+            </h3>
+            <p className="text-xs text-[#9B93AC]">
+              Tracked on /experiments and /explore as Coming Soon.
+            </p>
           </div>
         </div>
       </div>

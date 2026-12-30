@@ -122,7 +122,7 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-white transition-colors">About SANDY DIGITAL HUB</Link></li>
               <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>
               <li><Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link></li>
-              <li><a href="mailto:admin@sandydigitalhub.com" className="hover:text-white transition-colors font-mono-tech">admin@sandydigitalhub.com</a></li>
+              <li><a href="mailto:helpsandydigitalhub@gmail.com" className="hover:text-white transition-colors font-mono-tech">helpsandydigitalhub@gmail.com</a></li>
             </ul>
           </div>
         </div>

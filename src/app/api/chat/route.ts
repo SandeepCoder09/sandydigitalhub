@@ -144,7 +144,7 @@ export async function POST(req: Request) {
           lower.includes("location")
         ) {
           botResponse =
-            "Sandy Digital Hub is located at Bairi, Khakhreru, Fatehpur, UP. Helpline: +91 8756454282.";
+            "Sandy Digital Hub is located in Kanpur, Uttar Pradesh. Email: helpsandydigitalhub@gmail.com.";
         } else {
           botResponse = `Thanks for your message, ${name}! Click "🙋‍♂️ Talk to Real Agent" if you'd like to chat with an admin immediately.`;
         }

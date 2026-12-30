@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
         id: p._id.toString(),
         name: p.name,
         slug: p.slug,
-        city: p.city || "Fatehpur",
+        city: p.city || "Kanpur",
         state: p.state || "Uttar Pradesh",
         address: p.address || "",
         phone: p.whatsapp || p.ownerPhone || "",
