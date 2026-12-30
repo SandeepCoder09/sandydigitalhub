@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import {ArrowDown,ArrowUpRight,Code2,Code2,Layers3,Mail,Sparkles} from 'lucide-react';
+import {ArrowDown,ArrowUpRight,Code2,Layers3,Mail,Sparkles} from 'lucide-react';
 import styles from './portfolio.module.css';
 import {portfolioProjects} from './portfolio-data';
 const skillGroups=[{title:'Frontend',items:['HTML5','CSS3','JavaScript','React','Next.js','Tailwind CSS']},{title:'Backend & data',items:['Node.js','MongoDB','Firebase','REST APIs']},{title:'Product craft',items:['UI/UX Design','Figma','Responsive Design','Web Animations','Accessibility','Performance']}];
