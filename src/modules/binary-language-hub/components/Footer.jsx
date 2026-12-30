@@ -1,4 +1,4 @@
-import { Terminal, Instagram, ExternalLink, ArrowLeftRight, BookOpen, RefreshCw } from 'lucide-react';
+import { Terminal, Camera, ExternalLink, ArrowLeftRight, BookOpen, RefreshCw } from 'lucide-react';
 
 export default function Footer({ onNavigate }) {
   const year = new Date().getFullYear();
@@ -48,9 +48,9 @@ export default function Footer({ onNavigate }) {
             href="https://www.instagram.com/sandycoder09/"
             target="_blank"
             rel="noreferrer noopener"
-            aria-label="@sandycoder09 on Instagram (opens in a new tab)"
+            aria-label="@sandycoder09 on Camera (opens in a new tab)"
           >
-            <Instagram size={13} aria-hidden="true" />
+            <Camera size={13} aria-hidden="true" />
             @sandycoder09
             <ExternalLink size={11} aria-hidden="true" />
           </a>
