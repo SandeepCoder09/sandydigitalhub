@@ -105,13 +105,22 @@ export function PlatformHeader() {
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!mobileOpen) return;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onResize = () => {
+      if (mq.matches) setMobileOpen(false);
+    };
+    mq.addEventListener("change", onResize);
+
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      mq.removeEventListener("change", onResize);
     };
   }, [mobileOpen]);
 
@@ -126,7 +135,7 @@ export function PlatformHeader() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--sdh-border)] bg-[var(--sdh-header)] backdrop-blur-xl transition-colors">
+    <header className="sticky top-0 z-[60] w-full border-b border-[var(--sdh-border)] bg-[var(--sdh-header)] backdrop-blur-xl transition-colors">
       <a
         href="#sdh-main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[999] focus:rounded-xl focus:bg-[#7C3AED] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
@@ -347,15 +356,53 @@ export function PlatformHeader() {
       </div>
     </header>
 
-      {/* Mobile Full Slide-Over Drawer (outside header so backdrop-filter never clips fixed positioning) */}
+      {/* Mobile Full-Viewport Slide-Over Drawer (outside header with its own pinned top bar & close button so it stays visible at any scroll position) */}
       {mobileOpen && (
         <div
           id="sdh-mobile-drawer"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 top-16 bottom-0 z-[70] overflow-y-auto border-t border-[var(--sdh-border)] bg-[var(--sdh-bg)] px-4 pb-10 pt-5 lg:hidden"
+          className="fixed inset-0 z-[120] flex h-[100dvh] w-full flex-col bg-[var(--sdh-bg)] lg:hidden"
         >
+          {/* Pinned drawer header — guarantees Close (X) button is always visible even when opened mid-scroll */}
+          <div className="flex h-16 shrink-0 items-center justify-between gap-3 border-b border-[var(--sdh-border)] bg-[var(--sdh-bg)] px-4 sm:px-6">
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className="flex min-w-0 items-center gap-2.5 shrink-0"
+              aria-label="SANDY DIGITAL HUB — Home"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#090810] ring-1 ring-[#8B5CF6]/55">
+                <Image
+                  src="/wolf-logo-icon.png"
+                  alt="Sandy Digital Hub wolf logo"
+                  width={36}
+                  height={36}
+                  className="h-full w-full object-cover"
+                />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="sdh-display text-[13px] sm:text-sm font-extrabold tracking-[0.06em] text-[var(--sdh-text)] whitespace-nowrap">
+                  SANDY DIGITAL HUB
+                </span>
+                <span className="mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--sdh-accent-text)] sm:block">
+                  Explore Beyond Ordinary
+                </span>
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close menu"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--sdh-border-strong)] bg-[var(--sdh-surface)] text-[var(--sdh-text)] transition-colors hover:border-[#8B5CF6] cursor-pointer"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-12 pt-5 sm:px-6">
           <div className="mx-auto max-w-lg space-y-6">
             <div className="flex flex-col gap-2">
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--sdh-text-muted)]">
@@ -441,6 +488,7 @@ export function PlatformHeader() {
                 </div>
               )}
             </div>
+          </div>
           </div>
         </div>
       )}
