@@ -1,4 +1,3 @@
-.blh-root{position:relative;isolation:isolate;overflow:hidden;min-height:82vh;background:#17141f;color:#f6f1fc;font-family:'DM Sans',Inter,system-ui,sans-serif}
 /* ─────────────────────────────────────────────────────────────────────────────
    Binary Language Hub — Hacker Edition
    Complete design system: terminal aesthetic, neon green, Matrix-inspired.
@@ -2434,3 +2433,5 @@
     display: none !important;
   }
 }
+
+.blh-root{position:relative;isolation:isolate;overflow:hidden;min-height:82vh;background:#17141f;color:#f6f1fc;font-family:'DM Sans',Inter,system-ui,sans-serif}
