@@ -21,6 +21,7 @@ import {
   LogIn,
   UserPlus,
   Layers,
+  Binary,
   PanelLeftClose,
   PanelLeftOpen,
   FileCheck,
@@ -72,7 +73,8 @@ const ecosystemNavItems: NavItem[] = [
   { key: 'Tools', label: 'Free Tools', path: '/tools', icon: Wrench },
   { key: 'Studio', label: 'Digital Studio', path: '/studio', icon: Briefcase },
   { key: 'Support', label: 'Support & Help', path: '/support', icon: PhoneCall },
-  { key: 'Portfolio', label: 'Portfolio', path: 'https://sandycoder.vercel.app', target: '_blank', icon: Layers },
+  { key: 'Portfolio', label: 'SANDY CODER Portfolio', path: '/portfolio', icon: Layers },
+  { key: 'Binary Hub', label: 'Binary Language Hub', path: '/binary-language-hub', icon: Binary },
 ];
 
 const studioMainNavItems: NavItem[] = [
